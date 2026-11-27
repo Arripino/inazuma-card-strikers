@@ -1100,36 +1100,56 @@ function refreshAllUI() {
 
 /* Long-press & Tap helper for cards */
 let longPressTimer = null;
-let longPressTriggered = false;
+let longPressFiredForUid = null;
+const shortTapActions = {};
 
 function bindCardPressAttrs(uid, onShortTap) {
-  const safeTap = onShortTap ? onShortTap.replace(/"/g, '&quot;') : '';
+  if (onShortTap) {
+    shortTapActions[uid] = onShortTap;
+  } else {
+    delete shortTapActions[uid];
+  }
   return `
     onpointerdown="startCardLongPress('${uid}')"
-    onpointerup="endCardLongPress('${uid}', '${safeTap}')"
+    onpointerup="endCardLongPress('${uid}')"
     onpointerleave="cancelCardLongPress()"
     onpointercancel="cancelCardLongPress()"
+    onclick="handleCardClickFallback('${uid}')"
     oncontextmenu="event.preventDefault(); openCardInspectModal('${uid}'); return false;"
   `;
 }
 
 function startCardLongPress(uid) {
-  longPressTriggered = false;
+  longPressFiredForUid = null;
   clearTimeout(longPressTimer);
   longPressTimer = setTimeout(() => {
-    longPressTriggered = true;
+    longPressFiredForUid = uid;
     AudioEngine.sfxClick();
     openCardInspectModal(uid);
   }, 460);
 }
 
-function endCardLongPress(uid, onShortTap) {
+function endCardLongPress(uid) {
   clearTimeout(longPressTimer);
-  if (!longPressTriggered && onShortTap) {
-    const fn = new Function(onShortTap);
-    fn();
+  if (longPressFiredForUid === uid) {
+    setTimeout(() => { longPressFiredForUid = null; }, 50);
+    return;
   }
-  longPressTriggered = false;
+  const act = shortTapActions[uid];
+  if (act) {
+    // Prevent double trigger if both pointerup and click fire
+    shortTapActions[uid] = null;
+    setTimeout(() => { shortTapActions[uid] = act; }, 120);
+    AudioEngine.sfxClick();
+    new Function(act)();
+  }
+}
+
+function handleCardClickFallback(uid) {
+  if (longPressFiredForUid === uid) {
+    longPressFiredForUid = null;
+    return;
+  }
 }
 
 function cancelCardLongPress() {
@@ -1352,24 +1372,44 @@ function setColRoleFilter(role, btn) {
 
 function openSlotAssignModal(type, posIdx, requiredRole) {
   const slot = userData.slots[editedSlotIdx];
+  const currentUid = type === 'starter' ? slot.starters[posIdx] : slot.bench[posIdx];
   const usedUids = [...slot.starters, ...slot.bench].filter(Boolean);
-  const candidates = userData.collection.filter(oc => {
+
+  const freeCandidates = userData.collection.filter(oc => {
     if (usedUids.includes(oc.uid)) return false;
+    if (requiredRole === 'ANY') return true;
+    return getChar(oc.charId).roles.includes(requiredRole);
+  });
+
+  // Players currently in other starter/bench slots compatible with this slot
+  const swapCandidates = userData.collection.filter(oc => {
+    if (!usedUids.includes(oc.uid) || oc.uid === currentUid) return false;
     if (requiredRole === 'ANY') return true;
     return getChar(oc.charId).roles.includes(requiredRole);
   });
 
   const html = `
     <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">
-      Seleziona Giocatore (${type === 'starter' ? 'Ruolo: ' + requiredRole : 'Panchina'})
+      Seleziona o Scambia Giocatore (${type === 'starter' ? 'Ruolo: ' + requiredRole : 'Panchina'})
     </h3>
-    <div style="margin-bottom:10px;">
-      <button class="btn-danger" onclick="assignCardToSlot('${type}', ${posIdx}, null)">🗑️ Svuota Slot</button>
+    <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      ${currentUid ? `<button class="btn-danger" onclick="assignCardToSlot('${type}', ${posIdx}, null)">🗑️ Svuota Slot</button>` : ''}
+      <button class="btn-dark" onclick="closeGenericModal()">Annulla</button>
     </div>
-    <div class="card-grid">
-      ${candidates.length ? candidates.map(oc => buildCardHTML(oc, {
+
+    <div style="font-size:0.82rem; font-weight:800; color:#4ade80; margin-bottom:6px;">Dalla Collezione (Liberi):</div>
+    <div class="card-grid" style="margin-bottom:14px;">
+      ${freeCandidates.length ? freeCandidates.map(oc => buildCardHTML(oc, {
         onclick: `assignCardToSlot('${type}', ${posIdx}, '${oc.uid}')`
-      })).join('') : '<p style="color:#94a3b8; font-size:0.85rem;">Nessun altro giocatore libero compatibile con questo ruolo nella collezione.</p>'}
+      })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun giocatore libero compatibile nella collezione.</p>'}
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">Scambia con Titolare / Panchinaro Attuale:</div>
+    <div class="card-grid">
+      ${swapCandidates.length ? swapCandidates.map(oc => buildCardHTML(oc, {
+        onclick: `assignCardToSlot('${type}', ${posIdx}, '${oc.uid}')`,
+        footer: `<div style="text-align:center; font-size:0.68rem; color:#38bdf8; font-weight:800;">🔄 Scambia</div>`
+      })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun altro giocatore in rosa compatibile per lo scambio.</p>'}
     </div>
   `;
   openGenericModal(html);
@@ -1377,8 +1417,21 @@ function openSlotAssignModal(type, posIdx, requiredRole) {
 
 function assignCardToSlot(type, posIdx, uid) {
   const slot = userData.slots[editedSlotIdx];
-  if (type === 'starter') slot.starters[posIdx] = uid;
-  else slot.bench[posIdx] = uid;
+  const targetArr = type === 'starter' ? slot.starters : slot.bench;
+  const prevUidAtTarget = targetArr[posIdx];
+
+  if (uid) {
+    // Check if uid was already in another starter or bench slot -> swap cleanly!
+    const sIdx = slot.starters.indexOf(uid);
+    const bIdx = slot.bench.indexOf(uid);
+    if (sIdx !== -1) {
+      slot.starters[sIdx] = prevUidAtTarget || null;
+    } else if (bIdx !== -1) {
+      slot.bench[bIdx] = prevUidAtTarget || null;
+    }
+  }
+
+  targetArr[posIdx] = uid || null;
   saveUserData();
   closeGenericModal();
   renderTeamAndCollection();
