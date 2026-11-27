@@ -412,7 +412,7 @@
         <input type="text" id="slotNameInput" placeholder="Nome Squadra..." onchange="renameCurrentSlot(this.value)" />
       </div>
 
-      <div style="font-size:0.82rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">FORMAZIONE IN CAMPO (5 Titolari) — Tocca uno slot per assegnare un giocatore · Tieni premuto per info e foto</div>
+      <div style="font-size:0.82rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">FORMAZIONE IN CAMPO (5 Titolari) — Tocca 2 giocatori per cambiarli · Tieni premuto per info e foto</div>
       <div class="tactical-pitch-wrap">
         <div class="tactical-goal-box-top">PORTA AVVERSARIA</div>
         <div id="startersPitchRows" class="tactical-rows"></div>
@@ -1098,29 +1098,27 @@ function refreshAllUI() {
   renderShop();
 }
 
-/* Long-press & Tap helper for cards */
+/* Long-press & 2-Tap Swap helper for cards */
 let longPressTimer = null;
 let longPressFiredForUid = null;
-const shortTapActions = {};
+let pointerDownCoords = null;
+let pendingSwapPick = null;
 
 function bindCardPressAttrs(uid, onShortTap) {
-  if (onShortTap) {
-    shortTapActions[uid] = onShortTap;
-  } else {
-    delete shortTapActions[uid];
-  }
+  const safeTap = onShortTap ? onShortTap.replace(/"/g, '&quot;') : '';
   return `
-    onpointerdown="startCardLongPress('${uid}')"
-    onpointerup="endCardLongPress('${uid}')"
+    onpointerdown="startCardLongPress(event, '${uid}')"
+    onpointermove="checkCardMoveCancel(event)"
+    onpointerup="endCardLongPress(event, '${uid}', '${safeTap}')"
     onpointerleave="cancelCardLongPress()"
     onpointercancel="cancelCardLongPress()"
-    onclick="handleCardClickFallback('${uid}')"
     oncontextmenu="event.preventDefault(); openCardInspectModal('${uid}'); return false;"
   `;
 }
 
-function startCardLongPress(uid) {
+function startCardLongPress(ev, uid) {
   longPressFiredForUid = null;
+  pointerDownCoords = { x: ev.clientX || 0, y: ev.clientY || 0 };
   clearTimeout(longPressTimer);
   longPressTimer = setTimeout(() => {
     longPressFiredForUid = uid;
@@ -1129,255 +1127,135 @@ function startCardLongPress(uid) {
   }, 460);
 }
 
-function endCardLongPress(uid) {
-  clearTimeout(longPressTimer);
-  if (longPressFiredForUid === uid) {
-    setTimeout(() => { longPressFiredForUid = null; }, 50);
-    return;
-  }
-  const act = shortTapActions[uid];
-  if (act) {
-    // Prevent double trigger if both pointerup and click fire
-    shortTapActions[uid] = null;
-    setTimeout(() => { shortTapActions[uid] = act; }, 120);
-    AudioEngine.sfxClick();
-    new Function(act)();
+function checkCardMoveCancel(ev) {
+  if (!pointerDownCoords) return;
+  const dx = Math.abs((ev.clientX || 0) - pointerDownCoords.x);
+  const dy = Math.abs((ev.clientY || 0) - pointerDownCoords.y);
+  if (dx > 10 || dy > 10) {
+    clearTimeout(longPressTimer);
   }
 }
 
-function handleCardClickFallback(uid) {
+function endCardLongPress(ev, uid, onShortTap) {
+  clearTimeout(longPressTimer);
+  pointerDownCoords = null;
   if (longPressFiredForUid === uid) {
-    longPressFiredForUid = null;
+    setTimeout(() => { longPressFiredForUid = null; }, 60);
     return;
+  }
+  if (onShortTap) {
+    AudioEngine.sfxClick();
+    const fn = new Function(onShortTap);
+    fn();
   }
 }
 
 function cancelCardLongPress() {
   clearTimeout(longPressTimer);
+  pointerDownCoords = null;
 }
 
-function buildCardHTML(ownedOrChar, options = {}) {
-  const isOwned = !!ownedOrChar.uid;
-  const c = isOwned ? getChar(ownedOrChar.charId) : ownedOrChar;
-  const frameClass = isOwned && ownedOrChar.frameId ? ownedOrChar.frameId : '';
-  const extraTech = isOwned && ownedOrChar.extraTechId ? getShopTech(ownedOrChar.extraTechId) : null;
-  const isGK = c.roles.includes('POR') && c.roles.length === 1;
+function onRosterSlotTap(type, posIdx, requiredRole, uid) {
+  const slot = userData.slots[editedSlotIdx];
 
-  const statsHTML = isGK
-    ? `<div><span class="stat-lbl">PAR</span><span class="stat-val" style="color:#fbbf24;">${c.par}</span></div>
-       <div><span class="stat-lbl">ATT</span><span class="stat-val">${c.atk}</span></div>
-       <div><span class="stat-lbl">DIF</span><span class="stat-val">${c.def}</span></div>`
-    : (c.roles.includes('POR')
-      ? `<div><span class="stat-lbl">PAR/TIRO</span><span class="stat-val" style="color:#fbbf24;">${c.par}/${c.tiro}</span></div>
-         <div><span class="stat-lbl">ATT</span><span class="stat-val">${c.atk}</span></div>
-         <div><span class="stat-lbl">DIF</span><span class="stat-val">${c.def}</span></div>`
-      : `<div><span class="stat-lbl">TIRO</span><span class="stat-val" style="color:#f87171;">${c.tiro}</span></div>
-         <div><span class="stat-lbl">ATT</span><span class="stat-val" style="color:#38bdf8;">${c.atk}</span></div>
-         <div><span class="stat-lbl">DIF</span><span class="stat-val" style="color:#34d399;">${c.def}</span></div>`);
-
-  const roleMain = c.roles[0];
-  const pressAttrs = isOwned
-    ? bindCardPressAttrs(ownedOrChar.uid, options.onTap || '')
-    : (options.onclick ? `onclick="${options.onclick}"` : '');
-
-  return `
-    <div class="tcg-card rarity-${c.realRarity} ${frameClass}" ${pressAttrs}>
-      <div class="card-top">
-        <span class="badge-role role-${roleMain}">${c.roles.join('/')}</span>
-        <span style="color:${c.realRarity==='SR'?'#fbbf24':c.realRarity==='R'?'#38bdf8':'#94a3b8'};">${c.realRarity} · ${c.pt}PT</span>
-        <span class="badge-elem">${elemIcon(c.elem)}</span>
-      </div>
-      <div class="sprite-box">${renderArtwork(c, false)}</div>
-      <div class="card-name" title="${c.name}">${c.name}</div>
-      <div class="card-stats">${statsHTML}</div>
-      <div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt}PT]</div>
-      ${extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${extraTech.phase} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : ''}
-      ${options.footer ? `<div style="margin-top:2px;">${options.footer}</div>` : ''}
-    </div>
-  `;
-}
-
-function elemIcon(el) {
-  return el === 'Fuoco' ? '🔥' : el === 'Vento' ? '🌪️' : el === 'Albero' ? '🌳' : '⛰️';
-}
-
-function showInitialPackModal(cards) {
-  const html = `
-    <div style="text-align:center;">
-      <h2 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🎁 PACCHETTO INIZIALE GRATUITO (8 CARTE)</h2>
-      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;">
-        Hai ricevuto 8 giocatori Comuni unici dal Pool Iniziale! La tua prima squadra è già pronta per scendere in campo.
-      </p>
-      <div class="card-grid" style="margin-bottom:14px;">
-        ${cards.map(oc => buildCardHTML(oc)).join('')}
-      </div>
-      <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">⚡ VAI ALL'ARENA</button>
-    </div>
-  `;
-  openGenericModal(html);
-}
-
-function renderArenaLobby() {
-  const banner = document.getElementById('savedMatchBanner');
-  if (userData.savedMatch) {
-    banner.classList.remove('hidden');
-    const sm = userData.savedMatch;
-    document.getElementById('savedMatchInfo').textContent =
-      `${sm.title} · Punteggio: TU ${sm.scoreUsr} - ${sm.scoreCpu} AVV · Mossa #${sm.moveCount}`;
-  } else {
-    banner.classList.add('hidden');
+  if (!uid) {
+    if (pendingSwapPick) {
+      const ch = getChar(getOwnedCard(pendingSwapPick.uid).charId);
+      if (type === 'starter' && !ch.roles.includes(requiredRole)) {
+        alert(`${ch.name} non può giocare in ruolo ${requiredRole}.`);
+        return;
+      }
+      assignCardToSlot(type, posIdx, pendingSwapPick.uid);
+      pendingSwapPick = null;
+      return;
+    }
+    openSlotAssignModal(type, posIdx, requiredRole);
+    return;
   }
 
-  const sel = document.getElementById('activeSlotSelect');
-  sel.innerHTML = userData.slots.map((s, idx) =>
-    `<option value="${idx}" ${idx === userData.activeSlot ? 'selected' : ''}>Slot ${idx+1}: ${s.name} (${s.formation})</option>`
-  ).join('');
-
-  const curSlot = userData.slots[userData.activeSlot];
-  const validStarters = curSlot.starters.filter(Boolean).length;
-  document.getElementById('activeSlotSummary').innerHTML =
-    `Modulo: <strong>${curSlot.formation}</strong> · Titolari schierati: <strong>${validStarters}/5</strong> · Panchinari: <strong>${curSlot.bench.filter(Boolean).length}/2</strong>`;
-
-  document.getElementById('ladderList').innerHTML = LADDER_TEAMS.map((t, i) => `
-    <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div>
-        <div style="font-weight:800; font-size:0.88rem;">${t.name}</div>
-        <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
-      </div>
-      <button class="btn-primary" onclick="startMatch('ladder', ${i})">Sfida</button>
-    </div>
-  `).join('');
-
-  document.getElementById('cupList').innerHTML = CUP_TEAMS.map((t, i) => `
-    <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div>
-        <div style="font-weight:800; font-size:0.88rem;">${t.name}</div>
-        <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
-      </div>
-      <button class="btn-green" onclick="startMatch('cup', ${i})">Gioca</button>
-    </div>
-  `).join('');
-
-  document.getElementById('bossList').innerHTML = BOSS_TEAMS.map((t, i) => `
-    <div style="background:#1c1218; border:1px solid rgba(244,63,94,0.35); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div>
-        <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name}</div>
-        <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
-      </div>
-      <button class="btn-danger" onclick="startMatch('boss', ${i})">Affronta</button>
-    </div>
-  `).join('');
-}
-
-function selectActiveSlot(idx) {
-  userData.activeSlot = parseInt(idx, 10);
-  saveUserData();
-  renderArenaLobby();
-}
-
-function renderTeamAndCollection() {
-  const picker = document.getElementById('teamSlotPicker');
-  picker.innerHTML = userData.slots.map((s, i) =>
-    `<option value="${i}" ${i === editedSlotIdx ? 'selected' : ''}>Slot ${i+1}: ${s.name}</option>`
-  ).join('');
-
-  const slot = userData.slots[editedSlotIdx];
-  document.getElementById('slotNameInput').value = slot.name;
-  document.getElementById('formationPicker').value = slot.formation;
-
-  const posDefs = defaultFormationPositions(slot.formation);
-  const rowOrder = [4, 5, 6, 7];
-  const rowsHTML = rowOrder.map(rNum => {
-    const rowItems = posDefs
-      .map((p, idx) => ({ ...p, idx }))
-      .filter(item => item.r === rNum);
-    if (!rowItems.length) return '';
-    const slotsInRowHTML = rowItems.map(item => {
-      const uid = slot.starters[item.idx];
-      const oc = uid ? getOwnedCard(uid) : null;
-      const isPicked = pendingSwapPick && pendingSwapPick.uid === uid;
-      if (oc) {
-        return `
-          <div class="tactical-slot-card" style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
-            ${buildCardHTML(oc, {
-              onTap: `onRosterSlotTap('starter', ${item.idx}, '${item.slotRole}', '${uid}')`,
-              footer: `<div style="text-align:center; font-size:0.65rem; color:${isPicked ? '#4ade80' : '#fde047'}; font-weight:800;">${isPicked ? '✓ Selezionato' : item.slotRole}</div>`
-            })}
-          </div>
-        `;
-      }
-      return `
-        <div class="tactical-empty-slot" onclick="onRosterSlotTap('starter', ${item.idx}, '${item.slotRole}', null)">
-          <div style="font-size:1.35rem;">➕</div>
-          <div style="font-weight:900; font-size:0.82rem; color:#fde047;">${item.slotRole}</div>
-          <div style="font-size:0.65rem; color:#cbd5e1;">Tocca per schierare</div>
-        </div>
-      `;
-    }).join('');
-    return `<div class="tactical-row">${slotsInRowHTML}</div>`;
-  }).join('');
-  document.getElementById('startersPitchRows').innerHTML = rowsHTML;
-
-  document.getElementById('benchGrid').innerHTML = [0, 1].map(bIdx => {
-    const uid = slot.bench[bIdx];
-    const oc = uid ? getOwnedCard(uid) : null;
-    const isPicked = pendingSwapPick && pendingSwapPick.uid === uid;
-    if (oc) {
-      return `
-        <div style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
-          ${buildCardHTML(oc, {
-            onTap: `onRosterSlotTap('bench', ${bIdx}, 'ANY', '${uid}')`,
-            footer: `<div style="text-align:center; font-size:0.7rem; color:${isPicked ? '#4ade80' : '#38bdf8'}; font-weight:800;">${isPicked ? '✓ Selezionato per scambio' : `Panchina #${bIdx+1}`}</div>`
-          })}
-        </div>
-      `;
+  if (pendingSwapPick) {
+    if (pendingSwapPick.uid === uid) {
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
     }
-    return `
-      <div class="tcg-card" style="justify-content:center; align-items:center; min-height:175px; border-style:dashed;" onclick="onRosterSlotTap('bench', ${bIdx}, 'ANY', null)">
-        <div style="font-size:1.5rem;">➕</div>
-        <div style="font-weight:800; font-size:0.8rem;">Panchina #${bIdx+1}</div>
-      </div>
-    `;
-  }).join('');
+    const firstOc = getOwnedCard(pendingSwapPick.uid);
+    const secondOc = getOwnedCard(uid);
+    const firstCh = getChar(firstOc.charId);
+    const secondCh = getChar(secondOc.charId);
 
-  const filtered = userData.collection.filter(oc => {
-    if (colRoleFilter === 'ALL') return true;
-    return getChar(oc.charId).roles.includes(colRoleFilter);
-  });
-  document.getElementById('colCount').textContent = userData.collection.length;
-  document.getElementById('collectionGrid').innerHTML = filtered.map(oc => {
-    const isPicked = pendingSwapPick && pendingSwapPick.uid === oc.uid;
-    return `
-      <div style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
-        ${buildCardHTML(oc, {
-          onTap: `onCollectionCardTap('${oc.uid}')`,
-          footer: `<div style="text-align:center; font-size:0.65rem; color:${isPicked ? '#4ade80' : '#94a3b8'};">${isPicked ? '✓ Selezionato' : 'Tocca per scambiare · Tieni premuto: Info'}</div>`
-        })}
-      </div>
-    `;
-  }).join('');
+    if (pendingSwapPick.source === 'starter') {
+      const firstPos = defaultFormationPositions(slot.formation)[pendingSwapPick.posIdx];
+      if (!secondCh.roles.includes(firstPos.slotRole)) {
+        alert(`${secondCh.name} non è compatibile con il ruolo ${firstPos.slotRole}!`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
+    }
+    if (type === 'starter') {
+      if (!firstCh.roles.includes(requiredRole)) {
+        alert(`${firstCh.name} non è compatibile con il ruolo ${requiredRole}!`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
+    }
+
+    performDirectSwap(pendingSwapPick, { source: type, posIdx, uid });
+    pendingSwapPick = null;
+    renderTeamAndCollection();
+    return;
+  }
+
+  pendingSwapPick = { source: type, posIdx, uid, requiredRole };
+  renderTeamAndCollection();
 }
 
-function changeEditedSlot(idx) {
-  editedSlotIdx = parseInt(idx, 10);
+function onCollectionCardTap(uid) {
+  const slot = userData.slots[editedSlotIdx];
+
+  if (pendingSwapPick) {
+    if (pendingSwapPick.uid === uid) {
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
+    if (pendingSwapPick.source === 'starter' || pendingSwapPick.source === 'bench') {
+      const colCh = getChar(getOwnedCard(uid).charId);
+      if (pendingSwapPick.source === 'starter') {
+        const posRole = defaultFormationPositions(slot.formation)[pendingSwapPick.posIdx].slotRole;
+        if (!colCh.roles.includes(posRole)) {
+          alert(`${colCh.name} non può giocare in ruolo ${posRole}!`);
+          pendingSwapPick = null;
+          renderTeamAndCollection();
+          return;
+        }
+        slot.starters[pendingSwapPick.posIdx] = uid;
+      } else {
+        slot.bench[pendingSwapPick.posIdx] = uid;
+      }
+      saveUserData();
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
+  }
+
+  pendingSwapPick = { source: 'collection', posIdx: null, uid, requiredRole: 'ANY' };
   renderTeamAndCollection();
 }
-function renameCurrentSlot(val) {
-  if (!val.trim()) return;
-  userData.slots[editedSlotIdx].name = val.trim();
+
+function performDirectSwap(pickA, pickB) {
+  const slot = userData.slots[editedSlotIdx];
+
+  if (pickA.source === 'starter') slot.starters[pickA.posIdx] = pickB.uid;
+  else if (pickA.source === 'bench') slot.bench[pickA.posIdx] = pickB.uid;
+
+  if (pickB.source === 'starter') slot.starters[pickB.posIdx] = pickA.uid;
+  else if (pickB.source === 'bench') slot.bench[pickB.posIdx] = pickA.uid;
+
   saveUserData();
-  renderTeamAndCollection();
-}
-function changeSlotFormation(form) {
-  userData.slots[editedSlotIdx].formation = form;
-  saveUserData();
-  renderTeamAndCollection();
-}
-function setColRoleFilter(role, btn) {
-  colRoleFilter = role;
-  document.querySelectorAll('#colRoleFilters .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTeamAndCollection();
 }
 
 function openSlotAssignModal(type, posIdx, requiredRole) {
@@ -1391,7 +1269,6 @@ function openSlotAssignModal(type, posIdx, requiredRole) {
     return getChar(oc.charId).roles.includes(requiredRole);
   });
 
-  // Players currently in other starter/bench slots compatible with this slot
   const swapCandidates = userData.collection.filter(oc => {
     if (!usedUids.includes(oc.uid) || oc.uid === currentUid) return false;
     if (requiredRole === 'ANY') return true;
@@ -1404,6 +1281,7 @@ function openSlotAssignModal(type, posIdx, requiredRole) {
     </h3>
     <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
       ${currentUid ? `<button class="btn-danger" onclick="assignCardToSlot('${type}', ${posIdx}, null)">🗑️ Svuota Slot</button>` : ''}
+      ${currentUid ? `<button class="btn-primary" onclick="closeGenericModal(); openCardInspectModal('${currentUid}')">ℹ️ Info & Foto</button>` : ''}
       <button class="btn-dark" onclick="closeGenericModal()">Annulla</button>
     </div>
 
@@ -1431,7 +1309,6 @@ function assignCardToSlot(type, posIdx, uid) {
   const prevUidAtTarget = targetArr[posIdx];
 
   if (uid) {
-    // Check if uid was already in another starter or bench slot -> swap cleanly!
     const sIdx = slot.starters.indexOf(uid);
     const bIdx = slot.bench.indexOf(uid);
     if (sIdx !== -1) {
@@ -1466,7 +1343,6 @@ function openCardInspectModal(uid) {
           Ruolo: <strong>${c.roles.join('/')}</strong> · Elemento: <strong>${c.elem}</strong> · PT Max: <strong>${c.pt}</strong>
         </p>
 
-        <!-- Custom Photo Upload inside Character Info -->
         <div style="background:#0f172a; border:1px solid rgba(251,191,36,0.35); padding:10px; border-radius:10px; margin-bottom:10px;">
           <div style="font-size:0.8rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">🖼️ Foto Personalizzata sulla Carta</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -1603,7 +1479,7 @@ const BANNERS = [
   {
     id: 2,
     title: '🌟 GO & ARES: NUOVE STELLE (30 Carte Ufficiali)',
-    desc: 'Include Kaito Kuroda [SR · Leopardo delle Nevi], Nova Hoshino [SR · Balzo delle Costellazioni], Victor Blade GO, Sol Daystar e Bailong!',
+    desc: 'Include Victor Blade GO, Sol Daystar, Bailong e i talenti GO & Ares!',
     ratesText: 'Probabilità: SR 1.0% · R 8.0% · C 91.0%',
     srRate: 0.01, rRate: 0.08,
     featuredIds: ['g03', 'g04', 'g05', 'g10', 'g17']
@@ -1993,7 +1869,6 @@ function startMatch(mode, index) {
     });
   });
 
-  // Add 2 bench players for user
   (slot.bench || []).slice(0, 2).forEach((uid, bIdx) => {
     if (!uid) return;
     const bu = buildBenchUnitFromUid(uid, 'usr', bIdx);
@@ -2100,7 +1975,6 @@ function startMatch(mode, index) {
   renderMatchPitch();
 }
 
-/* During-Match Substitutions */
 function openMatchSubModal() {
   if (!matchState) return;
   const activeSide = matchState.turn;
@@ -2219,8 +2093,6 @@ function isGkTile(r, c) {
 
 function getShotRowPenalty(shooter) {
   if (!shooter) return 0;
-  // Row 0 = CPU GK, Row 7 = USR GK.
-  // Subtract 1 for each row of distance between shooter and opponent goalkeeper (excluding shooter's own row).
   const gkRow = shooter.side === 'usr' ? 0 : 7;
   return Math.max(0, Math.abs(shooter.r - gkRow) - 1);
 }
@@ -2238,10 +2110,8 @@ function getValidMovesForUnit(unit) {
       const nc = unit.c + dc;
       if (nr < 0 || nr > 7 || nc < 0 || nc > 2) continue;
       if (isGkTile(nr, nc)) continue;
-      // Same-team collision rule: a tile occupied by ANY teammate (even if K.O.) cannot be entered
       const anyAlly = matchState.units.find(u => u.side === unit.side && !u.onBench && u.r === nr && u.c === nc);
       if (anyAlly) continue;
-      // Opponent on tile: allowed to enter! Active opponent triggers clash if one has ball; K.O. opponent can be shared
       const activeOpp = matchState.units.find(u => u.side !== unit.side && !u.onBench && u.r === nr && u.c === nc && u.koTurns === 0);
       if (activeOpp && !unit.hasBall && !activeOpp.hasBall) continue;
       res.push({ r: nr, c: nc, isClash: !!activeOpp });
@@ -2298,7 +2168,6 @@ function renderMatchPitch() {
   const validPasses = (isPlayerTurn && selUnit && selUnit.side === matchState.turn && matchActionMode === 'pass')
     ? getValidPassesForUnit(selUnit) : [];
 
-  // Render left & right -1 row penalty columns
   let leftPenHTML = '';
   let rightPenHTML = '';
   for (let r = 0; r < 8; r++) {
@@ -2443,7 +2312,6 @@ function executePass(fromUnit, toUnit) {
   AudioEngine.sfxClick();
   logMatch(`⚽ ${fromUnit.name} passa la palla a ${toUnit.name}!`);
 
-  // Check if an active (non-K.O.) opponent is already occupying the receiver's tile
   const activeOppOnTile = matchState.units.find(
     u => u.side !== toUnit.side && !u.onBench && u.r === toUnit.r && u.c === toUnit.c && u.koTurns === 0
   );
