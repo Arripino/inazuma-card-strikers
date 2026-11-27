@@ -1286,7 +1286,6 @@ function renderTeamAndCollection() {
   document.getElementById('formationPicker').value = slot.formation;
 
   const posDefs = defaultFormationPositions(slot.formation);
-  // Group indices by pitch row from top (r=4 ATT) to bottom (r=7 POR) so the visual pitch matches the selected formation
   const rowOrder = [4, 5, 6, 7];
   const rowsHTML = rowOrder.map(rNum => {
     const rowItems = posDefs
@@ -1296,18 +1295,19 @@ function renderTeamAndCollection() {
     const slotsInRowHTML = rowItems.map(item => {
       const uid = slot.starters[item.idx];
       const oc = uid ? getOwnedCard(uid) : null;
+      const isPicked = pendingSwapPick && pendingSwapPick.uid === uid;
       if (oc) {
         return `
-          <div class="tactical-slot-card">
+          <div class="tactical-slot-card" style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
             ${buildCardHTML(oc, {
-              onTap: `openSlotAssignModal('starter', ${item.idx}, '${item.slotRole}')`,
-              footer: `<div style="text-align:center; font-size:0.65rem; color:#fde047; font-weight:800;">${item.slotRole}</div>`
+              onTap: `onRosterSlotTap('starter', ${item.idx}, '${item.slotRole}', '${uid}')`,
+              footer: `<div style="text-align:center; font-size:0.65rem; color:${isPicked ? '#4ade80' : '#fde047'}; font-weight:800;">${isPicked ? '✓ Selezionato' : item.slotRole}</div>`
             })}
           </div>
         `;
       }
       return `
-        <div class="tactical-empty-slot" onclick="openSlotAssignModal('starter', ${item.idx}, '${item.slotRole}')">
+        <div class="tactical-empty-slot" onclick="onRosterSlotTap('starter', ${item.idx}, '${item.slotRole}', null)">
           <div style="font-size:1.35rem;">➕</div>
           <div style="font-weight:900; font-size:0.82rem; color:#fde047;">${item.slotRole}</div>
           <div style="font-size:0.65rem; color:#cbd5e1;">Tocca per schierare</div>
@@ -1321,14 +1321,19 @@ function renderTeamAndCollection() {
   document.getElementById('benchGrid').innerHTML = [0, 1].map(bIdx => {
     const uid = slot.bench[bIdx];
     const oc = uid ? getOwnedCard(uid) : null;
+    const isPicked = pendingSwapPick && pendingSwapPick.uid === uid;
     if (oc) {
-      return buildCardHTML(oc, {
-        onTap: `openSlotAssignModal('bench', ${bIdx}, 'ANY')`,
-        footer: `<div style="text-align:center; font-size:0.7rem; color:#38bdf8; font-weight:800;">Panchina #${bIdx+1} · Pressione lunga: Info</div>`
-      });
+      return `
+        <div style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
+          ${buildCardHTML(oc, {
+            onTap: `onRosterSlotTap('bench', ${bIdx}, 'ANY', '${uid}')`,
+            footer: `<div style="text-align:center; font-size:0.7rem; color:${isPicked ? '#4ade80' : '#38bdf8'}; font-weight:800;">${isPicked ? '✓ Selezionato per scambio' : `Panchina #${bIdx+1}`}</div>`
+          })}
+        </div>
+      `;
     }
     return `
-      <div class="tcg-card" style="justify-content:center; align-items:center; min-height:175px; border-style:dashed;" onclick="openSlotAssignModal('bench', ${bIdx}, 'ANY')">
+      <div class="tcg-card" style="justify-content:center; align-items:center; min-height:175px; border-style:dashed;" onclick="onRosterSlotTap('bench', ${bIdx}, 'ANY', null)">
         <div style="font-size:1.5rem;">➕</div>
         <div style="font-weight:800; font-size:0.8rem;">Panchina #${bIdx+1}</div>
       </div>
@@ -1340,12 +1345,17 @@ function renderTeamAndCollection() {
     return getChar(oc.charId).roles.includes(colRoleFilter);
   });
   document.getElementById('colCount').textContent = userData.collection.length;
-  document.getElementById('collectionGrid').innerHTML = filtered.map(oc =>
-    buildCardHTML(oc, {
-      onTap: `openCardInspectModal('${oc.uid}')`,
-      footer: `<div style="text-align:center; font-size:0.65rem; color:#94a3b8;">Tocca o tieni premuto per Info & Foto</div>`
-    })
-  ).join('');
+  document.getElementById('collectionGrid').innerHTML = filtered.map(oc => {
+    const isPicked = pendingSwapPick && pendingSwapPick.uid === oc.uid;
+    return `
+      <div style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
+        ${buildCardHTML(oc, {
+          onTap: `onCollectionCardTap('${oc.uid}')`,
+          footer: `<div style="text-align:center; font-size:0.65rem; color:${isPicked ? '#4ade80' : '#94a3b8'};">${isPicked ? '✓ Selezionato' : 'Tocca per scambiare · Tieni premuto: Info'}</div>`
+        })}
+      </div>
+    `;
+  }).join('');
 }
 
 function changeEditedSlot(idx) {
