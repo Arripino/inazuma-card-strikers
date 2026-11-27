@@ -175,6 +175,65 @@
     padding: 8px 11px; max-height: 115px; overflow-y: auto; font-size: 0.78rem; color: #cbd5e1;
     width: 100%; max-width: 560px; line-height: 1.45;
   }
+  .tactical-pitch-wrap {
+    background: linear-gradient(180deg, #064e3b 0%, #047857 50%, #065f46 100%);
+    border: 3px solid #ecfdf5; border-radius: 18px; padding: 14px 10px;
+    position: relative; box-shadow: inset 0 0 36px rgba(0,0,0,0.45), 0 10px 25px rgba(0,0,0,0.4);
+    margin-bottom: 14px; overflow: hidden;
+  }
+  .tactical-pitch-wrap::before {
+    content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 2px;
+    background: rgba(236, 253, 245, 0.35); pointer-events: none;
+  }
+  .tactical-pitch-wrap::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px;
+    transform: translate(-50%, -50%); border: 2px solid rgba(236, 253, 245, 0.35);
+    border-radius: 50%; pointer-events: none;
+  }
+  .tactical-goal-box-top {
+    width: 44%; height: 26px; margin: 0 auto 8px auto;
+    border: 2px solid rgba(236, 253, 245, 0.45); border-top: none; border-radius: 0 0 10px 10px;
+    text-align: center; font-size: 0.65rem; font-weight: 900; color: rgba(236,253,245,0.7); line-height: 22px;
+  }
+  .tactical-goal-box-bot {
+    width: 48%; height: 26px; margin: 8px auto 0 auto;
+    border: 2px solid rgba(236, 253, 245, 0.55); border-bottom: none; border-radius: 10px 10px 0 0;
+    text-align: center; font-size: 0.65rem; font-weight: 900; color: rgba(236,253,245,0.8); line-height: 24px;
+  }
+  .tactical-rows {
+    display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2;
+  }
+  .tactical-row {
+    display: flex; justify-content: space-evenly; align-items: stretch; gap: 8px; flex-wrap: nowrap;
+  }
+  .tactical-slot-card {
+    width: 31%; max-width: 158px; min-width: 98px;
+  }
+  .tactical-slot-card .tcg-card {
+    padding: 6px; gap: 4px;
+  }
+  .tactical-slot-card .sprite-box {
+    height: 64px;
+  }
+  .tactical-slot-card .sprite-box svg {
+    width: 52px; height: 52px;
+  }
+  .tactical-slot-card .card-name {
+    font-size: 0.75rem;
+  }
+  .tactical-slot-card .tech-chip {
+    font-size: 0.6rem; padding: 2px 4px;
+  }
+  .tactical-empty-slot {
+    width: 31%; max-width: 158px; min-width: 98px; min-height: 156px;
+    border-radius: 14px; border: 2px dashed rgba(255,255,255,0.55);
+    background: rgba(15, 23, 42, 0.58); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    transition: transform 0.14s ease, background 0.15s ease;
+  }
+  .tactical-empty-slot:hover {
+    background: rgba(15, 23, 42, 0.82); transform: translateY(-2px);
+  }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
   .hidden { display: none !important; }
 </style>
@@ -353,8 +412,12 @@
         <input type="text" id="slotNameInput" placeholder="Nome Squadra..." onchange="renameCurrentSlot(this.value)" />
       </div>
 
-      <div style="font-size:0.82rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">TITOLARI (5) — Clicca uno slot per assegnare un giocatore compatibile col ruolo · Tieni premuto per info e foto</div>
-      <div id="startersGrid" class="card-grid" style="margin-bottom:14px;"></div>
+      <div style="font-size:0.82rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">FORMAZIONE IN CAMPO (5 Titolari) — Tocca uno slot per assegnare un giocatore · Tieni premuto per info e foto</div>
+      <div class="tactical-pitch-wrap">
+        <div class="tactical-goal-box-top">PORTA AVVERSARIA</div>
+        <div id="startersPitchRows" class="tactical-rows"></div>
+        <div class="tactical-goal-box-bot">LA TUA PORTA</div>
+      </div>
 
       <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">PANCHINA (2)</div>
       <div id="benchGrid" class="card-grid"></div>
@@ -1203,22 +1266,37 @@ function renderTeamAndCollection() {
   document.getElementById('formationPicker').value = slot.formation;
 
   const posDefs = defaultFormationPositions(slot.formation);
-  document.getElementById('startersGrid').innerHTML = posDefs.map((p, idx) => {
-    const uid = slot.starters[idx];
-    const oc = uid ? getOwnedCard(uid) : null;
-    if (oc) {
-      return buildCardHTML(oc, {
-        onTap: `openSlotAssignModal('starter', ${idx}, '${p.slotRole}')`,
-        footer: `<div style="text-align:center; font-size:0.7rem; color:#fde047; font-weight:800;">Posizione: ${p.slotRole} · Pressione lunga: Info</div>`
-      });
-    }
-    return `
-      <div class="tcg-card" style="justify-content:center; align-items:center; min-height:175px; border-style:dashed;" onclick="openSlotAssignModal('starter', ${idx}, '${p.slotRole}')">
-        <div style="font-size:1.5rem;">➕</div>
-        <div style="font-weight:800; font-size:0.8rem;">Slot ${p.slotRole}</div>
-      </div>
-    `;
+  // Group indices by pitch row from top (r=4 ATT) to bottom (r=7 POR) so the visual pitch matches the selected formation
+  const rowOrder = [4, 5, 6, 7];
+  const rowsHTML = rowOrder.map(rNum => {
+    const rowItems = posDefs
+      .map((p, idx) => ({ ...p, idx }))
+      .filter(item => item.r === rNum);
+    if (!rowItems.length) return '';
+    const slotsInRowHTML = rowItems.map(item => {
+      const uid = slot.starters[item.idx];
+      const oc = uid ? getOwnedCard(uid) : null;
+      if (oc) {
+        return `
+          <div class="tactical-slot-card">
+            ${buildCardHTML(oc, {
+              onTap: `openSlotAssignModal('starter', ${item.idx}, '${item.slotRole}')`,
+              footer: `<div style="text-align:center; font-size:0.65rem; color:#fde047; font-weight:800;">${item.slotRole}</div>`
+            })}
+          </div>
+        `;
+      }
+      return `
+        <div class="tactical-empty-slot" onclick="openSlotAssignModal('starter', ${item.idx}, '${item.slotRole}')">
+          <div style="font-size:1.35rem;">➕</div>
+          <div style="font-weight:900; font-size:0.82rem; color:#fde047;">${item.slotRole}</div>
+          <div style="font-size:0.65rem; color:#cbd5e1;">Tocca per schierare</div>
+        </div>
+      `;
+    }).join('');
+    return `<div class="tactical-row">${slotsInRowHTML}</div>`;
   }).join('');
+  document.getElementById('startersPitchRows').innerHTML = rowsHTML;
 
   document.getElementById('benchGrid').innerHTML = [0, 1].map(bIdx => {
     const uid = slot.bench[bIdx];
