@@ -667,96 +667,112 @@ function renderArtwork(charObj, isToken = false) {
 }
 
 const CHARACTERS = [
-  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'POR_C', realRarity:'C', pt:45, par:5, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'Capitano Indomito (+1 Parata se in svantaggio)', tech:{name:'Mano di Luce', phase:'Parata', bonus:2, pt:15} },
-  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:4, atk:6, def:4, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'Regista Geniale (+1 Passaggio)', tech:{name:'Pinguino Imperatore n°2', phase:'Tiro', bonus:4, pt:25} },
-  { id:'c03', banner:0, name:'Basile Hardy', roles:['ATT'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:50, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Istinto del Bomber', tech:{name:'Calcio Infuocato', phase:'Tiro', bonus:3, pt:20} },
-  { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, tiro:2, atk:3, def:5, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'Sentinella Difensiva', tech:{name:'Falce Rotante', phase:'Difesa', bonus:3, pt:20} },
-  { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'Scatto Rapido', tech:{name:'Tiro al Volo', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF','CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:4, def:4, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Freccia Azzurra', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:5, def:3, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Mago del Campo', tech:{name:'Danza del Vento', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'c08', banner:0, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:5, atk:3, def:2, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Stoccata Letale', tech:{name:'Stoccata Micidiale', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c09', banner:0, name:'Kevin Dragonfly', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:4, atk:3, def:2, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Grinta Pura', tech:{name:'Dragon Crash', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c10', banner:0, name:'Steve Eagle "Falco"', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:4, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Supporto Costante', tech:{name:'Passaggio Rapido', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'c11', banner:0, name:'Thomas Feldt', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:4, tiro:0, atk:2, def:3, hair:'#334155', kit:'#166534', trim:'#f8fafc', acc:'none', passive:'Riflessi Cyber', tech:{name:'Barriera Energetica', phase:'Parata', bonus:2, pt:15} },
-  { id:'c12', banner:0, name:'Johan Tassman "Talisman"', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:4, atk:3, def:2, hair:'#6b21a8', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Ombra Spettrale', tech:{name:'Tiro Fantasma', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c13', banner:0, name:'Sail Bluesea "Cloak"', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:4, def:3, hair:'#0f172a', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Illusione', tech:{name:'Nebbia Oscura', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'c14', banner:0, name:'Sonny Wright', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Spirito Inakuni', tech:{name:'Tiro Solare', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c15', banner:0, name:'Mickey Way', roles:['POR'], elem:'Albero', rarity:'POR_C', realRarity:'C', pt:42, par:4, tiro:0, atk:1, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Riflessi Selva', tech:{name:'Parata Pelosa', phase:'Parata', bonus:2, pt:15} },
-  { id:'c16', banner:0, name:'Albert Green', roles:['POR'], elem:'Fuoco', rarity:'POR_C', realRarity:'C', pt:42, par:4, tiro:0, atk:1, def:2, hair:'#15803d', kit:'#166534', trim:'#facc15', acc:'none', passive:'Guardiano di Farm (Muraglia Infinita con 2 DIF sulla riga difensiva)', tech:{name:'Muraglia Infinita', phase:'Parata', bonus:5, pt:20, reqDefRow:2} },
-  { id:'c17', banner:0, name:'Peter Drent', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:4, hair:'#475569', kit:'#115e59', trim:'#facc15', acc:'none', passive:'Stazza Imponente', tech:{name:'Terremoto', phase:'Difesa', bonus:2, pt:15} },
+  // --- BANNER 0: POOL INIZIALE (25 Carte) ---
+  // Mark Evans -> Raro (R), stats alte/elevate (max 4-5)
+  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:5, tiro:0, atk:4, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'Capitano Indomito (+1 Parata se in svantaggio)', tech:{name:'Mano di Luce', phase:'Parata', bonus:3, pt:20} },
+  // Jude Sharp -> SR, stats pro (max 6)
+  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:6, atk:6, def:6, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'Regista Geniale (+1 Passaggio)', tech:{name:'Pinguino Imperatore n°2', phase:'Tiro', bonus:4, pt:25} },
+  // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
+  { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:42, tiro:3, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Spirito Libero', tech:{name:'Tiro Incrociato', phase:'Tiro', bonus:2, pt:15} },
+  // Malcolm Night -> Raro (R), stats alte/elevate (max 4-5)
+  { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, tiro:4, atk:4, def:5, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'Sentinella Difensiva', tech:{name:'Falce Rotante', phase:'Difesa', bonus:3, pt:20} },
+  // Comuni (C) -> misto basse (<=2) e medie (<=3)
+  { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'Scatto Rapido', tech:{name:'Tiro al Volo', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF','CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Freccia Azzurra', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Mago del Campo', tech:{name:'Danza del Vento', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'c08', banner:0, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Stoccata Letale', tech:{name:'Stoccata Micidiale', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c09', banner:0, name:'Kevin Dragonfly', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:2, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Grinta Pura', tech:{name:'Dragon Crash', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c10', banner:0, name:'Steve Eagle "Falco"', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Supporto Costante', tech:{name:'Passaggio Rapido', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c11', banner:0, name:'Thomas Feldt', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:2, hair:'#334155', kit:'#166534', trim:'#f8fafc', acc:'none', passive:'Riflessi Cyber', tech:{name:'Barriera Energetica', phase:'Parata', bonus:2, pt:15} },
+  { id:'c12', banner:0, name:'Johan Tassman "Talisman"', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#6b21a8', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Ombra Spettrale', tech:{name:'Tiro Fantasma', phase:'Tiro', bonus:2, pt:15} },
+  // Sail Bluesea "Cloak" -> ATT e CEN, Fuoco, Ninja Dribbling (Dribbling +1), stat basse non sopra al 3 (max 2-3)
+  { id:'c13', banner:0, name:'Sail Bluesea "Cloak"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#0f172a', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Illusione', tech:{name:'Ninja Dribbling', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c14', banner:0, name:'Sonny Wright', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Spirito Inakuni', tech:{name:'Tiro Solare', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c15', banner:0, name:'Mickey Way', roles:['POR'], elem:'Albero', rarity:'POR_C', realRarity:'C', pt:42, par:3, tiro:0, atk:1, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Riflessi Selva', tech:{name:'Parata Pelosa', phase:'Parata', bonus:2, pt:15} },
+  { id:'c16', banner:0, name:'Albert Green', roles:['POR'], elem:'Fuoco', rarity:'POR_C', realRarity:'C', pt:42, par:3, tiro:0, atk:1, def:2, hair:'#15803d', kit:'#166534', trim:'#facc15', acc:'none', passive:'Guardiano di Farm (Muraglia Infinita con 2 DIF sulla riga difensiva)', tech:{name:'Muraglia Infinita', phase:'Parata', bonus:5, pt:20, reqDefRow:2} },
+  { id:'c17', banner:0, name:'Peter Drent', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#115e59', trim:'#facc15', acc:'none', passive:'Stazza Imponente', tech:{name:'Terremoto', phase:'Difesa', bonus:2, pt:15} },
   { id:'c18', banner:0, name:'Mark Gambling "Artist"', roles:['ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:1, hair:'#9333ea', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Gioco d’Azzardo', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c19', banner:0, name:'Light Nobel "Novel"', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:1, hair:'#ea580c', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Soffio Leggero', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:4, atk:3, def:2, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Ombra Silenziosa', tech:{name:'Tornado Oscuro', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:4, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Presenza Inquietante', tech:{name:'Spirale Difensiva', phase:'Difesa', bonus:2, pt:15} },
-  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:5, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Blocco Invalicabile (+1 quando intercetta un tiro)', tech:{name:'Muro di Roccia', phase:'Blocco', bonus:2, pt:15} },
-  { id:'c23', banner:0, name:'Tamugan Jar', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:42, tiro:4, atk:3, def:2, hair:'#78350f', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Istinto Selvaggio', tech:{name:'Zanne d\'Avorio', phase:'Tiro', bonus:2, pt:15} },
-  { id:'c24', banner:0, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:4, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'Marcatura Stretta', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
-  { id:'c25', banner:0, name:'Tod Ironside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:4, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Tenacia', tech:{name:'Scivolata Decisa', phase:'Difesa', bonus:1, pt:10} },
+  { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Ombra Silenziosa', tech:{name:'Tornado Oscuro', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Presenza Inquietante', tech:{name:'Spirale Difensiva', phase:'Difesa', bonus:2, pt:15} },
+  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Blocco Invalicabile (+1 quando intercetta un tiro)', tech:{name:'Muro di Roccia', phase:'Blocco', bonus:2, pt:15} },
+  { id:'c23', banner:0, name:'Tamugan Jar', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:42, tiro:3, atk:3, def:2, hair:'#78350f', kit:'#581c87', trim:'#facc15', acc:'none', passive:'Istinto Selvaggio', tech:{name:'Zanne d\'Avorio', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c24', banner:0, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'Marcatura Stretta', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
+  // Toad Ironside -> Fuoco, Dribbling Illusorio (Dribbling +2), Comune (max 3)
+  { id:'c25', banner:0, name:'Toad Ironside', roles:['DIF'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Tenacia', tech:{name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:15} },
 
-  { id:'b01', banner:1, name:'Axel Blaze', roles:['ATT'], elem:'Fuoco', realRarity:'SR', pt:65, tiro:7, atk:5, def:2, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Centravanti di Fuoco (+1 Tiro in area)', tech:{name:'Tornado di Fuoco', phase:'Tiro', bonus:4, pt:25} },
-  { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:5, def:6, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'Doppia Anima (+1 in Difesa e Tiro)', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:4, pt:25} },
-  { id:'b03', banner:1, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:6, def:3, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'Grazia Divina', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:20} },
-  { id:'b04', banner:1, name:'Xavier Foster "Xene"', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:6, atk:5, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'Potenza Cosmica', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:20} },
-  { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:55, par:6, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'Guardiano Imperiale', tech:{name:'Scudo di Forza', phase:'Parata', bonus:3, pt:20} },
-  { id:'b06', banner:1, name:'Caleb Stonewall', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:5, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'Gioco Sporco', tech:{name:'Finta Tagliente', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'b07', banner:1, name:'Austin Hobbes', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Talento Naturale', tech:{name:'Ruggito della Tigre', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b08', banner:1, name:'Hurley Kane', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:3, def:4, hair:'#f472b6', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Onda Travolgente', tech:{name:'Torre Tsunami', phase:'Difesa', bonus:2, pt:15} },
-  { id:'b09', banner:1, name:'Darren LaChance', roles:['POR'], elem:'Albero', realRarity:'C', pt:45, par:4, tiro:0, atk:2, def:3, hair:'#92400e', kit:'#166534', trim:'#facc15', acc:'none', passive:'Erede di Mark', tech:{name:'Mano del Colosso', phase:'Parata', bonus:2, pt:15} },
-  { id:'b10', banner:1, name:'Scott Banyan', roles:['DIF'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:3, def:4, hair:'#38bdf8', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Piccolo Folletto', tech:{name:'Turbine', phase:'Difesa', bonus:2, pt:15} },
-  { id:'b11', banner:1, name:'Bobby Shearer', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Scivolata Precisa', tech:{name:'Scivolata Micidiale', phase:'Difesa', bonus:2, pt:15} },
-  { id:'b12', banner:1, name:'William Glass', roles:['ATT'], elem:'Albero', realRarity:'C', pt:40, tiro:3, atk:3, def:2, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'Colpo di Fortuna', tech:{name:'Tiro Occhiali', phase:'Tiro', bonus:1, pt:10} },
-  { id:'b13', banner:1, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:4, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Agilità Kung-Fu', tech:{name:'Vortice Rapido', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'b14', banner:1, name:'Max Carson', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:3, atk:4, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Cappello Portafortuna', tech:{name:'Finta Veloce', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:3, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Tiro dalla Distanza', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
-  { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'Colpo d’Aria', tech:{name:'Difesa Tagliente', phase:'Difesa', bonus:2, pt:15} },
-  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:5, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Forza della Natura', tech:{name:'Colpo del Gigante', phase:'Blocco', bonus:2, pt:15} },
-  { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR','ATT'], elem:'Fuoco', realRarity:'C', pt:45, par:4, tiro:4, atk:3, def:3, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'Doppio Ruolo Alius', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
-  { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:4, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Velocità Stellare', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'Gelo Puro', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b21', banner:1, name:'Claude Beacons "Torch"', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'Fiamma Ardente', tech:{name:'Colpo Solare', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'Meteora Bianca', tech:{name:'Spada di Odino', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:4, def:3, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'Capitano Unicorno', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'Ritmo Esplosivo', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:5, atk:3, def:2, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'Cavaliere Inglese', tech:{name:'Excalibur', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:5, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'Muro d’Acciaio', tech:{name:'Difesa d’Acciaio', phase:'Blocco', bonus:2, pt:15} },
-  { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:5, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'Portiere Leggendario', tech:{name:'Mano Suprema X', phase:'Parata', bonus:2, pt:15} },
-  { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:5, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Vento Nuovo', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:4, def:4, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Direttore d’Orchestra', tech:{name:'Tocco Virtuoso', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'b30', banner:1, name:'Gabriel Garcia', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Anticipo Pulito', tech:{name:'Rete di Caccia', phase:'Difesa', bonus:2, pt:15} },
+  // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
+  // SR -> stats pro (max 6)
+  { id:'b01', banner:1, name:'Axel Blaze', roles:['ATT'], elem:'Fuoco', realRarity:'SR', pt:65, tiro:6, atk:6, def:5, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Centravanti di Fuoco (+1 Tiro in area)', tech:{name:'Tornado di Fuoco', phase:'Tiro', bonus:4, pt:25} },
+  { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:6, def:6, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'Doppia Anima (+1 in Difesa e Tiro)', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:4, pt:25} },
+  // R -> stats alte (<=4) ed elevate (<=5)
+  { id:'b03', banner:1, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:5, def:4, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'Grazia Divina', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:20} },
+  { id:'b04', banner:1, name:'Xavier Foster "Xene"', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:5, def:4, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'Potenza Cosmica', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:20} },
+  { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:55, par:5, tiro:0, atk:4, def:4, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'Guardiano Imperiale', tech:{name:'Scudo di Forza', phase:'Parata', bonus:3, pt:20} },
+  // C -> misto basse (<=2) e medie (<=3)
+  { id:'b06', banner:1, name:'Caleb Stonewall', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'Gioco Sporco', tech:{name:'Finta Tagliente', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b07', banner:1, name:'Austin Hobbes', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Talento Naturale', tech:{name:'Ruggito della Tigre', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b08', banner:1, name:'Hurley Kane', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Onda Travolgente', tech:{name:'Torre Tsunami', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b09', banner:1, name:'Darren LaChance', roles:['POR'], elem:'Albero', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#92400e', kit:'#166534', trim:'#facc15', acc:'none', passive:'Erede di Mark', tech:{name:'Mano del Colosso', phase:'Parata', bonus:2, pt:15} },
+  { id:'b10', banner:1, name:'Scott Banyan', roles:['DIF'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#38bdf8', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Piccolo Folletto', tech:{name:'Turbine', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b11', banner:1, name:'Bobby Shearer', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Scivolata Precisa', tech:{name:'Scivolata Micidiale', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b12', banner:1, name:'William Glass', roles:['ATT'], elem:'Albero', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'Colpo di Fortuna', tech:{name:'Tiro Occhiali', phase:'Tiro', bonus:1, pt:10} },
+  { id:'b13', banner:1, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Agilità Kung-Fu', tech:{name:'Vortice Rapido', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'b14', banner:1, name:'Max Carson', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Cappello Portafortuna', tech:{name:'Finta Veloce', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Tiro dalla Distanza', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
+  { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'Colpo d’Aria', tech:{name:'Difesa Tagliente', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Forza della Natura', tech:{name:'Colpo del Gigante', phase:'Blocco', bonus:2, pt:15} },
+  { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR','ATT'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:3, atk:3, def:2, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'Doppio Ruolo Alius', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
+  { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'Velocità Stellare', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'Gelo Puro', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b21', banner:1, name:'Claude Beacons "Torch"', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'Fiamma Ardente', tech:{name:'Colpo Solare', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'Meteora Bianca', tech:{name:'Spada di Odino', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'Capitano Unicorno', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'Ritmo Esplosivo', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'Cavaliere Inglese', tech:{name:'Excalibur', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'Muro d’Acciaio', tech:{name:'Difesa d’Acciaio', phase:'Blocco', bonus:2, pt:15} },
+  { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'Portiere Leggendario', tech:{name:'Mano Suprema X', phase:'Parata', bonus:2, pt:15} },
+  { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Vento Nuovo', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Direttore d’Orchestra', tech:{name:'Tocco Virtuoso', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b30', banner:1, name:'Gabriel Garcia', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Anticipo Pulito', tech:{name:'Rete di Caccia', phase:'Difesa', bonus:2, pt:15} },
 
-  { id:'g03', banner:2, name:'Victor Blade GO', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:6, atk:5, def:2, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Fiamma del Impero', tech:{name:'Spada di Fuoco', phase:'Tiro', bonus:3, pt:20} },
-  { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:6, def:2, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'Sole Nascente', tech:{name:'Raggio Solare', phase:'Tiro', bonus:3, pt:20} },
-  { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:6, atk:5, def:2, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'Drago Bianco', tech:{name:'Drago Bianco V2', phase:'Tiro', bonus:3, pt:20} },
-  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:5, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Torre di Raimon', tech:{name:'Atlante', phase:'Blocco', bonus:2, pt:15} },
-  { id:'g07', banner:2, name:'Ryoma Nishiki', roles:['CEN','ATT'], elem:'Montagna', realRarity:'C', pt:45, tiro:4, atk:4, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Spirito Samurai', tech:{name:'Fendente del Samurai', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g08', banner:2, name:'Samguk Han', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:5, tiro:0, atk:2, def:3, hair:'#1e293b', kit:'#059669', trim:'#facc15', acc:'none', passive:'Guardiano della Foresta', tech:{name:'Colpo della Foresta', phase:'Parata', bonus:2, pt:15} },
-  { id:'g09', banner:2, name:'Lucian Dark', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#0f172a', kit:'#312e81', trim:'#a855f7', acc:'none', passive:'Ombra Fredda', tech:{name:'Catene d’Ombra', phase:'Difesa', bonus:2, pt:15} },
-  { id:'g10', banner:2, name:'Tezcat', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:5, atk:4, def:2, hair:'#a855f7', kit:'#312e81', trim:'#facc15', acc:'none', passive:'Principe Solitario', tech:{name:'Tiro del Drago Nero', phase:'Tiro', bonus:2, pt:15} },
-  { id:'g11', banner:2, name:'Goldie Lemmon', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:4, def:3, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Vento d’Oro', tech:{name:'Soffio d’Oro', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g12', banner:2, name:'Eugene Peabody', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:4, def:3, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Passaggio Preciso', tech:{name:'Finta Rapida', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'g13', banner:2, name:'Aitor Cazador', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#0f766e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Cacciatore Silenzioso', tech:{name:'Trappola Silvestre', phase:'Difesa', bonus:2, pt:15} },
-  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:1, atk:2, def:4, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Resistenza', tech:{name:'Blocco Solido', phase:'Blocco', bonus:1, pt:10} },
-  { id:'g15', banner:2, name:'Michael Ballzack', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:4, def:3, hair:'#92400e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Agilità', tech:{name:'Scatto Veloce', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'g16', banner:2, name:'Gabi Garcia GO', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Anticipo', tech:{name:'Rete Nebulosa', phase:'Difesa', bonus:2, pt:15} },
-  { id:'g17', banner:2, name:'Elliot Ember', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:5, atk:4, def:2, hair:'#ea580c', kit:'#1e3a8a', trim:'#f97316', acc:'spiky', passive:'Braci Ardenti', tech:{name:'Fiamma di Ares', phase:'Tiro', bonus:2, pt:15} },
-  { id:'g18', banner:2, name:'Heath Moore', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:5, def:3, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Visione Chiave', tech:{name:'Passaggio Stella', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g19', banner:2, name:'Duske Grayling', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:3, def:5, hair:'#475569', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Scudo Polare', tech:{name:'Muraglia Artica', phase:'Blocco', bonus:2, pt:15} },
-  { id:'g20', banner:2, name:'Cliff Parker', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:4, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#ca8a04', trim:'#1e293b', acc:'none', passive:'Riflessi Montani', tech:{name:'Presa di Roccia', phase:'Parata', bonus:2, pt:15} },
-  { id:'g21', banner:2, name:'Nino Nango', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#dc2626', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Grinta Osea', tech:{name:'Tiro Osea', phase:'Tiro', bonus:2, pt:15} },
-  { id:'g22', banner:2, name:'Basile Hardy Ares', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Scatto Solare', tech:{name:'Fiamma Rapida', phase:'Tiro', bonus:2, pt:15} },
-  { id:'g23', banner:2, name:'Xavier Foster Ares', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#0284c7', trim:'#facc15', acc:'spiky', passive:'Cometa', tech:{name:'Cometa Veloce', phase:'Tiro', bonus:2, pt:15} },
-  { id:'g24', banner:2, name:'Valentin Eisner', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:4, def:3, hair:'#e0f2fe', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'Gelo Lucente', tech:{name:'Dribbling Cristallo', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g25', banner:2, name:'Percival Travis', roles:['DIF'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:4, hair:'#15803d', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Copertura', tech:{name:'Scivolata Verde', phase:'Difesa', bonus:1, pt:10} },
-  { id:'g26', banner:2, name:'Lucien Dark Ares', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:4, def:3, hair:'#0f172a', kit:'#1e293b', trim:'#a855f7', acc:'none', passive:'Strategia', tech:{name:'Finta d’Ombra', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g27', banner:2, name:'Aiden Froste', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:4, atk:4, def:2, hair:'#e0f2fe', kit:'#1e3a8a', trim:'#facc15', acc:'scarf', passive:'Raffica Bianca', tech:{name:'Slalom Bianco', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g28', banner:2, name:'Sandra Fischer', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:4, def:3, hair:'#0d9488', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Precisione', tech:{name:'Passaggio Teso', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'g29', banner:2, name:'Colton Hayes', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:1, atk:3, def:4, hair:'#78350f', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Contrasto', tech:{name:'Presa Dura', phase:'Difesa', bonus:1, pt:10} },
-  { id:'g30', banner:2, name:'Zack Avalon', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:4, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Equilibrio', tech:{name:'Passo Silvano', phase:'Dribbling', bonus:2, pt:15} }
+  // --- BANNER 2: GO & ARES: NUOVE STELLE (28 Carte nel gacha + 2 Speciali SR in Negozio) ---
+  // R -> stats alte (<=4) ed elevate (<=5)
+  { id:'g03', banner:2, name:'Victor Blade GO', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:4, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Fiamma del Impero', tech:{name:'Spada di Fuoco', phase:'Tiro', bonus:3, pt:20} },
+  { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:5, def:4, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'Sole Nascente', tech:{name:'Raggio Solare', phase:'Tiro', bonus:3, pt:20} },
+  { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:4, def:4, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'Drago Bianco', tech:{name:'Drago Bianco V2', phase:'Tiro', bonus:3, pt:20} },
+  // C -> misto basse (<=2) e medie (<=3)
+  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Torre di Raimon', tech:{name:'Atlante', phase:'Blocco', bonus:2, pt:15} },
+  { id:'g07', banner:2, name:'Ryoma Nishiki', roles:['CEN','ATT'], elem:'Montagna', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Spirito Samurai', tech:{name:'Fendente del Samurai', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g08', banner:2, name:'Samguk Han', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#1e293b', kit:'#059669', trim:'#facc15', acc:'none', passive:'Guardiano della Foresta', tech:{name:'Colpo della Foresta', phase:'Parata', bonus:2, pt:15} },
+  { id:'g09', banner:2, name:'Lucian Dark', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#0f172a', kit:'#312e81', trim:'#a855f7', acc:'none', passive:'Ombra Fredda', tech:{name:'Catene d’Ombra', phase:'Difesa', bonus:2, pt:15} },
+  { id:'g10', banner:2, name:'Tezcat', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#a855f7', kit:'#312e81', trim:'#facc15', acc:'none', passive:'Principe Solitario', tech:{name:'Tiro del Drago Nero', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g11', banner:2, name:'Goldie Lemmon', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Vento d’Oro', tech:{name:'Soffio d’Oro', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g12', banner:2, name:'Eugene Peabody', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Passaggio Preciso', tech:{name:'Finta Rapida', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'g13', banner:2, name:'Aitor Cazador', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#0f766e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Cacciatore Silenzioso', tech:{name:'Trappola Silvestre', phase:'Difesa', bonus:2, pt:15} },
+  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Resistenza', tech:{name:'Blocco Solido', phase:'Blocco', bonus:1, pt:10} },
+  { id:'g15', banner:2, name:'Michael Ballzack', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#92400e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Agilità', tech:{name:'Scatto Veloce', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'g16', banner:2, name:'Gabi Garcia GO', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Anticipo', tech:{name:'Rete Nebulosa', phase:'Difesa', bonus:2, pt:15} },
+  { id:'g17', banner:2, name:'Elliot Ember', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#ea580c', kit:'#1e3a8a', trim:'#f97316', acc:'spiky', passive:'Braci Ardenti', tech:{name:'Fiamma di Ares', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g18', banner:2, name:'Heath Moore', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Visione Chiave', tech:{name:'Passaggio Stella', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g19', banner:2, name:'Duske Grayling', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Scudo Polare', tech:{name:'Muraglia Artica', phase:'Blocco', bonus:2, pt:15} },
+  { id:'g20', banner:2, name:'Cliff Parker', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#ca8a04', trim:'#1e293b', acc:'none', passive:'Riflessi Montani', tech:{name:'Presa di Roccia', phase:'Parata', bonus:2, pt:15} },
+  { id:'g21', banner:2, name:'Nino Nango', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#dc2626', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Grinta Osea', tech:{name:'Tiro Osea', phase:'Tiro', bonus:2, pt:15} },
+  // Basile Hardy (tolto "Ares" dal nome) -> Comune (max 3)
+  { id:'g22', banner:2, name:'Basile Hardy', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#dc2626', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'Scatto Solare', tech:{name:'Fiamma Rapida', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g23', banner:2, name:'Xavier Foster Ares', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#dc2626', kit:'#0284c7', trim:'#facc15', acc:'spiky', passive:'Cometa', tech:{name:'Cometa Veloce', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g24', banner:2, name:'Valentin Eisner', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#e0f2fe', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'Gelo Lucente', tech:{name:'Dribbling Cristallo', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g25', banner:2, name:'Percival Travis', roles:['DIF'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#15803d', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Copertura', tech:{name:'Scivolata Verde', phase:'Difesa', bonus:1, pt:10} },
+  { id:'g26', banner:2, name:'Lucien Dark Ares', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#0f172a', kit:'#1e293b', trim:'#a855f7', acc:'none', passive:'Strategia', tech:{name:'Finta d’Ombra', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g27', banner:2, name:'Aiden Froste', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#e0f2fe', kit:'#1e3a8a', trim:'#facc15', acc:'scarf', passive:'Raffica Bianca', tech:{name:'Slalom Bianco', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g28', banner:2, name:'Sandra Fischer', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#0d9488', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Precisione', tech:{name:'Passaggio Teso', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'g29', banner:2, name:'Colton Hayes', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#78350f', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'Contrasto', tech:{name:'Presa Dura', phase:'Difesa', bonus:1, pt:10} },
+  { id:'g30', banner:2, name:'Zack Avalon', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'Equilibrio', tech:{name:'Passo Silvano', phase:'Dribbling', bonus:2, pt:15} }
 ];
 
 const SPECIAL_CHARS_DATA = {
-  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:7, atk:5, def:2, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'Predatore delle Nevi (+1 Tiro in velocità)', tech:{name:'Leopardo delle Nevi', phase:'Tiro', bonus:4, pt:25} },
-  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:2, atk:4, def:7, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'Costellazione Protettrice (+1 Difesa)', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:4, pt:25} }
+  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:6, def:5, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'Predatore delle Nevi (+1 Tiro in velocità)', tech:{name:'Leopardo delle Nevi', phase:'Tiro', bonus:4, pt:25} },
+  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:5, atk:6, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'Costellazione Protettrice (+1 Difesa)', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:4, pt:25} }
 };
 
 const SHOP_SPECIAL_CHARS = [
@@ -1151,14 +1167,54 @@ function cancelCardLongPress() {
   pointerDownCoords = null;
 }
 
+function isCharIdAlreadyInSlot(slot, charId, excludeUids = []) {
+  if (!slot || !charId) return false;
+  const allUids = [...(slot.starters || []), ...(slot.bench || [])].filter(Boolean);
+  return allUids.some(u => {
+    if (excludeUids.includes(u)) return false;
+    const oc = getOwnedCard(u);
+    return oc && oc.charId === charId;
+  });
+}
+
+function sanitizeSlotNoDuplicateChars(slot) {
+  if (!slot) return;
+  const seenCharIds = new Set();
+  slot.starters = (slot.starters || []).map(uid => {
+    if (!uid) return null;
+    const oc = getOwnedCard(uid);
+    if (!oc) return null;
+    if (seenCharIds.has(oc.charId)) return null;
+    seenCharIds.add(oc.charId);
+    return uid;
+  });
+  slot.bench = (slot.bench || []).map(uid => {
+    if (!uid) return null;
+    const oc = getOwnedCard(uid);
+    if (!oc) return null;
+    if (seenCharIds.has(oc.charId)) return null;
+    seenCharIds.add(oc.charId);
+    return uid;
+  });
+}
+
 function onRosterSlotTap(type, posIdx, requiredRole, uid) {
   const slot = userData.slots[editedSlotIdx];
+  sanitizeSlotNoDuplicateChars(slot);
+  sanitizeSlotNoDuplicateChars(slot);
 
   if (!uid) {
     if (pendingSwapPick) {
-      const ch = getChar(getOwnedCard(pendingSwapPick.uid).charId);
+      const pickedOc = getOwnedCard(pendingSwapPick.uid);
+      const ch = getChar(pickedOc.charId);
       if (type === 'starter' && !ch.roles.includes(requiredRole)) {
         alert(`${ch.name} non può giocare in ruolo ${requiredRole}.`);
+        return;
+      }
+      if (isCharIdAlreadyInSlot(slot, pickedOc.charId, [pendingSwapPick.uid])) {
+        alert(`${ch.name} è già presente in questa squadra! Non puoi schierare doppioni.`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
         return;
       }
       assignCardToSlot(type, posIdx, pendingSwapPick.uid);
@@ -1179,6 +1235,13 @@ function onRosterSlotTap(type, posIdx, requiredRole, uid) {
     const secondOc = getOwnedCard(uid);
     const firstCh = getChar(firstOc.charId);
     const secondCh = getChar(secondOc.charId);
+
+    if (firstOc.charId === secondOc.charId) {
+      alert(`${firstCh.name} è lo stesso personaggio! Non possono esserci doppioni nella stessa squadra.`);
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
 
     if (pendingSwapPick.source === 'starter') {
       const firstPos = defaultFormationPositions(slot.formation)[pendingSwapPick.posIdx];
@@ -1210,6 +1273,9 @@ function onRosterSlotTap(type, posIdx, requiredRole, uid) {
 
 function onCollectionCardTap(uid) {
   const slot = userData.slots[editedSlotIdx];
+  sanitizeSlotNoDuplicateChars(slot);
+  const colOc = getOwnedCard(uid);
+  if (!colOc) return;
 
   if (pendingSwapPick) {
     if (pendingSwapPick.uid === uid) {
@@ -1218,7 +1284,14 @@ function onCollectionCardTap(uid) {
       return;
     }
     if (pendingSwapPick.source === 'starter' || pendingSwapPick.source === 'bench') {
-      const colCh = getChar(getOwnedCard(uid).charId);
+      const colCh = getChar(colOc.charId);
+      const excludeList = [pendingSwapPick.uid];
+      if (isCharIdAlreadyInSlot(slot, colOc.charId, excludeList)) {
+        alert(`${colCh.name} è già presente nella squadra! Non puoi mettere doppioni.`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
       if (pendingSwapPick.source === 'starter') {
         const posRole = defaultFormationPositions(slot.formation)[pendingSwapPick.posIdx].slotRole;
         if (!colCh.roles.includes(posRole)) {
@@ -1238,6 +1311,11 @@ function onCollectionCardTap(uid) {
     }
   }
 
+  if (isCharIdAlreadyInSlot(slot, colOc.charId, [])) {
+    alert(`${getChar(colOc.charId).name} è già in squadra: non puoi inserirlo una seconda volta.`);
+    return;
+  }
+
   pendingSwapPick = { source: 'collection', posIdx: null, uid, requiredRole: 'ANY' };
   renderTeamAndCollection();
 }
@@ -1251,16 +1329,26 @@ function performDirectSwap(pickA, pickB) {
   if (pickB.source === 'starter') slot.starters[pickB.posIdx] = pickA.uid;
   else if (pickB.source === 'bench') slot.bench[pickB.posIdx] = pickA.uid;
 
+  sanitizeSlotNoDuplicateChars(slot);
   saveUserData();
 }
 
 function openSlotAssignModal(type, posIdx, requiredRole) {
   const slot = userData.slots[editedSlotIdx];
+  sanitizeSlotNoDuplicateChars(slot);
   const currentUid = type === 'starter' ? slot.starters[posIdx] : slot.bench[posIdx];
   const usedUids = [...slot.starters, ...slot.bench].filter(Boolean);
+  const usedCharIds = usedUids
+    .filter(u => u !== currentUid)
+    .map(u => {
+      const oc = getOwnedCard(u);
+      return oc ? oc.charId : null;
+    })
+    .filter(Boolean);
 
   const freeCandidates = userData.collection.filter(oc => {
     if (usedUids.includes(oc.uid)) return false;
+    if (usedCharIds.includes(oc.charId)) return false;
     if (requiredRole === 'ANY') return true;
     return getChar(oc.charId).roles.includes(requiredRole);
   });
@@ -1281,11 +1369,11 @@ function openSlotAssignModal(type, posIdx, requiredRole) {
       <button class="btn-dark" onclick="closeGenericModal()">Annulla</button>
     </div>
 
-    <div style="font-size:0.82rem; font-weight:800; color:#4ade80; margin-bottom:6px;">Dalla Collezione (Liberi):</div>
+    <div style="font-size:0.82rem; font-weight:800; color:#4ade80; margin-bottom:6px;">Dalla Collezione (Liberi · Senza Doppioni):</div>
     <div class="card-grid" style="margin-bottom:14px;">
       ${freeCandidates.length ? freeCandidates.map(oc => buildCardHTML(oc, {
         onclick: `assignCardToSlot('${type}', ${posIdx}, '${oc.uid}')`
-      })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun giocatore libero compatibile nella collezione.</p>'}
+      })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun giocatore libero compatibile (o già presente in rosa).</p>'}
     </div>
 
     <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">Scambia con Titolare / Panchinaro Attuale:</div>
@@ -1305,6 +1393,11 @@ function assignCardToSlot(type, posIdx, uid) {
   const prevUidAtTarget = targetArr[posIdx];
 
   if (uid) {
+    const newOc = getOwnedCard(uid);
+    if (newOc && isCharIdAlreadyInSlot(slot, newOc.charId, [prevUidAtTarget, uid].filter(Boolean))) {
+      alert(`${getChar(newOc.charId).name} è già in squadra! Non puoi avere doppioni.`);
+      return;
+    }
     const sIdx = slot.starters.indexOf(uid);
     const bIdx = slot.bench.indexOf(uid);
     if (sIdx !== -1) {
@@ -1315,6 +1408,7 @@ function assignCardToSlot(type, posIdx, uid) {
   }
 
   targetArr[posIdx] = uid || null;
+  sanitizeSlotNoDuplicateChars(slot);
   saveUserData();
   closeGenericModal();
   renderTeamAndCollection();
