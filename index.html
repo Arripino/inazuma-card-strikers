@@ -2392,17 +2392,27 @@ function openMatchSubModal() {
   if (!isPlayerTurn) return;
 
   const benchPlayers = matchState.units.filter(u => u.side === activeSide && u.onBench);
-  const fieldPlayers = matchState.units.filter(u => u.side === activeSide && !u.onBench && !(u.r === 7 && u.c === 1) && !(u.r === 0 && u.c === 1));
+  const fieldPlayers = matchState.units.filter(u =>
+    u.side === activeSide &&
+    !u.onBench &&
+    !u.hasBall &&
+    !(u.r === 7 && u.c === 1) &&
+    !(u.r === 0 && u.c === 1)
+  );
 
   if (!benchPlayers.length) {
     alert('Non hai panchinari disponibili in questa squadra.');
+    return;
+  }
+  if (!fieldPlayers.length) {
+    alert('Nessun giocatore sostituibile disponibile (chi ha il pallone o è in porta non può essere sostituito).');
     return;
   }
 
   const html = `
     <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">🔄 SOSTITUZIONE IN CAMPO (Consuma 1 Mossa)</h3>
     <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:10px;">
-      Scegli un panchinaro e il giocatore di movimento in campo da sostituire (eredita posizione, palla e PT pieni):
+      Scegli un panchinaro e un giocatore in campo senza palla da sostituire (eredita posizione e PT pieni):
     </p>
     <div style="margin-bottom:10px;">
       <div style="font-size:0.78rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">1. Seleziona Panchinaro:</div>
@@ -2411,9 +2421,9 @@ function openMatchSubModal() {
       </select>
     </div>
     <div style="margin-bottom:14px;">
-      <div style="font-size:0.78rem; font-weight:800; color:#fde047; margin-bottom:4px;">2. Seleziona Giocatore in Campo da far uscire:</div>
+      <div style="font-size:0.78rem; font-weight:800; color:#fde047; margin-bottom:4px;">2. Seleziona Giocatore in Campo da far uscire (Senza Palla):</div>
       <select id="subFieldSelect">
-        ${fieldPlayers.map(fp => `<option value="${fp.uid}">${fp.name} (${fp.roles.join('/')} · ${fp.hasBall ? '⚽ Palla' : `Pos (${fp.r+1},${fp.c+1})`})</option>`).join('')}
+        ${fieldPlayers.map(fp => `<option value="${fp.uid}">${fp.name} (${fp.roles.join('/')} · Pos (${fp.r+1},${fp.c+1}))</option>`).join('')}
       </select>
     </div>
     <button class="btn-purple" style="width:100%; padding:12px;" onclick="executeMatchSubstitution()">🔄 CONFERMA SOSTITUZIONE</button>
@@ -2427,6 +2437,10 @@ function executeMatchSubstitution() {
   const benchUnit = matchState.units.find(u => u.uid === benchUid);
   const fieldUnit = matchState.units.find(u => u.uid === fieldUid);
   if (!benchUnit || !fieldUnit) return;
+  if (fieldUnit.hasBall) {
+    alert('Non puoi sostituire un giocatore che in questo momento ha il pallone!');
+    return;
+  }
 
   benchUnit.onBench = false;
   benchUnit.r = fieldUnit.r;
@@ -2558,8 +2572,8 @@ function renderMatchPitch() {
 
   const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
   const turnLbl = matchState.turn === 'usr'
-    ? `🟢 TOCCHETTI A TE (Mossa #${matchState.moveCount})`
-    : (matchState.mode === 'local' ? `🔴 TURNO GIOCATORE 2 (Mossa #${matchState.moveCount})` : `⏳ TURNO AVVERSARIO...`);
+    ? `🟢 TOCCHETTI A TE (Turno ${matchState.moveCount}/65)`
+    : (matchState.mode === 'local' ? `🔴 TURNO GIOCATORE 2 (Turno ${matchState.moveCount}/65)` : `⏳ TURNO AVVERSARIO... (Turno ${matchState.moveCount}/65)`);
   document.getElementById('turnIndicator').textContent = turnLbl;
 
   const tutBox = document.getElementById('tutorialBanner');
@@ -3221,6 +3235,10 @@ function handleGoalScored(scoringSide, scorerName) {
     endMatchVictory(matchState.scoreUsr >= 3);
     return;
   }
+  if (matchState.moveCount >= 65) {
+    endMatchByTurnLimit();
+    return;
+  }
 
   const concedingSide = scoringSide === 'usr' ? 'cpu' : 'usr';
   const usrCoords = [{r:7,c:1},{r:6,c:1},{r:5,c:0},{r:5,c:2},{r:4,c:1}];
@@ -3285,8 +3303,52 @@ function endMatchVictory(playerWon) {
   matchState = null;
 }
 
+function endMatchByTurnLimit() {
+  if (!matchState) return;
+  const usrScore = matchState.scoreUsr;
+  const cpuScore = matchState.scoreCpu;
+  const isDraw = usrScore === cpuScore;
+  const playerWon = usrScore > cpuScore;
+
+  const coins = isDraw
+    ? Math.round(matchState.rewardCoins * 0.5)
+    : (playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25));
+  const tickets = playerWon ? matchState.rewardTickets : 0;
+
+  userData.coins += coins;
+  userData.tickets += tickets;
+  userData.savedMatch = null;
+  saveUserData();
+
+  document.getElementById('matchScreen').classList.add('hidden');
+  document.getElementById('arenaLobby').classList.remove('hidden');
+  renderArenaLobby();
+
+  openGenericModal(`
+    <div style="text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:6px;">${isDraw ? '🤝' : (playerWon ? '🏆' : '💔')}</div>
+      <h2 style="color:${isDraw ? '#38bdf8' : (playerWon ? '#fbbf24' : '#f87171')}; font-weight:900; margin-bottom:6px;">
+        ${isDraw ? 'FINE DEI 65 TURNI — PAREGGIO!' : (playerWon ? 'FINE DEI 65 TURNI — VITTORIA!' : 'FINE DEI 65 TURNI — SCONFITTA!')}
+      </h2>
+      <p style="font-size:0.92rem; color:#e2e8f0; margin-bottom:12px;">
+        Risultato Finale al 65° Turno: <strong>TU ${usrScore} - ${cpuScore} AVV</strong>
+      </p>
+      <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
+        Ricompense: +${coins} 🪙 · +${tickets} 🎫
+      </div>
+      <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
+    </div>
+  `);
+  matchState = null;
+}
+
 function advanceTurn() {
   if (!matchState) return;
+  if (matchState.moveCount >= 65) {
+    endMatchByTurnLimit();
+    return;
+  }
+
   const nextSide = matchState.turn === 'usr' ? 'cpu' : 'usr';
   matchState.units.forEach(u => {
     if (u.side === nextSide && !u.onBench && u.koTurns > 0) u.koTurns--;
