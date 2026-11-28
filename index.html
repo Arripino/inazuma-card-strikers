@@ -2850,6 +2850,7 @@ function executeMoveOrClash(mover, targetR, targetC) {
   }
 
   if (mover.hasBall) {
+    logMatch(`⚔️ Scontro in Dribbling! ${mover.name} (con palla) sfida ${activeOpp.name} in (${targetR+1},${targetC+1})!`);
     startClash({
       type: 'dribble',
       attacker: mover,
@@ -2858,6 +2859,7 @@ function executeMoveOrClash(mover, targetR, targetC) {
       targetC
     });
   } else if (activeOpp.hasBall) {
+    logMatch(`⚔️ Scontro sulla palla! ${mover.name} affronta ${activeOpp.name} (con palla) in (${targetR+1},${targetC+1})!`);
     startClash({
       type: 'tackle',
       attacker: activeOpp,
