@@ -1678,7 +1678,7 @@ function openCharPreviewModal(charId) {
     ? `<div style="color:#c084fc; font-weight:800; margin-top:6px;">Slot Passiva (R / SR):</div>
        <div>${(ownedOc && ownedOc.ownedPassiveId)
          ? `🛡️ <strong>${getShopPassive(ownedOc.ownedPassiveId)?.name || ''}</strong> — ${getShopPassive(ownedOc.ownedPassiveId)?.desc || ''}`
-         : 'Slot Passiva vuoto (acquistabile in Negozio)'}</div>`
+         : 'Nessuna passiva equipaggiata'}</div>`
     : `<div style="color:#94a3b8; font-size:0.76rem; margin-top:6px;">Carta Comune (C): nessuno slot Passiva.</div>`;
 
   const uploadTargetUid = ownedOc ? ownedOc.uid : '';
@@ -1762,7 +1762,7 @@ function openCardInspectModal(uid) {
         <div style="background:#0f172a; padding:8px 10px; border-radius:10px; font-size:0.8rem; margin-bottom:10px;">
           ${(c.realRarity === 'R' || c.realRarity === 'SR') ? `
             <div style="color:#c084fc; font-weight:800;">Slot Passiva (Solo R / SR):</div>
-            <div>${oc.ownedPassiveId ? `🛡️ <strong>${getShopPassive(oc.ownedPassiveId)?.name || ''}</strong> — ${getShopPassive(oc.ownedPassiveId)?.desc || ''}` : (c.passive || 'Nessuna passiva equipaggiata')}</div>
+            <div>${oc.ownedPassiveId ? `🛡️ <strong>${getShopPassive(oc.ownedPassiveId)?.name || ''}</strong> — ${getShopPassive(oc.ownedPassiveId)?.desc || ''}` : 'Nessuna passiva equipaggiata'}</div>
             ${(userData.ownedPassives && userData.ownedPassives.length) ? `
               <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
                 <select id="equipPassiveSelect" style="flex:1; min-width:170px;">
