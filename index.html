@@ -868,7 +868,7 @@ const SHOP_PASSIVES = [
   { id:'p09', name:'Cuore di Capitan', desc:'+1 al dado totale quando i tuoi PT sono sotto il 50%.', price:900, applyLowPtBonus:1 },
   { id:'p10', name:'Occhio del Regista', desc:'+1 alla fase di Dribbling e Tiro.', price:900, applyDribbleShot:1 },
   { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa e Blocco.', price:800, applyDefBlock:1 },
-  { id:'p12', name:'Impatto Totale', desc:'+1 a Tiro, Dribbling, Difesa, Blocco e Parata.', price:1200, applyAllPhases:1 }
+  { id:'p12', name:'Impatto Totale', desc:'+1 a Tiro, Dribbling, Difesa, Blocco e Parata.', price:6000, applyAllPhases:1 }
 ];
 
 const SHOP_FRAMES = [
@@ -3127,7 +3127,7 @@ function resolveClashCalculation() {
     } else {
       resBanner.style.background = 'rgba(239,68,68,0.22)';
       resBanner.style.color = '#fca5a5';
-      resBanner.textContent = `🧤 PARATA DI ${pc.defender.name.toUpperCase()}! (${usrTotal} vs ${cpuTotal})`;
+      resBanner.textContent = `🧤 PARATA DI ${pc.defender.name.toUpperCase()}! ${pc.attacker.name} K.O. 2 turni (${usrTotal} vs ${cpuTotal})`;
     }
   } else if (pc.type === 'block') {
     if (atkWins) {
@@ -3163,8 +3163,9 @@ function finishClashModal() {
       return;
     } else {
       pc.attacker.hasBall = false;
+      pc.attacker.koTurns = 2;
       pc.defender.hasBall = true;
-      logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}!`);
+      logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}! ${pc.attacker.name} va K.O. per 2 turni!`);
       advanceTurn();
       return;
     }
