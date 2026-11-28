@@ -2857,6 +2857,14 @@ function executeMoveOrClash(mover, targetR, targetC) {
       targetR,
       targetC
     });
+  } else if (activeOpp.hasBall) {
+    startClash({
+      type: 'tackle',
+      attacker: activeOpp,
+      defender: mover,
+      targetR,
+      targetC
+    });
   } else {
     mover.r = targetR;
     mover.c = targetC;
