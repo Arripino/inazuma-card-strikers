@@ -2838,13 +2838,11 @@ function executeMoveOrClash(mover, targetR, targetC) {
       targetC
     });
   } else {
-    startClash({
-      type: 'tackle',
-      attacker: activeOpp,
-      defender: mover,
-      targetR,
-      targetC
-    });
+    mover.r = targetR;
+    mover.c = targetC;
+    AudioEngine.sfxClick();
+    logMatch(`👟 ${mover.name} entra nella casella (${targetR+1},${targetC+1}) condividendola con ${activeOpp.name}.`);
+    advanceTurn();
   }
 }
 
