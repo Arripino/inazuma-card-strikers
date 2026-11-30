@@ -481,8 +481,7 @@
         <button class="filter-btn active" onclick="setShopPhaseFilter('ALL', this)">Tutte le Fasi</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Tiro', this)">🔥 Tiro</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Dribbling', this)">⚡ Dribbling</button>
-        <button class="filter-btn" onclick="setShopPhaseFilter('Difesa', this)">🛡️ Difesa</button>
-        <button class="filter-btn" onclick="setShopPhaseFilter('Blocco', this)">🧱 Blocco</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('Difesa', this)">🛡️ Difesa (incl. Blocco)</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Parata', this)">🧤 Parata</button>
       </div>
       <div class="filter-bar">
@@ -703,7 +702,7 @@ const CHARACTERS = [
   { id:'c19', banner:0, name:'Light Nobel "Novel"', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:1, hair:'#ea580c', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado Oscuro', phase:'Tiro', bonus:2, pt:15} },
   { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Spirale Difensiva', phase:'Difesa', bonus:2, pt:15} },
-  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muro di Roccia', phase:'Blocco', bonus:2, pt:15} },
+  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muro di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
   { id:'c23', banner:0, name:'Tamugan Jar', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:42, tiro:3, atk:3, def:2, hair:'#78350f', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Zanne d\'Avorio', phase:'Tiro', bonus:2, pt:15} },
   { id:'c24', banner:0, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
   // Toad Ironside -> Fuoco, Dribbling Illusorio (Dribbling +2), Comune (max 3)
@@ -729,7 +728,7 @@ const CHARACTERS = [
   { id:'b14', banner:1, name:'Max Carson', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Finta Veloce', phase:'Dribbling', bonus:1, pt:10} },
   { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
   { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Difesa Tagliente', phase:'Difesa', bonus:2, pt:15} },
-  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Colpo del Gigante', phase:'Blocco', bonus:2, pt:15} },
+  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Colpo del Gigante', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
   { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR','ATT'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:3, atk:3, def:2, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
   { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:15} },
@@ -738,7 +737,7 @@ const CHARACTERS = [
   { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:15} },
   { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Blocco', bonus:2, pt:15} },
+  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
   { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano Suprema X', phase:'Parata', bonus:2, pt:15} },
   { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tocco Virtuoso', phase:'Dribbling', bonus:2, pt:15} },
@@ -750,7 +749,7 @@ const CHARACTERS = [
   { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:5, def:4, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Raggio Solare', phase:'Tiro', bonus:3, pt:20} },
   { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:4, def:4, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Drago Bianco V2', phase:'Tiro', bonus:3, pt:20} },
   // C -> misto basse (<=2) e medie (<=3)
-  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Atlante', phase:'Blocco', bonus:2, pt:15} },
+  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Atlante', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
   { id:'g07', banner:2, name:'Ryoma Nishiki', roles:['CEN','ATT'], elem:'Montagna', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Fendente del Samurai', phase:'Dribbling', bonus:2, pt:15} },
   { id:'g08', banner:2, name:'Samguk Han', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#1e293b', kit:'#059669', trim:'#facc15', acc:'none', passive:'', tech:{name:'Colpo della Foresta', phase:'Parata', bonus:2, pt:15} },
   { id:'g09', banner:2, name:'Lucian Dark', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#0f172a', kit:'#312e81', trim:'#a855f7', acc:'none', passive:'', tech:{name:'Catene d’Ombra', phase:'Difesa', bonus:2, pt:15} },
@@ -758,12 +757,12 @@ const CHARACTERS = [
   { id:'g11', banner:2, name:'Goldie Lemmon', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Soffio d’Oro', phase:'Dribbling', bonus:2, pt:15} },
   { id:'g12', banner:2, name:'Eugene Peabody', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Finta Rapida', phase:'Dribbling', bonus:1, pt:10} },
   { id:'g13', banner:2, name:'Aitor Cazador', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#0f766e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trappola Silvestre', phase:'Difesa', bonus:2, pt:15} },
-  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Blocco Solido', phase:'Blocco', bonus:1, pt:10} },
+  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Blocco Solido', phase:'Difesa', canBlock:true, bonus:1, pt:10} },
   { id:'g15', banner:2, name:'Michael Ballzack', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#92400e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scatto Veloce', phase:'Dribbling', bonus:1, pt:10} },
   { id:'g16', banner:2, name:'Gabi Garcia GO', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete Nebulosa', phase:'Difesa', bonus:2, pt:15} },
   { id:'g17', banner:2, name:'Elliot Ember', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#ea580c', kit:'#1e3a8a', trim:'#f97316', acc:'spiky', passive:'', tech:{name:'Fiamma di Ares', phase:'Tiro', bonus:2, pt:15} },
   { id:'g18', banner:2, name:'Heath Moore', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:3, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Passaggio Stella', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'g19', banner:2, name:'Duske Grayling', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muraglia Artica', phase:'Blocco', bonus:2, pt:15} },
+  { id:'g19', banner:2, name:'Duske Grayling', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#475569', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muraglia Artica', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
   { id:'g20', banner:2, name:'Cliff Parker', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#ca8a04', trim:'#1e293b', acc:'none', passive:'', tech:{name:'Presa di Roccia', phase:'Parata', bonus:2, pt:15} },
   { id:'g21', banner:2, name:'Nino Nango', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#dc2626', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Osea', phase:'Tiro', bonus:2, pt:15} },
   // Basile Hardy (tolto "Ares" dal nome) -> Comune (max 3)
@@ -797,8 +796,8 @@ const SHOP_TECHNIQUES = [
   { id:'t06', name:'Scatto Leggero', phase:'Dribbling', bonus:1, pt:10, price:90 },
   { id:'t07', name:'Contrasto Solido', phase:'Difesa', bonus:1, pt:10, price:90 },
   { id:'t08', name:'Guardia di Pietra', phase:'Difesa', bonus:1, pt:10, price:90 },
-  { id:'t09', name:'Muro Base', phase:'Blocco', bonus:1, pt:10, price:90 },
-  { id:'t10', name:'Scudo Basso', phase:'Blocco', bonus:1, pt:10, price:90 },
+  { id:'t09', name:'Muro Base', phase:'Difesa', canBlock:true, bonus:1, pt:10, price:90 },
+  { id:'t10', name:'Scudo Basso', phase:'Difesa', canBlock:true, bonus:1, pt:10, price:90 },
   { id:'t11', name:'Presa Sicura', phase:'Parata', bonus:1, pt:10, price:90 },
   { id:'t12', name:'Pugno d’Aria', phase:'Parata', bonus:1, pt:10, price:90 },
 
@@ -810,8 +809,8 @@ const SHOP_TECHNIQUES = [
   { id:'t18', name:'Passo Fantasma', phase:'Dribbling', bonus:2, pt:15, price:180 },
   { id:'t19', name:'Scivolata Polare', phase:'Difesa', bonus:2, pt:15, price:180 },
   { id:'t20', name:'Taglio del Vento', phase:'Difesa', bonus:2, pt:15, price:180 },
-  { id:'t21', name:'Barriera di Roccia', phase:'Blocco', bonus:2, pt:15, price:180 },
-  { id:'t22', name:'Scudo d’Acciaio', phase:'Blocco', bonus:2, pt:15, price:180 },
+  { id:'t21', name:'Barriera di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:15, price:180 },
+  { id:'t22', name:'Scudo d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:15, price:180 },
   { id:'t23', name:'Pugno Esplosivo', phase:'Parata', bonus:2, pt:15, price:180 },
   { id:'t24', name:'Mano Doppio Impatto', phase:'Parata', bonus:2, pt:15, price:180 },
 
@@ -823,8 +822,8 @@ const SHOP_TECHNIQUES = [
   { id:'t30', name:'Scia Stellare', phase:'Dribbling', bonus:3, pt:22, price:300 },
   { id:'t31', name:'Morsa del Drago', phase:'Difesa', bonus:3, pt:22, price:300 },
   { id:'t32', name:'Ciclone Difensivo', phase:'Difesa', bonus:3, pt:22, price:300 },
-  { id:'t33', name:'Montagna Invalicabile', phase:'Blocco', bonus:3, pt:22, price:300 },
-  { id:'t34', name:'Muraglia di Ghiaccio', phase:'Blocco', bonus:3, pt:22, price:300 },
+  { id:'t33', name:'Montagna Invalicabile', phase:'Difesa', canBlock:true, bonus:3, pt:22, price:300 },
+  { id:'t34', name:'Muraglia di Ghiaccio', phase:'Difesa', canBlock:true, bonus:3, pt:22, price:300 },
   { id:'t35', name:'Zanna di Bestia', phase:'Parata', bonus:3, pt:22, price:300 },
   { id:'t36', name:'Mano del Colosso EX', phase:'Parata', bonus:3, pt:22, price:300 },
 
@@ -835,7 +834,7 @@ const SHOP_TECHNIQUES = [
   { id:'t41', name:'Teletrasporto Spaziale', phase:'Dribbling', bonus:4, pt:30, price:460 },
   { id:'t42', name:'Paesaggio Glaciale', phase:'Difesa', bonus:4, pt:30, price:460 },
   { id:'t43', name:'Ragnatela Infernale', phase:'Difesa', bonus:4, pt:30, price:460 },
-  { id:'t44', name:'Fortezza d’Oro', phase:'Blocco', bonus:4, pt:30, price:460 },
+  { id:'t44', name:'Fortezza d’Oro', phase:'Difesa', canBlock:true, bonus:4, pt:30, price:460 },
   { id:'t45', name:'Mano di Luce V2', phase:'Parata', bonus:4, pt:30, price:460 },
   { id:'t46', name:'Scudo di Forza Suprema', phase:'Parata', bonus:4, pt:30, price:460 },
 
@@ -844,7 +843,7 @@ const SHOP_TECHNIQUES = [
   { id:'t49', name:'Furia del Tuono', phase:'Dribbling', bonus:5, pt:40, price:650 },
   { id:'t50', name:'Passo Dimensionale', phase:'Dribbling', bonus:5, pt:40, price:650 },
   { id:'t51', name:'Tempesta d’Acciaio', phase:'Difesa', bonus:5, pt:40, price:650 },
-  { id:'t52', name:'Titano di Terra', phase:'Blocco', bonus:5, pt:40, price:650 },
+  { id:'t52', name:'Titano di Terra', phase:'Difesa', canBlock:true, bonus:5, pt:40, price:650 },
   { id:'t53', name:'Mano Dimensionale', phase:'Parata', bonus:5, pt:40, price:650 },
   { id:'t54', name:'Presa Divina', phase:'Parata', bonus:5, pt:40, price:650 },
 
@@ -852,23 +851,23 @@ const SHOP_TECHNIQUES = [
   { id:'t56', name:'Alba della Fenice', phase:'Tiro', bonus:6, pt:52, price:900 },
   { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:52, price:900 },
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:52, price:900 },
-  { id:'t59', name:'Giungla Profonda', phase:'Blocco', bonus:6, pt:52, price:900 },
+  { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:52, price:900 },
   { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:52, price:900 }
 ];
 
 const SHOP_PASSIVES = [
-  { id:'p01', name:'Guardiano', desc:'+1 alle fasi di Difesa, Blocco o Parata.', price:750, applyDefBlockPar:1 },
+  { id:'p01', name:'Guardiano', desc:'+1 alle fasi di Difesa o Parata.', price:750, applyDefBlockPar:1 },
   { id:'p02', name:'Sete di Goal', desc:'+1 alla fase di Tiro.', price:750, applyShot:1 },
   { id:'p03', name:'Maestro delle Tecniche', desc:'+1 al tiro di dado quando attivi una Super Tecnica.', price:900, applyTechRoll:1 },
   { id:'p04', name:'Fulmine sul Fascia', desc:'+1 alla fase di Dribbling.', price:750, applyDribble:1 },
-  { id:'p05', name:'Muro Incrollabile', desc:'+2 alla fase di Blocco.', price:850, applyBlock:2 },
+  { id:'p05', name:'Muro Incrollabile', desc:'+2 in Difesa quando usi una tecnica (Blocco).', price:850, applyBlock:2 }
   { id:'p06', name:'Riflessi del Drago', desc:'+2 alla fase di Parata.', price:850, applyParata:2 },
   { id:'p07', name:'Cannoniere Instancabile', desc:'+2 alla fase di Tiro quando sei in svantaggio o pareggio.', price:950, applyShotWhenBehindOrEven:2 },
   { id:'p08', name:'Piede Leggero', desc:'+1 al dado in Dribbling e Difesa.', price:850, applyDribbleDef:1 },
   { id:'p09', name:'Cuore di Capitan', desc:'+1 al dado totale quando i tuoi PT sono sotto il 50%.', price:900, applyLowPtBonus:1 },
   { id:'p10', name:'Occhio del Regista', desc:'+1 alla fase di Dribbling e Tiro.', price:900, applyDribbleShot:1 },
-  { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa e Blocco.', price:800, applyDefBlock:1 },
-  { id:'p12', name:'Impatto Totale', desc:'+1 a Tiro, Dribbling, Difesa, Blocco e Parata.', price:6000, applyAllPhases:1 }
+  { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa.', price:800, applyDefBlock:1 }
+  { id:'p12', name:'Impatto Totale', desc:'+1 a Tiro, Dribbling, Difesa e Parata.', price:6000, applyAllPhases:1 }
 ];
 
 const SHOP_FRAMES = [
@@ -1098,6 +1097,12 @@ function getChar(charId) {
 function getOwnedCard(uid) {
   return userData.collection.find(c => c.uid === uid);
 }
+function getTechPhaseDisplay(tech) {
+  if (!tech) return '';
+  if (tech.phase === 'Difesa' && tech.canBlock) return 'Difesa (Blocco)';
+  return tech.phase;
+}
+
 function getShopTech(techId) {
   return SHOP_TECHNIQUES.find(t => t.id === techId);
 }
@@ -1475,8 +1480,8 @@ function buildCardHTML(ownedOrChar, options = {}) {
       <div class="sprite-box">${renderArtwork(c, false)}</div>
       <div class="card-name" title="${c.name}">${c.name}</div>
       <div class="card-stats">${statsHTML}</div>
-      <div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt}PT]</div>
-      ${extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${extraTech.phase} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : ''}
+      <div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${getTechPhaseDisplay(c.tech)} +${c.tech.bonus} · -${c.tech.pt}PT]</div>
+      ${extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : ''}
       ${options.footer ? `<div style="margin-top:2px;">${options.footer}</div>` : ''}
     </div>
   `;
@@ -1719,7 +1724,7 @@ function openCharPreviewModal(charId) {
           </div>
           ${passiveSlotInfo}
           <div style="color:#fde047; font-weight:800; margin-top:8px;">Super Tecnica Innata:</div>
-          <div>⚡ <strong>${c.tech.name}</strong> — Fase: <strong>${c.tech.phase}</strong> · Bonus: <strong>+${c.tech.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${c.tech.pt} PT</strong></div>
+          <div>⚡ <strong>${c.tech.name}</strong> — Fase: <strong>${getTechPhaseDisplay(c.tech)}</strong> · Bonus: <strong>+${c.tech.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${c.tech.pt} PT</strong></div>
           ${comboInfo}
         </div>
 
@@ -1778,7 +1783,7 @@ function openCardInspectModal(uid) {
             ` : `<div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">Acquista una Passiva nel Negozio per inserirla qui.</div>`}
           ` : `<div style="color:#94a3b8; font-size:0.76rem;">Le carte Comuni (C) non hanno slot Passiva (solo R e SR).</div>`}
           <div style="color:#fde047; font-weight:800; margin-top:6px;">Tecnica Innata (Fissa):</div>
-          <div>⚡ ${c.tech.name} — Fase: <strong>${c.tech.phase}</strong> · Bonus: <strong>+${c.tech.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${c.tech.pt} PT</strong></div>
+          <div>⚡ ${c.tech.name} — Fase: <strong>${getTechPhaseDisplay(c.tech)}</strong> · Bonus: <strong>+${c.tech.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${c.tech.pt} PT</strong></div>
         </div>
 
         <div style="margin-bottom:10px;">
@@ -1786,7 +1791,7 @@ function openCardInspectModal(uid) {
             Slot Super Tecnica Aggiuntiva (1 Slot):
           </div>
           <div style="font-size:0.78rem; color:#94a3b8; margin-bottom:6px;">
-            Attuale: <strong>${curExtra ? `${curExtra.name} [${curExtra.phase} +${curExtra.bonus} · ${curExtra.pt} PT]` : 'Nessuna'}</strong>
+            Attuale: <strong>${curExtra ? `${curExtra.name} [${getTechPhaseDisplay(curExtra)} +${curExtra.bonus} · ${curExtra.pt} PT]` : 'Nessuna'}</strong>
           </div>
           ${uniqueTechIds.length ? `
             <select id="equipTechSelect" style="margin-bottom:6px;">
@@ -1794,7 +1799,7 @@ function openCardInspectModal(uid) {
               ${uniqueTechIds.map(tid => {
                 const t = getShopTech(tid);
                 const count = userData.ownedTechs.filter(x => x === tid).length;
-                return `<option value="${tid}">${t.name} [${t.phase} +${t.bonus} | ${t.pt} PT] (x${count})</option>`;
+                return `<option value="${tid}">${t.name} [${getTechPhaseDisplay(t)} +${t.bonus} | ${t.pt} PT] (x${count})</option>`;
               }).join('')}
             </select>
             <button class="btn-gold" onclick="equipTechToCard('${uid}')">⚡ Equipaggia Tecnica</button>
@@ -2068,7 +2073,7 @@ function renderShop() {
         <div>
           <div style="font-weight:800; font-size:0.86rem; color:#bae6fd;">⚡ ${t.name}</div>
           <div style="font-size:0.75rem; color:#cbd5e1;">
-            Fase: <strong>${t.phase}</strong> · Bonus: <strong style="color:#4ade80;">+${t.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${t.pt} PT</strong>
+            Fase: <strong>${getTechPhaseDisplay(t)}</strong> · Bonus: <strong style="color:#4ade80;">+${t.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${t.pt} PT</strong>
           </div>
           <div style="font-size:0.7rem; color:#94a3b8;">In inventario: ${ownedCount}</div>
         </div>
@@ -2588,7 +2593,7 @@ function isGkTile(r, c) {
 function getShotRowPenalty(shooter) {
   if (!shooter) return 0;
   const gkRow = shooter.side === 'usr' ? 0 : 7;
-  return Math.max(0, Math.abs(shooter.r - gkRow) - 1);
+  return Math.max(1, Math.abs(shooter.r - gkRow));
 }
 
 function isRemovedGkWingCell(r, c) {
@@ -2672,9 +2677,10 @@ function renderMatchPitch() {
       leftPenHTML += `<div class="row-pen-tag gk-row">P</div>`;
       rightPenHTML += `<div class="row-pen-tag gk-row">P</div>`;
     } else {
-      const penUsr = Math.max(0, Math.abs(r - 0) - 1);
-      leftPenHTML += `<div class="row-pen-tag" title="Riduzione Tiro verso Porta Avversaria: -${penUsr}">-${penUsr}</div>`;
-      rightPenHTML += `<div class="row-pen-tag" title="Riduzione Tiro per riga: -1">-1</div>`;
+      const sidePen = Math.max(1, Math.abs(r - 0));
+      const tagHTML = `<div class="row-pen-tag" title="Malus distanza per riga di tiro: -${sidePen}">-${sidePen}</div>`;
+      leftPenHTML += tagHTML;
+      rightPenHTML += tagHTML;
     }
   }
   document.getElementById('pitchLeftPen').innerHTML = leftPenHTML;
@@ -2876,20 +2882,72 @@ function executeMoveOrClash(mover, targetR, targetC) {
   }
 }
 
+function hasBlockTechnique(unit) {
+  if (!unit) return false;
+  return [unit.tech, unit.extraTech].some(t => t && t.phase === 'Difesa' && t.canBlock);
+}
+
 function attemptShoot() {
   const shooter = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
   if (!shooter || !shooter.hasBall) return;
   const oppSide = shooter.side === 'usr' ? 'cpu' : 'usr';
   const oppGk = matchState.units.find(u => u.side === oppSide && !u.onBench && u.roles.includes('POR'));
 
-  const blocker = matchState.units.find(u =>
-    u.side === oppSide && !u.onBench && u.uid !== oppGk.uid && u.koTurns === 0 &&
-    u.c === shooter.c &&
-    ((shooter.side === 'usr' && u.r < shooter.r && u.r >= 1) || (shooter.side === 'cpu' && u.r > shooter.r && u.r <= 6))
+  const minR = shooter.side === 'usr' ? 1 : shooter.r + 1;
+  const maxR = shooter.side === 'usr' ? shooter.r - 1 : 6;
+
+  const blockerWithTech = matchState.units.find(u =>
+    u.side === oppSide &&
+    !u.onBench &&
+    u.uid !== oppGk.uid &&
+    u.koTurns === 0 &&
+    u.r >= minR &&
+    u.r <= maxR &&
+    hasBlockTechnique(u)
   );
 
-  if (blocker) {
-    logMatch(`🧱 ${blocker.name} si frappone sulla traiettoria del tiro di ${shooter.name}!`);
+  if (blockerWithTech) {
+    openBlockChoicePopup(shooter, blockerWithTech, oppGk);
+  } else {
+    startClash({
+      type: 'shot',
+      attacker: shooter,
+      defender: oppGk
+    });
+  }
+}
+
+function openBlockChoicePopup(shooter, blocker, oppGk) {
+  const rowPen = getShotRowPenalty(shooter);
+  const bTech = [blocker.tech, blocker.extraTech].find(t => t && t.phase === 'Difesa' && t.canBlock);
+  const html = `
+    <div style="text-align:center;">
+      <h3 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🛡️ TECNICA DI DIFESA (BLOCCO) SULLA TRAIETTORIA!</h3>
+      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">
+        Il tiro di <strong>${shooter.name}</strong> (malus distanza: <strong>-${rowPen}</strong>) sta viaggiando verso la porta, ma <strong>${blocker.name}</strong> possiede la tecnica di difesa <strong>${bTech.name} (Blocco)</strong> (+${bTech.bonus} · ${bTech.pt} PT)!
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-gold" style="padding:11px;" onclick="resolveBlockPopupChoice('${shooter.uid}', '${blocker.uid}', '${oppGk.uid}', true)">
+          🛡️ Intervieni in Difesa (Blocco) con ${blocker.name} (${bTech.name}: prova a fermare o depotenziare il tiro)
+        </button>
+        <button class="btn-dark" style="padding:10px;" onclick="resolveBlockPopupChoice('${shooter.uid}', '${blocker.uid}', '${oppGk.uid}', false)">
+          ➡️ Lascia andare il tiro direttamente contro ${oppGk.name}
+        </button>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
+  closeGenericModal();
+  const shooter = matchState.units.find(u => u.uid === shooterUid);
+  const blocker = matchState.units.find(u => u.uid === blockerUid);
+  const oppGk = matchState.units.find(u => u.uid === gkUid);
+  if (!shooter || !oppGk) return;
+
+  if (useBlock && blocker) {
+    logMatch(`🧱 ${blocker.name} interviene in Blocco sul tiro di ${shooter.name}!`);
     startClash({
       type: 'block',
       attacker: shooter,
@@ -2897,6 +2955,7 @@ function attemptShoot() {
       gk: oppGk
     });
   } else {
+    logMatch(`⚡ Il tiro di ${shooter.name} prosegue direttamente contro ${oppGk.name}!`);
     startClash({
       type: 'shot',
       attacker: shooter,
@@ -2927,8 +2986,8 @@ function startClash(cfg) {
     usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Parata';
     cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Parata';
   } else if (cfg.type === 'block') {
-    usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Blocco';
-    cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Blocco';
+    usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Difesa';
+    cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Difesa';
   } else if (cfg.type === 'dribble') {
     usrPhase = cfg.attacker.side === 'usr' ? 'Dribbling' : 'Difesa';
     cpuPhase = cfg.attacker.side === 'cpu' ? 'Dribbling' : 'Difesa';
@@ -2967,8 +3026,9 @@ function startClash(cfg) {
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
 
+  const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== cfg.attacker.side);
   const matchingUsrTechs = [usrUnit.tech, usrUnit.extraTech].filter(t =>
-    t && t.phase === usrPhase && canUseTechWithRequirements(usrUnit, t)
+    t && t.phase === usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(usrUnit, t)
   );
 
   document.getElementById('clashDiceStep').classList.add('hidden');
@@ -3034,8 +3094,9 @@ function canUseTechWithRequirements(unit, tech) {
 
 function getAvailableUsrTechs() {
   const u = pendingClash.usrUnit;
+  const isUsrBlockingShot = (pendingClash && pendingClash.type === 'block' && u.side !== pendingClash.attacker.side);
   return [u.tech, u.extraTech].filter(t =>
-    t && t.phase === pendingClash.usrPhase && canUseTechWithRequirements(u, t)
+    t && t.phase === pendingClash.usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(u, t)
   );
 }
 
@@ -3086,14 +3147,14 @@ function getEquippedPassiveBonus(unit, phase) {
   if (!sp) return 0;
   let b = 0;
   if (sp.applyAllPhases) b += sp.applyAllPhases;
-  if ((phase === 'Difesa' || phase === 'Blocco' || phase === 'Parata') && sp.applyDefBlockPar) b += sp.applyDefBlockPar;
-  if ((phase === 'Difesa' || phase === 'Blocco') && sp.applyDefBlock) b += sp.applyDefBlock;
+  if ((phase === 'Difesa' || phase === 'Parata') && sp.applyDefBlockPar) b += sp.applyDefBlockPar;
+  if (phase === 'Difesa' && sp.applyDefBlock) b += sp.applyDefBlock;
   if (phase === 'Tiro' && sp.applyShot) b += sp.applyShot;
   if (phase === 'Tiro' && sp.applyShotWhenBehindOrEven && matchState.scoreUsr <= matchState.scoreCpu) b += sp.applyShotWhenBehindOrEven;
   if (phase === 'Dribbling' && sp.applyDribble) b += sp.applyDribble;
   if ((phase === 'Dribbling' || phase === 'Difesa') && sp.applyDribbleDef) b += sp.applyDribbleDef;
   if ((phase === 'Dribbling' || phase === 'Tiro') && sp.applyDribbleShot) b += sp.applyDribbleShot;
-  if (phase === 'Blocco' && sp.applyBlock) b += sp.applyBlock;
+  if (phase === 'Difesa' && sp.applyBlock && pendingClash && pendingClash.type === 'block') b += sp.applyBlock;
   if (phase === 'Parata' && sp.applyParata) b += sp.applyParata;
   if (sp.applyLowPtBonus && unit.pt < (unit.maxPt / 2)) b += sp.applyLowPtBonus;
   return b;
@@ -3103,11 +3164,6 @@ function getUnitPhaseBaseStat(unit, phase, shooterRowForPenalty = null) {
   let base = 0;
   if (phase === 'Tiro') {
     base = unit.tiro;
-    if (shooterRowForPenalty !== null) {
-      const gkRow = unit.side === 'usr' ? 0 : 7;
-      const pen = Math.max(0, Math.abs(shooterRowForPenalty - gkRow) - 1);
-      base = Math.max(0, base - pen);
-    }
   } else if (phase === 'Dribbling') {
     base = unit.atk;
   } else if (phase === 'Difesa') {
@@ -3189,18 +3245,22 @@ function resolveClashCalculation() {
     cpuDie = 1;
   }
 
-  const usrBase = getUnitPhaseBaseStat(pc.usrUnit, pc.usrPhase, pc.usrPhase === 'Tiro' ? pc.usrUnit.r : null);
-  const cpuBase = getUnitPhaseBaseStat(pc.cpuUnit, pc.cpuPhase, pc.cpuPhase === 'Tiro' ? pc.cpuUnit.r : null);
+  const extraDefWeakening = pc.shotPowerPenalty || 0;
+  const usrShotRowPen = pc.usrPhase === 'Tiro' ? (getShotRowPenalty(pc.usrUnit) + extraDefWeakening) : 0;
+  const cpuShotRowPen = pc.cpuPhase === 'Tiro' ? (getShotRowPenalty(pc.cpuUnit) + extraDefWeakening) : 0;
 
-  const usrTotal = usrBase + usrDie + usrTechBonus;
-  const cpuTotal = cpuBase + cpuDie + cpuTechBonus;
+  const usrBase = getUnitPhaseBaseStat(pc.usrUnit, pc.usrPhase);
+  const cpuBase = getUnitPhaseBaseStat(pc.cpuUnit, pc.cpuPhase);
+
+  const usrTotal = usrBase + usrDie + usrTechBonus - usrShotRowPen;
+  const cpuTotal = cpuBase + cpuDie + cpuTechBonus - cpuShotRowPen;
 
   document.getElementById('usrDiceBox').textContent = usrDie;
   document.getElementById('cpuDiceBox').textContent = cpuDie;
   document.getElementById('usrTotalCalc').textContent =
-    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
+    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
   document.getElementById('cpuTotalCalc').textContent =
-    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
+    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
 
   const resBanner = document.getElementById('clashResultBanner');
   resBanner.classList.remove('hidden');
@@ -3265,11 +3325,13 @@ function finishClashModal() {
   if (pc.type === 'block') {
     if (pc.atkWins) {
       pc.defender.koTurns = 2;
-      logMatch(`💥 ${pc.attacker.name} travolge ${pc.defender.name} (K.O.) e tira in porta!`);
+      pc.shotPowerPenalty = (pc.shotPowerPenalty || 0) + 1;
+      logMatch(`💥 ${pc.defender.name} viene superato (K.O. 2 turni) ma depotenziando il tiro (-1), che prosegue verso ${pc.gk.name}!`);
       startClash({
         type: 'shot',
         attacker: pc.attacker,
-        defender: pc.gk
+        defender: pc.gk,
+        shotPowerPenalty: pc.shotPowerPenalty
       });
       return;
     } else {
