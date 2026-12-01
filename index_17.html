@@ -1,0 +1,3804 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>INAZUMA ELEVEN: Card Strikers</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --border-subtle: rgba(255,255,255,0.12);
+    --accent-gold: #f59e0b;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --accent-purple: #a855f7;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { background: radial-gradient(circle at top, #13203b 0%, #070a12 100%); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+  button { cursor: pointer; border: none; border-radius: 10px; font-weight: 700; transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease; }
+  button:active { transform: scale(0.96); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 10px 16px; background: rgba(9, 13, 22, 0.92); border-bottom: 1px solid var(--border-subtle);
+    position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.5px; color: #fbbf24; text-shadow: 0 2px 10px rgba(245,158,11,0.4); }
+  .resources { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { background: #1e293b; border: 1px solid rgba(255,255,255,0.14); padding: 5px 11px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+  .icon-btn { background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); padding: 6px 10px; font-size: 0.9rem; }
+
+  .navbar {
+    display: flex; justify-content: center; gap: 6px; padding: 8px 12px; background: rgba(15,23,42,0.85);
+    border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap;
+  }
+  .nav-tab { background: #1e293b; color: #cbd5e1; padding: 8px 14px; font-size: 0.86rem; border: 1px solid transparent; }
+  .nav-tab.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-color: #60a5fa; box-shadow: 0 0 14px rgba(37,99,235,0.45); }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
+  .panel { background: rgba(17, 24, 39, 0.9); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+  .section-title { font-size: 1.1rem; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(4, 7, 15, 0.9); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(8px);
+  }
+  .modal {
+    background: linear-gradient(180deg, #162036 0%, #0f172a 100%); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 18px; padding: 20px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+  }
+  .modal-wide { max-width: 820px; }
+  input[type="email"], input[type="text"], select {
+    width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+    background: #0b1120; color: #fff; font-size: 0.95rem; outline: none;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+  .tcg-card {
+    position: relative; border-radius: 14px; padding: 8px; background: linear-gradient(160deg, #1e293b, #0f172a);
+    border: 2px solid #475569; display: flex; flex-direction: column; gap: 5px; cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease; overflow: hidden;
+  }
+  .tcg-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+  .tcg-card.rarity-R { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.25); }
+  .tcg-card.rarity-SR { border-color: #f59e0b; background: linear-gradient(160deg, #2d1f09, #111827); box-shadow: 0 0 16px rgba(245,158,11,0.4); }
+
+  .frame-gold { border: 3px solid #fbbf24 !important; box-shadow: 0 0 14px rgba(251,191,36,0.65) !important; }
+  .frame-lightning { border: 3px solid #38bdf8 !important; box-shadow: 0 0 14px rgba(56,189,248,0.75), inset 0 0 8px rgba(56,189,248,0.35) !important; }
+  .frame-fire { border: 3px solid #f97316 !important; box-shadow: 0 0 14px rgba(249,115,22,0.75), inset 0 0 8px rgba(239,68,68,0.35) !important; }
+  .frame-ice { border: 3px solid #a5f3fc !important; box-shadow: 0 0 14px rgba(165,243,252,0.75) !important; }
+  .frame-royal { border: 3px solid #a855f7 !important; box-shadow: 0 0 15px rgba(168,85,247,0.7) !important; }
+  .frame-emerald { border: 3px solid #10b981 !important; box-shadow: 0 0 14px rgba(16,185,129,0.7) !important; }
+  .frame-crimson { border: 3px solid #e11d48 !important; box-shadow: 0 0 14px rgba(225,29,72,0.75) !important; }
+  .frame-galaxy { border: 3px solid #818cf8 !important; box-shadow: 0 0 16px rgba(99,102,241,0.8) !important; }
+  .frame-champion { border: 3px solid #fde047 !important; box-shadow: 0 0 18px rgba(253,224,71,0.85) !important; }
+  .frame-shadow { border: 3px solid #64748b !important; box-shadow: 0 0 14px rgba(15,23,42,0.95), inset 0 0 10px rgba(148,163,184,0.3) !important; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 900; }
+  .badge-role { padding: 2px 6px; border-radius: 6px; background: #334155; color: #fff; }
+  .role-POR { background: #d97706; }
+  .role-DIF { background: #2563eb; }
+  .role-CEN { background: #059669; }
+  .role-ATT { background: #dc2626; }
+  .badge-elem { padding: 2px 6px; border-radius: 6px; font-size: 0.7rem; background: rgba(255,255,255,0.1); }
+  .sprite-box {
+    height: 86px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(255,255,255,0.09) 0%, rgba(15,23,42,0.85) 100%);
+    position: relative; overflow: hidden;
+  }
+  .sprite-box svg { width: 68px; height: 68px; image-rendering: pixelated; }
+  .sprite-box img.custom-art { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .card-name { font-weight: 800; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+  .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 8px; text-align: center; font-size: 0.7rem; }
+  .stat-lbl { color: var(--text-muted); font-size: 0.62rem; display: block; }
+  .stat-val { font-weight: 900; color: #f8fafc; }
+  .tech-chip { font-size: 0.67rem; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd; padding: 3px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tech-chip.extra { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.45); color: #fde68a; }
+
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .filter-btn { background: #1e293b; color: #cbd5e1; padding: 5px 11px; font-size: 0.78rem; border: 1px solid rgba(255,255,255,0.1); }
+  .filter-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+
+  .pitch-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pitch-board { display: flex; align-items: stretch; justify-content: center; gap: 6px; width: 100%; max-width: 500px; }
+  .pitch-side-col {
+    display: grid; grid-template-rows: repeat(8, 1fr); gap: 5px; padding: 8px 0; width: 32px; flex-shrink: 0;
+  }
+  .row-pen-tag {
+    display: flex; align-items: center; justify-content: center; border-radius: 8px;
+    font-size: 0.72rem; font-weight: 900; background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255,255,255,0.14); color: #fca5a5;
+  }
+  .row-pen-tag.gk-row { color: #94a3b8; font-size: 0.65rem; }
+  .pitch-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, 94px);
+    gap: 5px; flex: 1; min-width: 0;
+    background: linear-gradient(180deg, #065f46 0%, #047857 50%, #065f46 100%);
+    border: 3px solid #ecfdf5; border-radius: 14px; padding: 8px; box-shadow: inset 0 0 30px rgba(0,0,0,0.45);
+  }
+  .pitch-cell {
+    width: 100%; height: 94px; min-width: 0; overflow: hidden;
+    border: 1px dashed rgba(255,255,255,0.28); border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; padding: 3px; transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .pitch-cell.goal-cpu { background: rgba(239, 68, 68, 0.22); border: 2px solid rgba(252,165,165,0.7); }
+  .pitch-cell.goal-usr { background: rgba(59, 130, 246, 0.22); border: 2px solid rgba(147,197,253,0.7); }
+  .pitch-cell.valid-move { background: rgba(250, 204, 21, 0.34); border: 2px solid #facc15; cursor: pointer; }
+  .pitch-cell.valid-pass { background: rgba(56, 189, 248, 0.35); border: 2px solid #38bdf8; cursor: pointer; }
+  .pitch-cell.valid-clash { background: rgba(239, 68, 68, 0.42); border: 2px solid #f87171; cursor: pointer; }
+  .cell-coord { position: absolute; top: 2px; left: 4px; font-size: 0.56rem; color: rgba(255,255,255,0.45); }
+
+  .pitch-token {
+    width: 100%; max-width: 100%; min-width: 0; border-radius: 9px; padding: 3px 4px;
+    background: #0f172a; border: 2px solid #38bdf8;
+    display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  .pitch-token.cpu { border-color: #f43f5e; background: #1f1018; }
+  .pitch-token.selected { outline: 3px solid #fde047; transform: scale(1.04); z-index: 5; }
+  .pitch-token.ko { opacity: 0.48; filter: grayscale(0.85); border-style: dashed; }
+  .token-top { display: flex; justify-content: space-between; width: 100%; font-size: 0.58rem; font-weight: 900; }
+  .token-sprite svg { width: 32px; height: 32px; image-rendering: pixelated; }
+  .token-sprite img.custom-art { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; }
+  .token-name { font-size: 0.62rem; font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ball-badge { position: absolute; -top: 7px; right: -5px; font-size: 0.95rem; filter: drop-shadow(0 2px 3px #000); animation: bounce 0.9s infinite alternate; }
+  .ko-badge { position: absolute; inset: 0; background: rgba(0,0,0,0.65); color: #fca5a5; font-weight: 900; font-size: 0.68rem; display: flex; align-items: center; justify-content: center; border-radius: 7px; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+
+  .dice-box {
+    width: 74px; height: 74px; border-radius: 16px; background: linear-gradient(145deg, #ffffff, #cbd5e1);
+    color: #0f172a; font-size: 2rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 -4px 0 #94a3b8; border: 3px solid #f59e0b;
+    transition: transform 0.15s ease;
+  }
+  .dice-rolling { animation: spinDice 0.25s infinite linear; }
+  .dice-clickable { cursor: pointer; animation: pulseDice 0.9s infinite alternate; border-color: #22c55e; }
+  @keyframes spinDice { 0% { transform: rotate(0deg) scale(1.06); } 50% { transform: rotate(180deg) scale(0.95); } 100% { transform: rotate(360deg) scale(1.06); } }
+  @keyframes pulseDice { from { transform: scale(1); box-shadow: 0 0 10px #22c55e; } to { transform: scale(1.08); box-shadow: 0 0 24px #4ade80; } }
+
+  .action-bar { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; padding: 9px 14px; }
+  .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; padding: 9px 14px; }
+  .btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; padding: 9px 14px; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; padding: 9px 14px; }
+  .btn-purple { background: linear-gradient(135deg, #9333ea, #6b21a8); color: #fff; padding: 9px 14px; }
+  .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); padding: 8px 12px; }
+
+  .log-box {
+    background: #070b14; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+    padding: 8px 11px; max-height: 115px; overflow-y: auto; font-size: 0.78rem; color: #cbd5e1;
+    width: 100%; max-width: 560px; line-height: 1.45;
+  }
+  .tactical-pitch-wrap {
+    background: linear-gradient(180deg, #064e3b 0%, #047857 50%, #065f46 100%);
+    border: 3px solid #ecfdf5; border-radius: 18px; padding: 14px 10px;
+    position: relative; box-shadow: inset 0 0 36px rgba(0,0,0,0.45), 0 10px 25px rgba(0,0,0,0.4);
+    margin-bottom: 14px; overflow: hidden;
+  }
+  .tactical-pitch-wrap::before {
+    content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 2px;
+    background: rgba(236, 253, 245, 0.35); pointer-events: none;
+  }
+  .tactical-pitch-wrap::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px;
+    transform: translate(-50%, -50%); border: 2px solid rgba(236, 253, 245, 0.35);
+    border-radius: 50%; pointer-events: none;
+  }
+  .tactical-goal-box-top {
+    width: 44%; height: 26px; margin: 0 auto 8px auto;
+    border: 2px solid rgba(236, 253, 245, 0.45); border-top: none; border-radius: 0 0 10px 10px;
+    text-align: center; font-size: 0.65rem; font-weight: 900; color: rgba(236,253,245,0.7); line-height: 22px;
+  }
+  .tactical-goal-box-bot {
+    width: 48%; height: 26px; margin: 8px auto 0 auto;
+    border: 2px solid rgba(236, 253, 245, 0.55); border-bottom: none; border-radius: 10px 10px 0 0;
+    text-align: center; font-size: 0.65rem; font-weight: 900; color: rgba(236,253,245,0.8); line-height: 24px;
+  }
+  .tactical-rows {
+    display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2;
+  }
+  .tactical-row {
+    display: flex; justify-content: space-evenly; align-items: stretch; gap: 8px; flex-wrap: nowrap;
+  }
+  .tactical-slot-card {
+    width: 31%; max-width: 158px; min-width: 98px;
+  }
+  .tactical-slot-card .tcg-card {
+    padding: 6px; gap: 4px;
+  }
+  .tactical-slot-card .sprite-box {
+    height: 64px;
+  }
+  .tactical-slot-card .sprite-box svg {
+    width: 52px; height: 52px;
+  }
+  .tactical-slot-card .card-name {
+    font-size: 0.75rem;
+  }
+  .tactical-slot-card .tech-chip {
+    font-size: 0.6rem; padding: 2px 4px;
+  }
+  .tactical-empty-slot {
+    width: 31%; max-width: 158px; min-width: 98px; min-height: 156px;
+    border-radius: 14px; border: 2px dashed rgba(255,255,255,0.55);
+    background: rgba(15, 23, 42, 0.58); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    transition: transform 0.14s ease, background 0.15s ease;
+  }
+  .tactical-empty-slot:hover {
+    background: rgba(15, 23, 42, 0.82); transform: translateY(-2px);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="loginOverlay" class="overlay">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:2.4rem; margin-bottom:6px;">⚡⚽</div>
+    <h1 style="font-size:1.45rem; font-weight:900; color:#fbbf24; margin-bottom:6px;">INAZUMA ELEVEN: CARD STRIKERS</h1>
+    <p style="font-size:0.88rem; color:#94a3b8; margin-bottom:16px;">
+      Accedi con la tua email per salvare collezione, squadre, tecniche, cornici, foto personalizzate e partite in corso.
+    </p>
+    <input type="email" id="loginEmailInput" placeholder="allenatore@raimon.jp" style="margin-bottom:12px;" />
+    <button class="btn-gold" style="width:100%; font-size:1rem; padding:12px;" onclick="handleLogin()">⚡ ENTRA IN CAMPO</button>
+    <div style="margin-top:12px; font-size:0.76rem; color:#64748b;">
+      Nuovo profilo: ricevi subito un <strong>Pacchetto Iniziale gratuito da 8 carte Comuni uniche</strong> del Pool Iniziale!
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">⚡ INAZUMA CARD STRIKERS</div>
+  <div class="resources">
+    <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
+    <span class="pill" title="Monete Negozio">🪙 <span id="resCoins">0</span></span>
+    <span class="pill" style="font-size:0.75rem; color:#94a3b8;">👤 <span id="resEmail">-</span></span>
+    <button class="icon-btn" onclick="openSettingsModal()" title="Impostazioni">⚙️</button>
+    <button class="icon-btn" onclick="logoutUser()" title="Cambia Email">🚪</button>
+  </div>
+</header>
+
+<nav class="navbar" id="mainNav">
+  <button class="nav-tab active" data-tab="arena" onclick="switchTab('arena')">⚽ Arena & Modalità</button>
+  <button class="nav-tab" data-tab="team" onclick="switchTab('team')">📋 Squadre & Collezione</button>
+  <button class="nav-tab" data-tab="gacha" onclick="switchTab('gacha')">🎰 Gacha Banner</button>
+  <button class="nav-tab" data-tab="shop" onclick="switchTab('shop')">🛒 Negozio</button>
+</nav>
+
+<main class="container">
+
+  <section id="tab-arena">
+    <div id="savedMatchBanner" class="panel hidden" style="border-color:#f59e0b; background:linear-gradient(135deg, rgba(245,158,11,0.16), rgba(15,23,42,0.95));">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:900; color:#fbbf24;">💾 PARTITA IN CORSO SALVATA</div>
+          <div id="savedMatchInfo" style="font-size:0.84rem; color:#e2e8f0;"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-green" onclick="resumeSavedMatch()">▶️ RIPRENDI PARTITA</button>
+          <button class="btn-danger" onclick="discardSavedMatch()">🗑️ Scarta</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="arenaLobby">
+      <div class="panel">
+        <div class="section-title">
+          <span>🛡️ Squadra Attiva per il Match</span>
+          <select id="activeSlotSelect" style="width:auto; min-width:210px;" onchange="selectActiveSlot(this.value)"></select>
+        </div>
+        <div id="activeSlotSummary" style="font-size:0.83rem; color:#cbd5e1;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="section-title"><span>🎓 Tutorial Guidato</span><span class="pill">+5 🎫</span></div>
+          <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">
+            Partita dimostrativa passo-passo con vittoria e gol guidati per imparare movimento 8×3, passaggi, sostituzioni, scontri a dadi e Super Tecniche.
+          </p>
+          <button class="btn-primary" style="width:100%;" onclick="startMatch('tutorial', 0)">▶️ Avvia Tutorial</button>
+        </div>
+
+        <div class="panel">
+          <div class="section-title"><span>⚡ Partita Rapida CPU</span><span class="pill">+120 🪙</span></div>
+          <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:10px;">
+            Sfida immediata contro una squadra mista generata dai banner (Pool Iniziale, Sfida dei Campioni e GO & Ares).
+          </p>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-green" style="flex:1;" onclick="startMatch('quick', 1)">Facile</button>
+            <button class="btn-gold" style="flex:1;" onclick="startMatch('quick', 2)">Normale</button>
+            <button class="btn-danger" style="flex:1;" onclick="startMatch('quick', 3)">Difficile</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title"><span>🏆 Scala Sfida CPU (8 Squadre Progressive)</span></div>
+        <div id="ladderList" class="grid-2"></div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title"><span>🔥 Coppa Futsal Frontier (6 Squadre Miste)</span></div>
+        <div id="cupList" class="grid-2"></div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title"><span>👑 Boss & Leggende (6 Sfide SR / R)</span></div>
+        <div id="bossList" class="grid-2"></div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title"><span>🤝 Sfida Locale 1v1 (Stesso Dispositivo)</span></div>
+        <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:10px;">
+          Gioca contro un amico sullo stesso schermo con alternanza 1 mossa a testa!
+        </p>
+        <button class="btn-dark" onclick="startMatch('local', 0)">👥 Avvia 1v1 Locale</button>
+      </div>
+    </div>
+
+    <div id="matchScreen" class="hidden">
+      <div class="panel" style="padding:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <span id="matchModeBadge" class="pill" style="background:#1d4ed8;">MATCH</span>
+            <span id="turnIndicator" style="font-weight:900; margin-left:6px; font-size:0.92rem;"></span>
+          </div>
+          <div style="font-size:1.25rem; font-weight:900; background:#090d16; padding:4px 14px; border-radius:10px; border:1px solid #334155;">
+            <span style="color:#38bdf8;">TU <span id="scoreUsr">0</span></span>
+            <span style="margin:0 8px; color:#64748b;">-</span>
+            <span style="color:#f43f5e;"><span id="scoreCpu">0</span> AVV</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-green" onclick="saveMatchInPlace()">💾 Salva Partita</button>
+            <button class="btn-dark" onclick="saveMatchAndExit()">💾 Salva & Esci</button>
+            <button class="btn-danger" onclick="forfeitMatch()">🏳️ Ritirati</button>
+          </div>
+        </div>
+
+        <div id="tutorialBanner" class="hidden" style="background:rgba(245,158,11,0.18); border:1px solid #f59e0b; padding:8px 12px; border-radius:10px; margin-bottom:8px; font-size:0.83rem; color:#fde68a;"></div>
+
+        <div class="pitch-wrap">
+          <div class="pitch-board">
+            <div id="pitchLeftPen" class="pitch-side-col"></div>
+            <div id="pitchGrid" class="pitch-grid"></div>
+            <div id="pitchRightPen" class="pitch-side-col"></div>
+          </div>
+
+          <div id="selectedUnitInfo" style="font-size:0.82rem; color:#e2e8f0; text-align:center; min-height:20px;"></div>
+
+          <div class="action-bar" id="matchActionBar">
+            <button class="btn-primary" id="btnActMove" onclick="setMatchActionMode('move')">👟 Muovi (1 Casella)</button>
+            <button class="btn-green" id="btnActPass" onclick="setMatchActionMode('pass')">⚽ Passa</button>
+            <button class="btn-danger" id="btnActShoot" onclick="attemptShoot()">🔥 Tira in Porta</button>
+            <button class="btn-purple" id="btnActSub" onclick="openMatchSubModal()">🔄 Sostituisci</button>
+            <button class="btn-dark" id="btnActWait" onclick="passTurnAction()">⏭️ Attendi</button>
+          </div>
+
+          <div id="matchLog" class="log-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-team" class="hidden">
+    <div class="panel">
+      <div class="section-title">
+        <span>📋 Gestione 5 Slot Squadra</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="teamSlotPicker" style="width:auto;" onchange="changeEditedSlot(this.value)"></select>
+          <select id="formationPicker" style="width:auto;" onchange="changeSlotFormation(this.value)">
+            <option value="1-2-1">Modulo 1-2-1 (Equilibrato)</option>
+            <option value="2-1-1">Modulo 2-1-1 (Difensivo)</option>
+            <option value="1-1-2">Modulo 1-1-2 (Offensivo)</option>
+            <option value="2-2">Modulo 2-2 (Quadrato)</option>
+            <option value="1-3">Modulo 1-3 (Tridente)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="slotNameInput" placeholder="Nome Squadra..." onchange="renameCurrentSlot(this.value)" />
+      </div>
+
+      <div style="font-size:0.82rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">FORMAZIONE IN CAMPO (5 Titolari) — Tocca 2 giocatori per cambiarli · Tieni premuto per info e foto</div>
+      <div class="tactical-pitch-wrap">
+        <div class="tactical-goal-box-top">PORTA AVVERSARIA</div>
+        <div id="startersPitchRows" class="tactical-rows"></div>
+        <div class="tactical-goal-box-bot">LA TUA PORTA</div>
+      </div>
+
+      <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">PANCHINA (2)</div>
+      <div id="benchGrid" class="card-grid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">
+        <span>🃏 La Tua Collezione (<span id="colCount">0</span>)</span>
+        <span style="font-size:0.76rem; color:#94a3b8;">Tieni premuto a lungo su un personaggio per aprire le info e caricare una foto!</span>
+      </div>
+      <div class="filter-bar" id="colRoleFilters">
+        <button class="filter-btn active" onclick="setColRoleFilter('ALL', this)">Tutti</button>
+        <button class="filter-btn" onclick="setColRoleFilter('POR', this)">🧤 POR</button>
+        <button class="filter-btn" onclick="setColRoleFilter('DIF', this)">🛡️ DIF</button>
+        <button class="filter-btn" onclick="setColRoleFilter('CEN', this)">⚡ CEN</button>
+        <button class="filter-btn" onclick="setColRoleFilter('ATT', this)">🔥 ATT</button>
+      </div>
+      <div id="collectionGrid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <section id="tab-gacha" class="hidden">
+    <div class="panel">
+      <div class="filter-bar">
+        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (25 Carte)</button>
+        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (30 Carte)</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (30 Carte)</button>
+      </div>
+
+      <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h2 id="bannerTitle" style="font-size:1.25rem; font-weight:900; color:#fbbf24;"></h2>
+            <p id="bannerDesc" style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;"></p>
+            <div id="bannerRates" style="font-size:0.8rem; font-weight:800; color:#38bdf8; margin-top:6px;"></div>
+          </div>
+          <button class="btn-dark" onclick="openBannerInfoModal()">ℹ️ Info & Probabilità</button>
+        </div>
+
+        <div style="font-size:0.78rem; font-weight:800; color:#fde68a; margin-bottom:6px;">Carte in Evidenza:</div>
+        <div id="bannerFeaturedGrid" class="card-grid" style="margin-bottom:14px;"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" style="flex:1; min-width:170px; padding:12px;" onclick="pullGacha(1)">🎫 Pull Singola (1 Ticket)</button>
+          <button class="btn-gold" style="flex:1; min-width:170px; padding:12px;" onclick="pullGacha(8)">🎫 Multi Pull x8 (8 Ticket)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-shop" class="hidden">
+    <div class="panel" style="padding:12px;">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>🛒 Negozio — Seleziona una Categoria</span>
+      </div>
+      <div class="filter-bar" id="shopCategoryTabs" style="margin-bottom:0;">
+        <button class="filter-btn active" data-cat="special" onclick="selectShopCategory('special', this)">⭐ Personaggi Speciali</button>
+        <button class="filter-btn" data-cat="techs" onclick="selectShopCategory('techs', this)">⚡ Super Tecniche</button>
+        <button class="filter-btn" data-cat="inabikari" onclick="selectShopCategory('inabikari', this)">⚡ Inabikari Special</button>
+        <button class="filter-btn" data-cat="passives" onclick="selectShopCategory('passives', this)">🛡️ Abilità Passive</button>
+        <button class="filter-btn" data-cat="frames" onclick="selectShopCategory('frames', this)">🖼️ Cornici Estetiche</button>
+      </div>
+    </div>
+
+    <div id="shopCat-special" class="panel">
+      <div class="section-title">
+        <span>⭐ Personaggi Speciali SR (7.500 🪙 ciascuno)</span>
+        <span style="font-size:0.78rem; color:#fde68a;">Pezzi unici esclusivi con sprite dedicati</span>
+      </div>
+      <div id="shopSpecialCharsGrid" class="grid-2"></div>
+    </div>
+
+    <div id="shopCat-techs" class="panel hidden">
+      <div class="section-title">
+        <span>⚡ Super Tecniche Riutilizzabili (60 Tecniche da +1 a +6)</span>
+        <span style="font-size:0.78rem; color:#94a3b8;">Ogni tecnica mostra il costo in PT e fa affidamento a 1 sola fase</span>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setShopPhaseFilter('ALL', this)">Tutte le Fasi</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('Tiro', this)">🔥 Tiro</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('Dribbling', this)">⚡ Dribbling</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('Difesa', this)">🛡️ Difesa (incl. Blocco)</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('Parata', this)">🧤 Parata</button>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setShopBonusFilter(0, this)">Tutti i Bonus</button>
+        <button class="filter-btn" onclick="setShopBonusFilter(1, this)">+1 Dado</button>
+        <button class="filter-btn" onclick="setShopBonusFilter(2, this)">+2 Dadi</button>
+        <button class="filter-btn" onclick="setShopBonusFilter(3, this)">+3 Dadi</button>
+        <button class="filter-btn" onclick="setShopBonusFilter(4, this)">+4 Dadi</button>
+        <button class="filter-btn" onclick="setShopBonusFilter(5, this)">+5 Dadi</button>
+        <button class="filter-btn" onclick="setShopBonusFilter(6, this)">+6 Dadi</button>
+      </div>
+      <div id="shopTechGrid" class="grid-2" style="max-height:460px; overflow-y:auto; padding-right:4px;"></div>
+    </div>
+
+    <div id="shopCat-inabikari" class="panel hidden">
+      <div class="section-title">
+        <span>⚡ Inabikari Special — Allenamenti Permanenti (5.000 🪙 ciascuno)</span>
+        <span style="font-size:0.78rem; color:#fde68a;">Max 1 miglioria per carta (sostituibile) · Cap massimo statistica: 7</span>
+      </div>
+      <div id="shopInabikariGrid" class="grid-2"></div>
+    </div>
+
+    <div id="shopCat-passives" class="panel hidden">
+      <div class="section-title">
+        <span>🛡️ Abilità Passive (Solo Carte R e SR · 1 Slot Passiva)</span>
+        <span style="font-size:0.78rem; color:#94a3b8;">Boost alle statistiche o ai dadi nelle fasi di gioco</span>
+      </div>
+      <div id="shopPassivesGrid" class="grid-2"></div>
+    </div>
+
+    <div id="shopCat-frames" class="panel hidden">
+      <div class="section-title"><span>🖼️ Cornici Estetiche (10 Cornici Visibili anche in Partita)</span></div>
+      <div id="shopFramesGrid" class="grid-2"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="genericModalOverlay" class="overlay hidden" onclick="if(event.target===this) closeGenericModal()">
+  <div id="genericModalContent" class="modal modal-wide"></div>
+</div>
+
+<div id="clashOverlay" class="overlay hidden">
+  <div class="modal" style="text-align:center;">
+    <div id="clashTitle" style="font-size:1.15rem; font-weight:900; color:#fbbf24; margin-bottom:4px;">⚔️ SCONTRO IN CAMPO!</div>
+    <div id="clashSubtitle" style="font-size:0.82rem; color:#cbd5e1; margin-bottom:12px;"></div>
+
+    <div style="display:flex; justify-content:space-around; align-items:center; gap:10px; margin-bottom:14px;">
+      <div id="clashUsrCard" style="flex:1;"></div>
+      <div style="font-weight:900; font-size:1.2rem; color:#f59e0b;">VS</div>
+      <div id="clashCpuCard" style="flex:1;"></div>
+    </div>
+
+    <div id="clashTechStep" class="hidden" style="background:rgba(56,189,248,0.12); border:1px solid #38bdf8; border-radius:12px; padding:12px; margin-bottom:12px;">
+      <div id="clashTechPrompt" style="font-weight:800; font-size:0.88rem; color:#bae6fd; margin-bottom:8px;">⚡ Vuoi attivare una Super Tecnica consumando PT?</div>
+      <div id="clashTechButtons" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+
+    <div id="clashDiceStep" class="hidden">
+      <div style="display:flex; justify-content:space-around; align-items:center; margin-bottom:12px;">
+        <div>
+          <div style="font-size:0.75rem; color:#38bdf8; font-weight:800; margin-bottom:4px;">IL TUO DADO</div>
+          <div id="usrDiceBox" class="dice-box" onclick="playerTriggerDiceRoll()">🎲</div>
+          <div id="usrTotalCalc" style="font-size:0.78rem; color:#cbd5e1; margin-top:4px; font-weight:700;"></div>
+        </div>
+        <div>
+          <div style="font-size:0.75rem; color:#f43f5e; font-weight:800; margin-bottom:4px;">DADO AVVERSARIO</div>
+          <div id="cpuDiceBox" class="dice-box">🎲</div>
+          <div id="cpuTotalCalc" style="font-size:0.78rem; color:#cbd5e1; margin-top:4px; font-weight:700;"></div>
+        </div>
+      </div>
+      <button id="btnRollPlayerDice" class="btn-green" style="width:100%; font-size:1rem; padding:12px;" onclick="playerTriggerDiceRoll()">🎲 LANCIA IL TUO DADO!</button>
+      <div id="clashResultBanner" class="hidden" style="margin-top:12px; padding:10px; border-radius:10px; font-weight:900;"></div>
+      <button id="btnClashContinue" class="btn-primary hidden" style="width:100%; margin-top:10px;" onclick="finishClashModal()">Continua ➡️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AudioEngine = {
+  ctx: null,
+  bgmInterval: null,
+  customAudioEl: null,
+  customAudioName: null,
+  step: 0,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  playNote(freq, dur = 0.16, type = 'triangle', vol = 0.06, delay = 0) {
+    if (!freq || !this.ctx) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  },
+  playTone(freq, dur = 0.14, type = 'triangle', vol = 0.08) {
+    if (!userData || userData.settings.sfxVol <= 0) return;
+    this.init();
+    if (!this.ctx) return;
+    const v = vol * (userData.settings.sfxVol / 100);
+    this.playNote(freq, dur, type, v, 0);
+  },
+  sfxClick() { this.playTone(587.33, 0.07, 'sine', 0.08); },
+  sfxDice() { this.playTone(340 + Math.random()*420, 0.055, 'square', 0.06); },
+  sfxGoal() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.playTone(f, 0.28, 'triangle', 0.15), i * 105));
+  },
+  setCustomAudioFile(file) {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    if (this.customAudioEl) {
+      this.customAudioEl.pause();
+      this.customAudioEl = null;
+    }
+    const el = new Audio(url);
+    el.loop = true;
+    this.customAudioEl = el;
+    this.customAudioName = file.name;
+    if (userData) {
+      userData.settings.bgmTrack = 'custom';
+      saveUserData();
+    }
+    this.startBgm();
+  },
+  startBgm() {
+    this.stopBgm();
+    if (!userData || userData.settings.bgmTrack === 'none' || userData.settings.bgmVol <= 0) return;
+    const volScale = userData.settings.bgmVol / 100;
+
+    if (userData.settings.bgmTrack === 'custom' && this.customAudioEl) {
+      this.customAudioEl.volume = Math.min(1, Math.max(0, volScale * 0.85));
+      this.customAudioEl.play().catch(() => {});
+      return;
+    }
+
+    const presets = {
+      soccer_battle: {
+        tempo: 220,
+        lead: [440, 523.25, 659.25, 587.33, 523.25, 659.25, 783.99, 659.25, 587.33, 493.88, 523.25, 587.33, 659.25, 523.25, 440, 392],
+        bass: [110, 110, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81, 146.83, 146.83, 130.81, 130.81, 110, 110, 98, 98],
+        leadType: 'sawtooth',
+        bassType: 'triangle'
+      },
+      official_matches: {
+        tempo: 235,
+        lead: [392, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25, 493.88],
+        bass: [130.81, 130.81, 196, 130.81, 146.83, 146.83, 220, 146.83, 164.81, 164.81, 196, 164.81, 146.83, 130.81, 123.47, 146.83],
+        leadType: 'triangle',
+        bassType: 'square'
+      },
+      burning_phase: {
+        tempo: 185,
+        lead: [523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 783.99, 587.33, 739.99, 880, 987.77, 880, 783.99, 659.25, 587.33],
+        bass: [130.81, 261.63, 130.81, 261.63, 146.83, 293.66, 146.83, 293.66, 146.83, 293.66, 196, 392, 164.81, 329.63, 146.83, 293.66],
+        leadType: 'sawtooth',
+        bassType: 'triangle'
+      },
+      raimon_power: {
+        tempo: 250,
+        lead: [523.25, 0, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 493.88, 523.25],
+        bass: [130.81, 130.81, 164.81, 196, 174.61, 174.61, 146.83, 146.83, 130.81, 164.81, 196, 164.81, 146.83, 130.81, 123.47, 130.81],
+        leadType: 'triangle',
+        bassType: 'sine'
+      },
+      imperial_royal: {
+        tempo: 230,
+        lead: [220, 261.63, 311.13, 329.63, 311.13, 261.63, 220, 207.65, 220, 293.66, 349.23, 329.63, 293.66, 261.63, 246.94, 220],
+        bass: [55, 55, 73.42, 73.42, 65.41, 65.41, 55, 51.91, 55, 73.42, 87.31, 82.41, 73.42, 65.41, 61.74, 55],
+        leadType: 'sawtooth',
+        bassType: 'triangle'
+      }
+    };
+
+    const p = presets[userData.settings.bgmTrack] || presets.soccer_battle;
+    this.step = 0;
+    this.bgmInterval = setInterval(() => {
+      if (!userData || userData.settings.bgmTrack === 'none' || userData.settings.bgmVol <= 0) return;
+      this.init();
+      if (!this.ctx) return;
+      const idx = this.step % p.lead.length;
+      const nLead = p.lead[idx];
+      const nBass = p.bass[idx];
+      if (nLead) this.playNote(nLead, (p.tempo / 1000) * 0.92, p.leadType, 0.036 * volScale, 0);
+      if (nBass) this.playNote(nBass, (p.tempo / 1000) * 1.15, p.bassType, 0.045 * volScale, 0);
+      this.step++;
+    }, p.tempo);
+  },
+  stopBgm() {
+    if (this.bgmInterval) { clearInterval(this.bgmInterval); this.bgmInterval = null; }
+    if (this.customAudioEl) { this.customAudioEl.pause(); }
+  }
+};
+
+function getCustomPhoto(charId) {
+  if (!userData || !userData.customPhotos) return null;
+  return userData.customPhotos[charId] || null;
+}
+
+function renderArtwork(charObj, isToken = false) {
+  const customUrl = getCustomPhoto(charObj.id);
+  if (customUrl) {
+    return `<img class="custom-art" src="${customUrl}" alt="${charObj.name}" />`;
+  }
+  const hair = charObj.hair || '#451a03';
+  const kit = charObj.kit || '#1d4ed8';
+  const trim = charObj.trim || '#facc15';
+  const skin = '#fed7aa';
+  const acc = charObj.acc || 'none';
+  let extraPixels = '';
+
+  if (acc === 'bandana') {
+    extraPixels += `<rect x="4" y="3" width="8" height="1" fill="#f97316"/><rect x="12" y="3" width="2" height="2" fill="#f97316"/>`;
+  } else if (acc === 'goggles') {
+    extraPixels += `<rect x="4" y="4" width="3" height="2" fill="#38bdf8"/><rect x="9" y="4" width="3" height="2" fill="#38bdf8"/><rect x="3" y="9" width="10" height="5" fill="#dc2626" opacity="0.55"/>`;
+  } else if (acc === 'scarf') {
+    extraPixels += `<rect x="4" y="8" width="8" height="2" fill="#f8fafc"/><rect x="10" y="9" width="2" height="3" fill="#e2e8f0"/>`;
+  } else if (acc === 'wings') {
+    extraPixels += `<rect x="1" y="6" width="2" height="4" fill="#f8fafc"/><rect x="13" y="6" width="2" height="4" fill="#f8fafc"/>`;
+  } else if (acc === 'spiky') {
+    extraPixels += `<rect x="3" y="1" width="2" height="2" fill="${hair}"/><rect x="7" y="0" width="2" height="2" fill="${hair}"/><rect x="11" y="1" width="2" height="2" fill="${hair}"/>`;
+  } else if (acc === 'kaito_kit') {
+    extraPixels += `<rect x="2" y="8" width="2" height="3" fill="#f8fafc"/><rect x="12" y="8" width="2" height="3" fill="#f8fafc"/><rect x="2" y="11" width="2" height="2" fill="#0f172a"/><rect x="12" y="11" width="2" height="2" fill="#0f172a"/><rect x="6" y="1" width="4" height="2" fill="#cbd5e1"/>`;
+  } else if (acc === 'nova_kit') {
+    extraPixels += `<rect x="2" y="8" width="2" height="3" fill="#f8fafc"/><rect x="12" y="8" width="2" height="3" fill="#f8fafc"/><rect x="2" y="11" width="2" height="2" fill="#0f172a"/><rect x="12" y="11" width="2" height="2" fill="#0f172a"/><rect x="2" y="4" width="2" height="7" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="7" fill="#e2e8f0"/><rect x="6" y="7" width="4" height="1" fill="#f8fafc"/>`;
+  }
+
+  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="1" width="8" height="3" fill="${hair}"/>
+    <rect x="3" y="2" width="10" height="4" fill="${hair}"/>
+    ${extraPixels}
+    <rect x="4" y="4" width="8" height="4" fill="${skin}"/>
+    <rect x="5" y="5" width="1" height="2" fill="#0f172a"/>
+    <rect x="10" y="5" width="1" height="2" fill="#0f172a"/>
+    <rect x="4" y="8" width="8" height="4" fill="${kit}"/>
+    <rect x="2" y="8" width="2" height="3" fill="${kit}"/>
+    <rect x="12" y="8" width="2" height="3" fill="${kit}"/>
+    <rect x="7" y="8" width="2" height="4" fill="${trim}"/>
+    <rect x="2" y="11" width="2" height="1" fill="${skin}"/>
+    <rect x="12" y="11" width="2" height="1" fill="${skin}"/>
+    <rect x="4" y="12" width="8" height="2" fill="#0f172a"/>
+    <rect x="5" y="14" width="2" height="1" fill="${skin}"/>
+    <rect x="9" y="14" width="2" height="1" fill="${skin}"/>
+    <rect x="4" y="15" width="3" height="1" fill="${trim}"/>
+    <rect x="9" y="15" width="3" height="1" fill="${trim}"/>
+  </svg>`;
+}
+
+const CHARACTERS = [
+  // --- BANNER 0: POOL INIZIALE (25 Carte) ---
+  // Mark Evans -> Raro (R), stats alte/elevate (max 4-5)
+  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:5, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce', phase:'Parata', bonus:3, pt:20} },
+  // Jude Sharp -> SR, stats pro (max 6)
+  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:5, atk:6, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore n°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
+  // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
+  { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', bonus:2, pt:15} },
+  // Malcolm Night -> Raro (R), stats alte/elevate (max 4-5)
+  { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, tiro:2, atk:3, def:4, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Falce Rotante', phase:'Difesa', bonus:3, pt:20} },
+  // Comuni (C) -> misto basse (<=2) e medie (<=3)
+  { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Calcio Gemello', phase:'Tiro', bonus:3, pt:20, combo:{ count:1, roles:['ATT'], sameSideOnly:true }} },
+  { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF','CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:3, def:2, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:3, def:1, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Danza del Vento', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'c08', banner:0, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Stoccata Micidiale', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c09', banner:0, name:'Kevin Dragonfly', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:0, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Dragon Crash', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c10', banner:0, name:'Steve Eagle "Falco"', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Passaggio Rapido', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c11', banner:0, name:'Thomas Feldt', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#334155', kit:'#166534', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Barriera Energetica', phase:'Parata', bonus:2, pt:15} },
+  { id:'c12', banner:0, name:'Johan Tassman "Talisman"', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#6b21a8', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Fantasma', phase:'Tiro', bonus:2, pt:15} },
+  // Sail Bluesea "Cloak" -> ATT e CEN, Fuoco, Ninja Dribbling (Dribbling +1), stat basse non sopra al 3 (max 2-3)
+  { id:'c13', banner:0, name:'Sail Bluesea "Cloak"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:1, hair:'#0f172a', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Ninja Dribbling', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c14', banner:0, name:'Sonny Wright', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tiro Solare', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c15', banner:0, name:'Mickey Way', roles:['POR'], elem:'Albero', rarity:'POR_C', realRarity:'C', pt:40, par:3, tiro:0, atk:0, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata Pelosa', phase:'Parata', bonus:2, pt:15} },
+  { id:'c16', banner:0, name:'Albert Green', roles:['POR'], elem:'Fuoco', rarity:'POR_C', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#15803d', kit:'#166534', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muraglia Infinita', phase:'Parata', bonus:3, pt:20, reqDefRow:2} },
+  { id:'c17', banner:0, name:'Peter Drent', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Terremoto', phase:'Difesa', bonus:2, pt:15} },
+  { id:'c18', banner:0, name:'Mark Gambling "Artist"', roles:['ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:0, hair:'#9333ea', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c19', banner:0, name:'Light Nobel "Novel"', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:1, hair:'#ea580c', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado Oscuro', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Spirale Difensiva', phase:'Difesa', bonus:2, pt:15} },
+  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muro di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
+  { id:'c23', banner:0, name:'Tamugan Jar', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Zanne d\'Avorio', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c24', banner:0, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
+  // Toad Ironside -> Fuoco, Dribbling Illusorio (Dribbling +2), Comune (max 3)
+  { id:'c25', banner:0, name:'Toad Ironside', roles:['DIF'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:15} },
+
+  // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
+  // SR -> stats pro (max 6)
+  { id:'b01', banner:1, name:'Axel Blaze', roles:['ATT'], elem:'Fuoco', realRarity:'SR', pt:60, tiro:6, atk:5, def:2, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado di Fuoco', phase:'Tiro', bonus:3, pt:20} },
+  { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:60, tiro:5, atk:4, def:5, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:3, pt:20} },
+  // R -> stats alte (<=4) ed elevate (<=5)
+  { id:'b03', banner:1, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:5, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:20} },
+  { id:'b04', banner:1, name:'Xavier Foster "Xene"', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:20} },
+  { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scudo di Forza', phase:'Parata', bonus:3, pt:20} },
+  // C -> misto basse (<=2) e medie (<=3)
+  { id:'b06', banner:1, name:'Caleb Stonewall', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Finta Tagliente', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b07', banner:1, name:'Austin Hobbes', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Ruggito della Tigre', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b08', banner:1, name:'Hurley Kane', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Torre Tsunami', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b09', banner:1, name:'Darren LaChance', roles:['POR'], elem:'Albero', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#92400e', kit:'#166534', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano del Colosso', phase:'Parata', bonus:2, pt:15} },
+  { id:'b10', banner:1, name:'Scott Banyan', roles:['DIF'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#38bdf8', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Turbine', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b11', banner:1, name:'Bobby Shearer', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scivolata Micidiale', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b12', banner:1, name:'William Glass', roles:['ATT'], elem:'Albero', realRarity:'C', pt:40, tiro:3, atk:2, def:0, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Tiro Occhiali', phase:'Tiro', bonus:1, pt:10} },
+  { id:'b13', banner:1, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Vortice Rapido', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'b14', banner:1, name:'Max Carson', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Finta Veloce', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
+  { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Difesa Tagliente', phase:'Difesa', bonus:2, pt:15} },
+  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Colpo del Gigante', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
+  { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR','ATT'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:3, atk:2, def:1, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
+  { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b21', banner:1, name:'Claude Beacons "Torch"', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Colpo Solare', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Spada di Odino', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
+  { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano Suprema X', phase:'Parata', bonus:2, pt:15} },
+  { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tocco Virtuoso', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'b30', banner:1, name:'Gabriel Garcia', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete di Caccia', phase:'Difesa', bonus:2, pt:15} },
+
+  // --- BANNER 2: GO & ARES: NUOVE STELLE (28 Carte nel gacha + 2 Speciali SR in Negozio) ---
+  // R -> stats alte (<=4) ed elevate (<=5)
+  { id:'g03', banner:2, name:'Victor Blade GO', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Spada di Fuoco', phase:'Tiro', bonus:3, pt:20} },
+  { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:3, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Raggio Solare', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:4, def:0, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Drago Bianco V2', phase:'Tiro', bonus:3, pt:20} },
+  // C -> misto basse (<=2) e medie (<=3)
+  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Balzo Boom', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
+  { id:'g07', banner:2, name:'Ryoma Nishiki', roles:['CEN','ATT'], elem:'Montagna', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Fendente del Samurai', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g08', banner:2, name:'Samguk Han', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#1e293b', kit:'#059669', trim:'#facc15', acc:'none', passive:'', tech:{name:'Colpo della Foresta', phase:'Parata', bonus:2, pt:15} },
+  { id:'g09', banner:2, name:'Lucian Dark', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0f172a', kit:'#312e81', trim:'#a855f7', acc:'none', passive:'', tech:{name:'Stella nera', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g10', banner:2, name:'Tezcat', roles:['ATT'], elem:'Albero', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#a855f7', kit:'#312e81', trim:'#facc15', acc:'none', passive:'', tech:{name:'Cenere Nera', phase:'Tiro', bonus:3, pt:20} },
+  { id:'g11', banner:2, name:'Goldie Lemmon', roles:['DIF'], elem:'Fuoco', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Impasto di Goldie', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
+  { id:'g12', banner:2, name:'Eugene Peabody', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Super scatto', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'g13', banner:2, name:'Aitor Cazador', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#0f766e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trappola Silvestre', phase:'Difesa', bonus:2, pt:15} },
+  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Blocco Solido', phase:'Difesa', canBlock:true, bonus:1, pt:15} },
+  { id:'g15', banner:2, name:'Michael Ballzack', roles:['ATT'], elem:'Montagna', realRarity:'C', pt:40, tiro:3, atk:2, def:0, hair:'#92400e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Serpente a Sonagli', phase:'Tiro', bonus:1, pt:10} },
+  { id:'g16', banner:2, name:'Gabi Garcia GO', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete Nebulosa', phase:'Difesa', bonus:2, pt:15} },
+  { id:'g17', banner:2, name:'Elliot Ember', roles:['ATT'], elem:'Albero', realRarity:'R', pt:55, tiro:4, atk:3, def:2, hair:'#ea580c', kit:'#1e3a8a', trim:'#f97316', acc:'spiky', passive:'', tech:{name:'Pinguino Supremo', phase:'Tiro', bonus:2, pt:20} },
+  { id:'g18', banner:2, name:'Heath Moore', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Passaggio Stella', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g19', banner:2, name:'Duske Grayling', roles:['POR','DIF'], elem:'Albero', realRarity:'R', pt:55, par:4, tiro:0, atk:2, def:4, hair:'#475569', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata emblematica', phase:'Parata', bonus:2, pt:20} },
+  { id:'g20', banner:2, name:'Cliff Parker', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#ca8a04', trim:'#1e293b', acc:'none', passive:'', tech:{name:'Presa di Roccia', phase:'Parata', bonus:2, pt:15} },
+  { id:'g21', banner:2, name:'Nino Nango', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#dc2626', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Osea', phase:'Tiro', bonus:2, pt:15} },
+  // Basile Hardy (tolto "Ares" dal nome) -> Comune (max 3)
+  { id:'g22', banner:2, name:'Basile Hardy', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#dc2626', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Fiamma Rapida', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g23', banner:2, name:'Xavier Foster Ares', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#dc2626', kit:'#0284c7', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Cometa Veloce', phase:'Tiro', bonus:2, pt:15} },
+  { id:'g24', banner:2, name:'Valentin Eisner', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#e0f2fe', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Dribbling Cristallo', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g25', banner:2, name:'Percival Travis', roles:['DIF'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#15803d', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scivolata Verde', phase:'Difesa', bonus:1, pt:10} },
+  { id:'g26', banner:2, name:'Cerise Blossom', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Giro e Hoplà', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'g27', banner:2, name:'Aiden Froste', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#e0f2fe', kit:'#1e3a8a', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Slalom Bianco', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'g28', banner:2, name:'Sandra Fischer', roles:['POR'], elem:'Vento', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#0d9488', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano d\'acqua', phase:'Parata', bonus:1, pt:10} },
+  { id:'g29', banner:2, name:'Colton Hayes', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Presa Dura', phase:'Difesa', bonus:1, pt:10} },
+  { id:'g30', banner:2, name:'Zack Avalon', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Kabuki', phase:'Tiro', bonus:1, pt:10} }
+];
+
+const SPECIAL_CHARS_DATA = {
+  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:3, def:0, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', bonus:2, pt:25} },
+  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:4, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:25} }
+};
+
+const SHOP_SPECIAL_CHARS = [
+  { charId:'g01', price:7500, label:'Kaito Kuroda [SR · ATT · Vento]' },
+  { charId:'g02', price:7500, label:'Nova Hoshino [SR · DIF · Vento]' }
+];
+
+const SHOP_TECHNIQUES = [
+  { id:'t01', name:'Tiro Rapido', phase:'Tiro', bonus:1, pt:10, price:90 },
+  { id:'t02', name:'Calcio Scintilla', phase:'Tiro', bonus:1, pt:10, price:90 },
+  { id:'t03', name:'Tiro Teso', phase:'Tiro', bonus:1, pt:10, price:90 },
+  { id:'t04', name:'Finta Foglia', phase:'Dribbling', bonus:1, pt:10, price:90 },
+  { id:'t05', name:'Passo Gelido', phase:'Dribbling', bonus:1, pt:10, price:90 },
+  { id:'t06', name:'Scatto Leggero', phase:'Dribbling', bonus:1, pt:10, price:90 },
+  { id:'t07', name:'Contrasto Solido', phase:'Difesa', bonus:1, pt:10, price:90 },
+  { id:'t08', name:'Guardia di Pietra', phase:'Difesa', bonus:1, pt:10, price:90 },
+  { id:'t09', name:'Muro Base', phase:'Difesa', canBlock:true, bonus:1, pt:15, price:90 },
+  { id:'t10', name:'Scudo Basso', phase:'Difesa', canBlock:true, bonus:1, pt:15, price:90 },
+  { id:'t11', name:'Presa Sicura', phase:'Parata', bonus:1, pt:10, price:90 },
+  { id:'t12', name:'Pugno d’Aria', phase:'Parata', bonus:1, pt:10, price:90 },
+
+  { id:'t13', name:'Tiro a Spirale', phase:'Tiro', bonus:2, pt:15, price:180 },
+  { id:'t14', name:'Bolide Cremisi', phase:'Tiro', bonus:2, pt:15, price:180 },
+  { id:'t15', name:'Lancia di Ghiaccio', phase:'Tiro', bonus:2, pt:15, price:180 },
+  { id:'t16', name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:15, price:180 },
+  { id:'t17', name:'Vortice d’Aria', phase:'Dribbling', bonus:2, pt:15, price:180 },
+  { id:'t18', name:'Passo Fantasma', phase:'Dribbling', bonus:2, pt:15, price:180 },
+  { id:'t19', name:'Scivolata Polare', phase:'Difesa', bonus:2, pt:15, price:180 },
+  { id:'t20', name:'Taglio del Vento', phase:'Difesa', bonus:2, pt:15, price:180 },
+  { id:'t21', name:'Barriera di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:20, price:180 },
+  { id:'t22', name:'Scudo d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:20, price:180 },
+  { id:'t23', name:'Pugno Esplosivo', phase:'Parata', bonus:2, pt:15, price:180 },
+  { id:'t24', name:'Mano Doppio Impatto', phase:'Parata', bonus:2, pt:15, price:180 },
+
+  { id:'t25', name:'Tornado di Fuoco EX', phase:'Tiro', bonus:3, pt:25, price:300 },
+  { id:'t26', name:'Tormenta Glaciale EX', phase:'Tiro', bonus:3, pt:25, price:300 },
+  { id:'t27', name:'Colpo Supersonico', phase:'Tiro', bonus:3, pt:25, price:300 },
+  { id:'t28', name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:25, price:300 },
+  { id:'t29', name:'Danza delle Fiamme', phase:'Dribbling', bonus:3, pt:25, price:300 },
+  { id:'t30', name:'Scia Stellare', phase:'Dribbling', bonus:3, pt:25, price:300 },
+  { id:'t31', name:'Morsa del Drago', phase:'Difesa', bonus:3, pt:25, price:300 },
+  { id:'t32', name:'Ciclone Difensivo', phase:'Difesa', bonus:3, pt:25, price:300 },
+  { id:'t33', name:'Montagna Invalicabile', phase:'Difesa', canBlock:true, bonus:3, pt:30, price:300 },
+  { id:'t34', name:'Muraglia di Ghiaccio', phase:'Difesa', canBlock:true, bonus:3, pt:30, price:300 },
+  { id:'t35', name:'Zanna di Bestia', phase:'Parata', bonus:3, pt:25, price:300 },
+  { id:'t36', name:'Mano del Colosso EX', phase:'Parata', bonus:3, pt:25, price:300 },
+
+  { id:'t37', name:'Tempesta di Fuoco', phase:'Tiro', bonus:4, pt:30, price:460 },
+  { id:'t38', name:'Supernova', phase:'Tiro', bonus:4, pt:30, price:460 },
+  { id:'t39', name:'Pinguino Imperatore n°3', phase:'Tiro', bonus:4, pt:30, price:460 },
+  { id:'t40', name:'Campo Minato', phase:'Dribbling', bonus:4, pt:30, price:460 },
+  { id:'t41', name:'Teletrasporto Spaziale', phase:'Dribbling', bonus:4, pt:30, price:460 },
+  { id:'t42', name:'Paesaggio Glaciale', phase:'Difesa', bonus:4, pt:30, price:460 },
+  { id:'t43', name:'Ragnatela Infernale', phase:'Difesa', bonus:4, pt:30, price:460 },
+  { id:'t44', name:'Fortezza d’Oro', phase:'Difesa', canBlock:true, bonus:4, pt:35, price:460 },
+  { id:'t45', name:'Mano di Luce V2', phase:'Parata', bonus:4, pt:30, price:460 },
+  { id:'t46', name:'Scudo di Forza Suprema', phase:'Parata', bonus:4, pt:30, price:460 },
+
+  { id:'t47', name:'Big Bang Stellare', phase:'Tiro', bonus:5, pt:40, price:650 },
+  { id:'t48', name:'Jet Stream', phase:'Tiro', bonus:5, pt:40, price:650 },
+  { id:'t49', name:'Furia del Tuono', phase:'Dribbling', bonus:5, pt:40, price:650 },
+  { id:'t50', name:'Passo Dimensionale', phase:'Dribbling', bonus:5, pt:40, price:650 },
+  { id:'t51', name:'Tempesta d’Acciaio', phase:'Difesa', bonus:5, pt:40, price:650 },
+  { id:'t52', name:'Titano di Terra', phase:'Difesa', canBlock:true, bonus:5, pt:45, price:650 },
+  { id:'t53', name:'Mano Dimensionale', phase:'Parata', bonus:5, pt:40, price:650 },
+  { id:'t54', name:'Presa Divina', phase:'Parata', bonus:5, pt:40, price:650 },
+
+  { id:'t55', name:'Ultima Risorsa Suprema', phase:'Tiro', bonus:6, pt:50, price:900 },
+  { id:'t56', name:'Alba della Fenice', phase:'Tiro', bonus:6, pt:50, price:900 },
+  { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:50, price:900 },
+  { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:50, price:900 },
+  { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:55, price:900 },
+  { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:50, price:900 }
+];
+
+const SHOP_INABIKARI_BOOSTS = [
+  { id:'ib_tiro', name:'Boost Tiro (Inabikari Special)', stat:'tiro', label:'Tiro', desc:'Migliora permanentemente di +1 la statistica Tiro (max 7).', price:5000 },
+  { id:'ib_atk', name:'Boost Dribbling (Inabikari Special)', stat:'atk', label:'Dribbling', desc:'Migliora permanentemente di +1 la statistica Dribbling (max 7).', price:5000 },
+  { id:'ib_def', name:'Boost Difesa (Inabikari Special)', stat:'def', label:'Difesa', desc:'Migliora permanentemente di +1 la statistica Difesa (max 7).', price:5000 },
+  { id:'ib_par', name:'Boost Parata (Inabikari Special)', stat:'par', label:'Parata', desc:'Migliora permanentemente di +1 la statistica Parata (max 7).', price:5000 }
+];
+
+const SHOP_PASSIVES = [
+  { id:'p01', name:'Guardiano', desc:'+1 alle fasi di Difesa o Parata.', price:750, applyDefBlockPar:1 },
+  { id:'p02', name:'Sete di Goal', desc:'+1 alla fase di Tiro.', price:750, applyShot:1 },
+  { id:'p03', name:'Maestro delle Tecniche', desc:'+1 al tiro di dado quando attivi una Super Tecnica.', price:900, applyTechRoll:1 },
+  { id:'p04', name:'Fulmine sul Fascia', desc:'+1 alla fase di Dribbling.', price:750, applyDribble:1 },
+  { id:'p05', name:'Muro Incrollabile', desc:'+2 in Difesa quando usi una tecnica (Blocco).', price:850, applyBlock:2 },
+  { id:'p06', name:'Riflessi del Drago', desc:'+2 alla fase di Parata.', price:850, applyParata:2 },
+  { id:'p07', name:'Cannoniere Instancabile', desc:'+2 alla fase di Tiro quando sei in svantaggio o pareggio.', price:950, applyShotWhenBehindOrEven:2 },
+  { id:'p08', name:'Piede Leggero', desc:'+1 al dado in Dribbling e Difesa.', price:850, applyDribbleDef:1 },
+  { id:'p09', name:'Cuore di Capitan', desc:'+1 al dado totale quando i tuoi PT sono sotto il 50%.', price:900, applyLowPtBonus:1 },
+  { id:'p10', name:'Occhio del Regista', desc:'+1 alla fase di Dribbling e Tiro.', price:900, applyDribbleShot:1 },
+  { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa.', price:800, applyDefBlock:1 },
+  { id:'p12', name:'Impatto Totale', desc:'+1 a Tiro, Dribbling, Difesa e Parata.', price:6000, applyAllPhases:1 }
+];
+
+const SHOP_FRAMES = [
+  { id:'frame-gold', name:'Cornice Oro Reale', price:150 },
+  { id:'frame-lightning', name:'Cornice Fulmine Raimon', price:200 },
+  { id:'frame-fire', name:'Cornice Fiamma Ardente', price:200 },
+  { id:'frame-ice', name:'Cornice Ghiaccio Eterno', price:200 },
+  { id:'frame-royal', name:'Cornice Imperiale Viola', price:250 },
+  { id:'frame-emerald', name:'Cornice Smeraldo Vento', price:250 },
+  { id:'frame-crimson', name:'Cornice Cremisi Alius', price:300 },
+  { id:'frame-galaxy', name:'Cornice Galassia Stellare', price:350 },
+  { id:'frame-champion', name:'Cornice Campione Assoluto', price:450 },
+  { id:'frame-shadow', name:'Cornice Ombra Oscura', price:300 }
+];
+
+const LADDER_TEAMS = [
+  { name:'1. Occult Junior High', rewardCoins:100, rewardTickets:1, ids:['c11','c21','c13','c18','c23'] },
+  { name:'2. Wild Junior High', rewardCoins:130, rewardTickets:1, ids:['c15','c17','c10','c13','c09'] },
+  { name:'3. Otaku / Inakuni Mix', rewardCoins:160, rewardTickets:1, ids:['c01','c25','c10','c14','b12'] },
+  { name:'4. Raimon Classica', rewardCoins:200, rewardTickets:2, ids:['c01','c22','c06','c07','c05'] },
+  { name:'5. Royal Academy', rewardCoins:250, rewardTickets:2, ids:['b05','c04','c02','c05','b06'] },
+  { name:'6. Alius Academy', rewardCoins:300, rewardTickets:2, ids:['b18','c17','b19','b20','b21'] },
+  { name:'7. Zeus & Campioni', rewardCoins:380, rewardTickets:3, ids:['b05','b26','b03','b04','b01'] },
+  { name:'8. Inazuma All-Stars', rewardCoins:500, rewardTickets:5, ids:['b27','b02','c02','b01','b04'] }
+];
+
+const CUP_TEAMS = [
+  { name:'Coppa FF - Girone A: Vento & Terra', rewardCoins:180, rewardTickets:1, ids:['c01','c22','c06','b16','b07'] },
+  { name:'Coppa FF - Girone B: Fuoco & Ghiaccio', rewardCoins:210, rewardTickets:1, ids:['b09','b08','b14','b20','b21'] },
+  { name:'Coppa FF - Ottavi: Cavalieri d’Europa', rewardCoins:250, rewardTickets:2, ids:['b27','b26','b23','b22','b25'] },
+  { name:'Coppa FF - Quarti: Nuova Generazione', rewardCoins:290, rewardTickets:2, ids:['b09','b30','b28','b29','c14'] },
+  { name:'Coppa FF - Semifinale: Ombra Imperiale', rewardCoins:350, rewardTickets:3, ids:['b05','c04','b06','c02','c08'] },
+  { name:'Coppa FF - Finale: Leggende Mondiali', rewardCoins:480, rewardTickets:4, ids:['b27','b02','b03','b01','b04'] }
+];
+
+const BOSS_TEAMS = [
+  { name:'BOSS: Jude Sharp & Royal', rewardCoins:320, rewardTickets:2, ids:['b05','c04','c02','c05','b06'] },
+  { name:'BOSS: Byron Love "Aphrodite"', rewardCoins:350, rewardTickets:2, ids:['b05','b26','b03','b23','b25'] },
+  { name:'BOSS: Xavier Foster "Xene"', rewardCoins:380, rewardTickets:3, ids:['b18','b17','b19','b21','b04'] },
+  { name:'BOSS: Shawn Froste (Doppia Anima)', rewardCoins:420, rewardTickets:3, ids:['b09','b02','b08','b20','b07'] },
+  { name:'BOSS: Axel Blaze (Fiamma Suprema)', rewardCoins:460, rewardTickets:4, ids:['c01','c22','c07','b24','b01'] },
+  { name:'BOSS FINALE: Dream Team SR', rewardCoins:650, rewardTickets:6, ids:['g08','g06','c02','g03','b01'] }
+];
+
+let currentEmail = null;
+let userData = null;
+let selectedBannerIdx = 0;
+let editedSlotIdx = 0;
+let colRoleFilter = 'ALL';
+let shopPhaseFilter = 'ALL';
+let shopBonusFilter = 0;
+
+function getStorageKey(email) {
+  return 'ie_card_strikers_v5_' + email.trim().toLowerCase();
+}
+
+function defaultFormationPositions(form) {
+  const map = {
+    '1-2-1': [
+      { slotRole:'POR', r:7, c:1 },
+      { slotRole:'DIF', r:6, c:1 },
+      { slotRole:'CEN', r:5, c:0 },
+      { slotRole:'CEN', r:5, c:2 },
+      { slotRole:'ATT', r:4, c:1 }
+    ],
+    '2-1-1': [
+      { slotRole:'POR', r:7, c:1 },
+      { slotRole:'DIF', r:6, c:0 },
+      { slotRole:'DIF', r:6, c:2 },
+      { slotRole:'CEN', r:5, c:1 },
+      { slotRole:'ATT', r:4, c:1 }
+    ],
+    '1-1-2': [
+      { slotRole:'POR', r:7, c:1 },
+      { slotRole:'DIF', r:6, c:1 },
+      { slotRole:'CEN', r:5, c:1 },
+      { slotRole:'ATT', r:4, c:0 },
+      { slotRole:'ATT', r:4, c:2 }
+    ],
+    '2-2': [
+      { slotRole:'POR', r:7, c:1 },
+      { slotRole:'DIF', r:6, c:0 },
+      { slotRole:'DIF', r:6, c:2 },
+      { slotRole:'ATT', r:4, c:0 },
+      { slotRole:'ATT', r:4, c:2 }
+    ],
+    '1-3': [
+      { slotRole:'POR', r:7, c:1 },
+      { slotRole:'DIF', r:6, c:1 },
+      { slotRole:'ATT', r:4, c:0 },
+      { slotRole:'ATT', r:4, c:1 },
+      { slotRole:'ATT', r:4, c:2 }
+    ]
+  };
+  return map[form] || map['1-2-1'];
+}
+
+function generateInitial8UniqueCommons() {
+  const pool0Commons = CHARACTERS.filter(c => c.banner === 0 && c.realRarity === 'C');
+  const gks = pool0Commons.filter(c => c.roles.includes('POR'));
+  const defs = pool0Commons.filter(c => !c.roles.includes('POR') && c.roles.includes('DIF'));
+  const mids = pool0Commons.filter(c => !c.roles.includes('POR') && c.roles.includes('CEN'));
+  const fwds = pool0Commons.filter(c => !c.roles.includes('POR') && c.roles.includes('ATT'));
+
+  const picked = [];
+  const pickOne = (arr) => {
+    const avail = arr.filter(x => !picked.some(p => p.id === x.id));
+    if (!avail.length) return null;
+    const chosen = avail[Math.floor(Math.random() * avail.length)];
+    picked.push(chosen);
+    return chosen;
+  };
+
+  pickOne(gks);
+  pickOne(defs);
+  pickOne(mids);
+  pickOne(fwds);
+  while (picked.length < 8) {
+    pickOne(pool0Commons);
+  }
+  return picked.map((c, idx) => ({
+    uid: 'u_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2,6),
+    charId: c.id,
+    extraTechId: null,
+    frameId: null
+  }));
+}
+
+function createNewProfile(email) {
+  const initialCards = generateInitial8UniqueCommons();
+  const gk = initialCards.find(ic => getChar(ic.charId).roles.includes('POR'));
+  const others = initialCards.filter(ic => ic.uid !== gk.uid);
+
+  const findForRole = (r, used) => {
+    return others.find(o => !used.includes(o.uid) && getChar(o.charId).roles.includes(r))
+        || others.find(o => !used.includes(o.uid));
+  };
+  const used = [gk.uid];
+  const d1 = findForRole('DIF', used); if (d1) used.push(d1.uid);
+  const c1 = findForRole('CEN', used); if (c1) used.push(c1.uid);
+  const c2 = findForRole('CEN', used); if (c2) used.push(c2.uid);
+  const a1 = findForRole('ATT', used); if (a1) used.push(a1.uid);
+  const bench = others.filter(o => !used.includes(o.uid)).slice(0, 2).map(o => o.uid);
+
+  const slots = [];
+  for (let i = 0; i < 5; i++) {
+    slots.push({
+      name: i === 0 ? 'Raimon Titolari' : `Squadra #${i+1}`,
+      formation: '1-2-1',
+      starters: [gk.uid, d1?.uid || null, c1?.uid || null, c2?.uid || null, a1?.uid || null],
+      bench: [...bench]
+    });
+  }
+
+  return {
+    email,
+    tickets: 10,
+    coins: 350,
+    collection: initialCards,
+    ownedTechs: [],
+    ownedPassives: [],
+    ownedInabikari: [],
+    ownedFrames: [],
+    customPhotos: {},
+    activeSlot: 0,
+    slots,
+    savedMatch: null,
+    settings: {
+      autoDice: false,
+      bgmTrack: 'soccer_battle',
+      bgmVol: 35,
+      sfxVol: 65,
+      speed: 1,
+      packAnim: true,
+      lang: 'IT'
+    }
+  };
+}
+
+function saveUserData() {
+  if (!currentEmail || !userData) return;
+  if (!userData.customPhotos) userData.customPhotos = {};
+  try {
+    localStorage.setItem(getStorageKey(currentEmail), JSON.stringify(userData));
+  } catch (e) {
+    alert('Spazio salvataggio browser pieno per immagini grandi: prova una foto più leggera.');
+  }
+  updateTopBar();
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmailInput').value.trim();
+  if (!email || !email.includes('@')) {
+    alert('Inserisci un indirizzo email valido per accedere e salvare i progressi.');
+    return;
+  }
+  currentEmail = email.toLowerCase();
+  const raw = localStorage.getItem(getStorageKey(currentEmail));
+  let isNew = false;
+  if (raw) {
+    userData = JSON.parse(raw);
+    if (!userData.customPhotos) userData.customPhotos = {};
+    if (!userData.ownedPassives) userData.ownedPassives = [];
+    if (!userData.ownedInabikari) userData.ownedInabikari = [];
+    if (!userData.settings) userData.settings = { autoDice:false, bgmTrack:'inazuma', bgmVol:35, sfxVol:65, speed:1, packAnim:true, lang:'IT' };
+  } else {
+    isNew = true;
+    userData = createNewProfile(currentEmail);
+    saveUserData();
+  }
+  document.getElementById('loginOverlay').classList.add('hidden');
+  AudioEngine.startBgm();
+  refreshAllUI();
+  if (isNew) {
+    showInitialPackModal(userData.collection);
+  }
+}
+
+function logoutUser() {
+  AudioEngine.stopBgm();
+  currentEmail = null;
+  userData = null;
+  document.getElementById('loginOverlay').classList.remove('hidden');
+}
+
+function getChar(charId) {
+  return CHARACTERS.find(c => c.id === charId) || SPECIAL_CHARS_DATA[charId];
+}
+function getOwnedCard(uid) {
+  return userData.collection.find(c => c.uid === uid);
+}
+function getTechPhaseDisplay(tech) {
+  if (!tech) return '';
+  if (tech.phase === 'Difesa' && tech.canBlock) return 'Difesa (Blocco)';
+  return tech.phase;
+}
+
+function getShopTech(techId) {
+  return SHOP_TECHNIQUES.find(t => t.id === techId);
+}
+
+function updateTopBar() {
+  if (!userData) return;
+  document.getElementById('resTickets').textContent = userData.tickets;
+  document.getElementById('resCoins').textContent = userData.coins;
+  document.getElementById('resEmail').textContent = userData.email;
+}
+
+function switchTab(tab) {
+  AudioEngine.sfxClick();
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['arena','team','gacha','shop'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  refreshAllUI();
+}
+
+function refreshAllUI() {
+  if (!userData) return;
+  updateTopBar();
+  renderArenaLobby();
+  renderTeamAndCollection();
+  renderGachaBanner();
+  renderShop();
+}
+
+/* Long-press & 2-Tap Swap helper for cards */
+let longPressTimer = null;
+let longPressFiredForUid = null;
+let pointerDownCoords = null;
+let pendingSwapPick = null;
+const tapHandlers = {};
+
+function runTapHandler(key) {
+  const fn = tapHandlers[key];
+  if (typeof fn === 'function') fn();
+}
+
+function bindCardPressAttrs(id, onShortTap, isCharPreview = false) {
+  const key = 'tap_' + id + '_' + Math.random().toString(36).slice(2, 7);
+  if (onShortTap) {
+    tapHandlers[key] = new Function(onShortTap);
+  }
+  const modeFlag = isCharPreview ? '1' : '0';
+  return `
+    onpointerdown="startCardLongPress(event, '${id}', ${modeFlag})"
+    onpointermove="checkCardMoveCancel(event)"
+    onpointerup="endCardLongPress('${id}', '${key}')"
+    onpointerleave="cancelCardLongPress()"
+    onpointercancel="cancelCardLongPress()"
+    oncontextmenu="event.preventDefault(); ${isCharPreview ? `openCharPreviewModal('${id}')` : `openCardInspectModal('${id}')`}; return false;"
+  `;
+}
+
+function startCardLongPress(ev, id, isCharPreview = false) {
+  longPressFiredForUid = null;
+  pointerDownCoords = { x: ev.clientX || 0, y: ev.clientY || 0 };
+  clearTimeout(longPressTimer);
+  longPressTimer = setTimeout(() => {
+    longPressFiredForUid = id;
+    AudioEngine.sfxClick();
+    if (isCharPreview) openCharPreviewModal(id);
+    else openCardInspectModal(id);
+  }, 460);
+}
+
+function checkCardMoveCancel(ev) {
+  if (!pointerDownCoords) return;
+  const dx = Math.abs((ev.clientX || 0) - pointerDownCoords.x);
+  const dy = Math.abs((ev.clientY || 0) - pointerDownCoords.y);
+  if (dx > 10 || dy > 10) {
+    clearTimeout(longPressTimer);
+  }
+}
+
+function endCardLongPress(uid, key) {
+  clearTimeout(longPressTimer);
+  pointerDownCoords = null;
+  if (longPressFiredForUid === uid) {
+    setTimeout(() => { longPressFiredForUid = null; }, 60);
+    return;
+  }
+  if (key && tapHandlers[key]) {
+    AudioEngine.sfxClick();
+    runTapHandler(key);
+  }
+}
+
+function cancelCardLongPress() {
+  clearTimeout(longPressTimer);
+  pointerDownCoords = null;
+}
+
+function isCharIdAlreadyInSlot(slot, charId, excludeUids = []) {
+  if (!slot || !charId) return false;
+  const allUids = [...(slot.starters || []), ...(slot.bench || [])].filter(Boolean);
+  return allUids.some(u => {
+    if (excludeUids.includes(u)) return false;
+    const oc = getOwnedCard(u);
+    return oc && oc.charId === charId;
+  });
+}
+
+function sanitizeSlotNoDuplicateChars(slot) {
+  if (!slot) return;
+  const seenCharIds = new Set();
+  slot.starters = (slot.starters || []).map(uid => {
+    if (!uid) return null;
+    const oc = getOwnedCard(uid);
+    if (!oc) return null;
+    if (seenCharIds.has(oc.charId)) return null;
+    seenCharIds.add(oc.charId);
+    return uid;
+  });
+  slot.bench = (slot.bench || []).map(uid => {
+    if (!uid) return null;
+    const oc = getOwnedCard(uid);
+    if (!oc) return null;
+    if (seenCharIds.has(oc.charId)) return null;
+    seenCharIds.add(oc.charId);
+    return uid;
+  });
+}
+
+function onRosterSlotTap(type, posIdx, requiredRole, uid) {
+  const slot = userData.slots[editedSlotIdx];
+  sanitizeSlotNoDuplicateChars(slot);
+  sanitizeSlotNoDuplicateChars(slot);
+
+  if (!uid) {
+    if (pendingSwapPick) {
+      const pickedOc = getOwnedCard(pendingSwapPick.uid);
+      const ch = getChar(pickedOc.charId);
+      if (type === 'starter' && !ch.roles.includes(requiredRole)) {
+        alert(`${ch.name} non può giocare in ruolo ${requiredRole}.`);
+        return;
+      }
+      if (isCharIdAlreadyInSlot(slot, pickedOc.charId, [pendingSwapPick.uid])) {
+        alert(`${ch.name} è già presente in questa squadra! Non puoi schierare doppioni.`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
+      assignCardToSlot(type, posIdx, pendingSwapPick.uid);
+      pendingSwapPick = null;
+      return;
+    }
+    openSlotAssignModal(type, posIdx, requiredRole);
+    return;
+  }
+
+  if (pendingSwapPick) {
+    if (pendingSwapPick.uid === uid) {
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
+    const firstOc = getOwnedCard(pendingSwapPick.uid);
+    const secondOc = getOwnedCard(uid);
+    const firstCh = getChar(firstOc.charId);
+    const secondCh = getChar(secondOc.charId);
+
+    if (firstOc.charId === secondOc.charId) {
+      alert(`${firstCh.name} è lo stesso personaggio! Non possono esserci doppioni nella stessa squadra.`);
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
+
+    if (pendingSwapPick.source === 'starter') {
+      const firstPos = defaultFormationPositions(slot.formation)[pendingSwapPick.posIdx];
+      if (!secondCh.roles.includes(firstPos.slotRole)) {
+        alert(`${secondCh.name} non è compatibile con il ruolo ${firstPos.slotRole}!`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
+    }
+    if (type === 'starter') {
+      if (!firstCh.roles.includes(requiredRole)) {
+        alert(`${firstCh.name} non è compatibile con il ruolo ${requiredRole}!`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
+    }
+
+    performDirectSwap(pendingSwapPick, { source: type, posIdx, uid });
+    pendingSwapPick = null;
+    renderTeamAndCollection();
+    return;
+  }
+
+  pendingSwapPick = { source: type, posIdx, uid, requiredRole };
+  renderTeamAndCollection();
+}
+
+function onCollectionCardTap(uid) {
+  const slot = userData.slots[editedSlotIdx];
+  sanitizeSlotNoDuplicateChars(slot);
+  const colOc = getOwnedCard(uid);
+  if (!colOc) return;
+
+  if (pendingSwapPick) {
+    if (pendingSwapPick.uid === uid) {
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
+    if (pendingSwapPick.source === 'starter' || pendingSwapPick.source === 'bench') {
+      const colCh = getChar(colOc.charId);
+      const excludeList = [pendingSwapPick.uid];
+      if (isCharIdAlreadyInSlot(slot, colOc.charId, excludeList)) {
+        alert(`${colCh.name} è già presente nella squadra! Non puoi mettere doppioni.`);
+        pendingSwapPick = null;
+        renderTeamAndCollection();
+        return;
+      }
+      if (pendingSwapPick.source === 'starter') {
+        const posRole = defaultFormationPositions(slot.formation)[pendingSwapPick.posIdx].slotRole;
+        if (!colCh.roles.includes(posRole)) {
+          alert(`${colCh.name} non può giocare in ruolo ${posRole}!`);
+          pendingSwapPick = null;
+          renderTeamAndCollection();
+          return;
+        }
+        slot.starters[pendingSwapPick.posIdx] = uid;
+      } else {
+        slot.bench[pendingSwapPick.posIdx] = uid;
+      }
+      saveUserData();
+      pendingSwapPick = null;
+      renderTeamAndCollection();
+      return;
+    }
+  }
+
+  if (isCharIdAlreadyInSlot(slot, colOc.charId, [])) {
+    alert(`${getChar(colOc.charId).name} è già in squadra: non puoi inserirlo una seconda volta.`);
+    return;
+  }
+
+  pendingSwapPick = { source: 'collection', posIdx: null, uid, requiredRole: 'ANY' };
+  renderTeamAndCollection();
+}
+
+function performDirectSwap(pickA, pickB) {
+  const slot = userData.slots[editedSlotIdx];
+
+  if (pickA.source === 'starter') slot.starters[pickA.posIdx] = pickB.uid;
+  else if (pickA.source === 'bench') slot.bench[pickA.posIdx] = pickB.uid;
+
+  if (pickB.source === 'starter') slot.starters[pickB.posIdx] = pickA.uid;
+  else if (pickB.source === 'bench') slot.bench[pickB.posIdx] = pickA.uid;
+
+  sanitizeSlotNoDuplicateChars(slot);
+  saveUserData();
+}
+
+function openSlotAssignModal(type, posIdx, requiredRole) {
+  const slot = userData.slots[editedSlotIdx];
+  sanitizeSlotNoDuplicateChars(slot);
+  const currentUid = type === 'starter' ? slot.starters[posIdx] : slot.bench[posIdx];
+  const usedUids = [...slot.starters, ...slot.bench].filter(Boolean);
+  const usedCharIds = usedUids
+    .filter(u => u !== currentUid)
+    .map(u => {
+      const oc = getOwnedCard(u);
+      return oc ? oc.charId : null;
+    })
+    .filter(Boolean);
+
+  const freeCandidates = userData.collection.filter(oc => {
+    if (usedUids.includes(oc.uid)) return false;
+    if (usedCharIds.includes(oc.charId)) return false;
+    if (requiredRole === 'ANY') return true;
+    return getChar(oc.charId).roles.includes(requiredRole);
+  });
+
+  const swapCandidates = userData.collection.filter(oc => {
+    if (!usedUids.includes(oc.uid) || oc.uid === currentUid) return false;
+    if (requiredRole === 'ANY') return true;
+    return getChar(oc.charId).roles.includes(requiredRole);
+  });
+
+  const html = `
+    <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">
+      Seleziona o Scambia Giocatore (${type === 'starter' ? 'Ruolo: ' + requiredRole : 'Panchina'})
+    </h3>
+    <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      ${currentUid ? `<button class="btn-danger" onclick="assignCardToSlot('${type}', ${posIdx}, null)">🗑️ Svuota Slot</button>` : ''}
+      ${currentUid ? `<button class="btn-primary" onclick="closeGenericModal(); openCardInspectModal('${currentUid}')">ℹ️ Info & Foto</button>` : ''}
+      <button class="btn-dark" onclick="closeGenericModal()">Annulla</button>
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:800; color:#4ade80; margin-bottom:6px;">Dalla Collezione (Liberi · Senza Doppioni):</div>
+    <div class="card-grid" style="margin-bottom:14px;">
+      ${freeCandidates.length ? freeCandidates.map(oc => buildCardHTML(oc, {
+        onclick: `assignCardToSlot('${type}', ${posIdx}, '${oc.uid}')`
+      })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun giocatore libero compatibile (o già presente in rosa).</p>'}
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">Scambia con Titolare / Panchinaro Attuale:</div>
+    <div class="card-grid">
+      ${swapCandidates.length ? swapCandidates.map(oc => buildCardHTML(oc, {
+        onclick: `assignCardToSlot('${type}', ${posIdx}, '${oc.uid}')`,
+        footer: `<div style="text-align:center; font-size:0.68rem; color:#38bdf8; font-weight:800;">🔄 Scambia</div>`
+      })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun altro giocatore in rosa compatibile per lo scambio.</p>'}
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function assignCardToSlot(type, posIdx, uid) {
+  const slot = userData.slots[editedSlotIdx];
+  const targetArr = type === 'starter' ? slot.starters : slot.bench;
+  const prevUidAtTarget = targetArr[posIdx];
+
+  if (uid) {
+    const newOc = getOwnedCard(uid);
+    if (newOc && isCharIdAlreadyInSlot(slot, newOc.charId, [prevUidAtTarget, uid].filter(Boolean))) {
+      alert(`${getChar(newOc.charId).name} è già in squadra! Non puoi avere doppioni.`);
+      return;
+    }
+    const sIdx = slot.starters.indexOf(uid);
+    const bIdx = slot.bench.indexOf(uid);
+    if (sIdx !== -1) {
+      slot.starters[sIdx] = prevUidAtTarget || null;
+    } else if (bIdx !== -1) {
+      slot.bench[bIdx] = prevUidAtTarget || null;
+    }
+  }
+
+  targetArr[posIdx] = uid || null;
+  sanitizeSlotNoDuplicateChars(slot);
+  saveUserData();
+  closeGenericModal();
+  renderTeamAndCollection();
+}
+
+function getEffectiveStatsForOwned(ownedCard, baseChar) {
+  const res = {
+    par: baseChar.par || 0,
+    tiro: baseChar.tiro || 0,
+    atk: baseChar.atk || 0,
+    def: baseChar.def || 0,
+    boostedStat: null
+  };
+  if (ownedCard && ownedCard.inabikariBoostId) {
+    const ib = SHOP_INABIKARI_BOOSTS.find(x => x.id === ownedCard.inabikariBoostId);
+    if (ib && typeof res[ib.stat] === 'number') {
+      res[ib.stat] = Math.min(7, res[ib.stat] + 1);
+      res.boostedStat = ib.stat;
+    }
+  }
+  return res;
+}
+
+function buildCardHTML(ownedOrChar, options = {}) {
+  const isOwned = !!ownedOrChar.uid;
+  const c = isOwned ? getChar(ownedOrChar.charId) : ownedOrChar;
+  const frameClass = isOwned && ownedOrChar.frameId ? ownedOrChar.frameId : '';
+  const extraTech = isOwned && ownedOrChar.extraTechId ? getShopTech(ownedOrChar.extraTechId) : null;
+  const isGK = c.roles.includes('POR') && c.roles.length === 1;
+  const eff = isOwned ? getEffectiveStatsForOwned(ownedOrChar, c) : { par: c.par || 0, tiro: c.tiro || 0, atk: c.atk || 0, def: c.def || 0, boostedStat: null };
+  const ibObj = isOwned && ownedOrChar.inabikariBoostId ? SHOP_INABIKARI_BOOSTS.find(x => x.id === ownedOrChar.inabikariBoostId) : null;
+
+  const statsHTML = isGK
+    ? `<div><span class="stat-lbl">PAR${eff.boostedStat==='par'?'⚡':''}</span><span class="stat-val" style="color:#fbbf24;">${eff.par}</span></div>
+       <div><span class="stat-lbl">ATT${eff.boostedStat==='atk'?'⚡':''}</span><span class="stat-val">${eff.atk}</span></div>
+       <div><span class="stat-lbl">DIF${eff.boostedStat==='def'?'⚡':''}</span><span class="stat-val">${eff.def}</span></div>`
+    : (c.roles.includes('POR')
+      ? `<div><span class="stat-lbl">PAR/TIRO</span><span class="stat-val" style="color:#fbbf24;">${eff.par}/${eff.tiro}</span></div>
+         <div><span class="stat-lbl">ATT${eff.boostedStat==='atk'?'⚡':''}</span><span class="stat-val">${eff.atk}</span></div>
+         <div><span class="stat-lbl">DIF${eff.boostedStat==='def'?'⚡':''}</span><span class="stat-val">${eff.def}</span></div>`
+      : `<div><span class="stat-lbl">TIRO${eff.boostedStat==='tiro'?'⚡':''}</span><span class="stat-val" style="color:#f87171;">${eff.tiro}</span></div>
+         <div><span class="stat-lbl">ATT${eff.boostedStat==='atk'?'⚡':''}</span><span class="stat-val" style="color:#38bdf8;">${eff.atk}</span></div>
+         <div><span class="stat-lbl">DIF${eff.boostedStat==='def'?'⚡':''}</span><span class="stat-val" style="color:#34d399;">${eff.def}</span></div>`);
+
+  const roleMain = c.roles[0];
+  const pressAttrs = isOwned
+    ? bindCardPressAttrs(ownedOrChar.uid, options.onTap || '', false)
+    : bindCardPressAttrs(c.id, options.onTap || (options.onclick ? options.onclick : ''), true);
+
+  return `
+    <div class="tcg-card rarity-${c.realRarity} ${frameClass}" ${pressAttrs}>
+      <div class="card-top">
+        <span class="badge-role role-${roleMain}">${c.roles.join('/')}</span>
+        <span style="color:${c.realRarity==='SR'?'#fbbf24':c.realRarity==='R'?'#38bdf8':'#94a3b8'};">${c.realRarity} · ${c.pt}PT</span>
+        <span class="badge-elem">${elemIcon(c.elem)}</span>
+      </div>
+      <div class="sprite-box">${renderArtwork(c, false)}</div>
+      <div class="card-name" title="${c.name}">${c.name}</div>
+      <div class="card-stats">${statsHTML}</div>
+      <div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${getTechPhaseDisplay(c.tech)} +${c.tech.bonus} · -${c.tech.pt}PT]</div>
+      ${extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : ''}
+      ${ibObj ? `<div class="tech-chip extra" style="background:rgba(16,185,129,0.18); border-color:rgba(16,185,129,0.5); color:#6ee7b7;">🔥 ${ibObj.label} +1 (Inabikari)</div>` : ''}
+      ${options.footer ? `<div style="margin-top:2px;">${options.footer}</div>` : ''}
+    </div>
+  `;
+}
+
+function elemIcon(el) {
+  return el === 'Fuoco' ? '🔥' : el === 'Vento' ? '🌪️' : el === 'Albero' ? '🌳' : '⛰️';
+}
+
+function showInitialPackModal(cards) {
+  const html = `
+    <div style="text-align:center;">
+      <h2 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🎁 PACCHETTO INIZIALE GRATUITO (8 CARTE)</h2>
+      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;">
+        Hai ricevuto 8 giocatori Comuni unici dal Pool Iniziale! La tua prima squadra è già pronta per scendere in campo.
+      </p>
+      <div class="card-grid" style="margin-bottom:14px;">
+        ${cards.map(oc => buildCardHTML(oc)).join('')}
+      </div>
+      <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">⚡ VAI ALL'ARENA</button>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function renderArenaLobby() {
+  const banner = document.getElementById('savedMatchBanner');
+  if (userData.savedMatch) {
+    banner.classList.remove('hidden');
+    const sm = userData.savedMatch;
+    document.getElementById('savedMatchInfo').textContent =
+      `${sm.title} · Punteggio: TU ${sm.scoreUsr} - ${sm.scoreCpu} AVV · Mossa #${sm.moveCount}`;
+  } else {
+    banner.classList.add('hidden');
+  }
+
+  const sel = document.getElementById('activeSlotSelect');
+  sel.innerHTML = userData.slots.map((s, idx) =>
+    `<option value="${idx}" ${idx === userData.activeSlot ? 'selected' : ''}>Slot ${idx+1}: ${s.name} (${s.formation})</option>`
+  ).join('');
+
+  const curSlot = userData.slots[userData.activeSlot];
+  const validStarters = curSlot.starters.filter(Boolean).length;
+  document.getElementById('activeSlotSummary').innerHTML =
+    `Modulo: <strong>${curSlot.formation}</strong> · Titolari schierati: <strong>${validStarters}/5</strong> · Panchinari: <strong>${curSlot.bench.filter(Boolean).length}/2</strong>`;
+
+  document.getElementById('ladderList').innerHTML = LADDER_TEAMS.map((t, i) => `
+    <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <div style="font-weight:800; font-size:0.88rem;">${t.name}</div>
+        <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+      </div>
+      <button class="btn-primary" onclick="startMatch('ladder', ${i})">Sfida</button>
+    </div>
+  `).join('');
+
+  document.getElementById('cupList').innerHTML = CUP_TEAMS.map((t, i) => `
+    <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <div style="font-weight:800; font-size:0.88rem;">${t.name}</div>
+        <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+      </div>
+      <button class="btn-green" onclick="startMatch('cup', ${i})">Gioca</button>
+    </div>
+  `).join('');
+
+  document.getElementById('bossList').innerHTML = BOSS_TEAMS.map((t, i) => `
+    <div style="background:#1c1218; border:1px solid rgba(244,63,94,0.35); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name}</div>
+        <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+      </div>
+      <button class="btn-danger" onclick="startMatch('boss', ${i})">Affronta</button>
+    </div>
+  `).join('');
+}
+
+function selectActiveSlot(idx) {
+  userData.activeSlot = parseInt(idx, 10);
+  saveUserData();
+  renderArenaLobby();
+}
+
+function renderTeamAndCollection() {
+  const picker = document.getElementById('teamSlotPicker');
+  picker.innerHTML = userData.slots.map((s, i) =>
+    `<option value="${i}" ${i === editedSlotIdx ? 'selected' : ''}>Slot ${i+1}: ${s.name}</option>`
+  ).join('');
+
+  const slot = userData.slots[editedSlotIdx];
+  document.getElementById('slotNameInput').value = slot.name;
+  document.getElementById('formationPicker').value = slot.formation;
+
+  const posDefs = defaultFormationPositions(slot.formation);
+  const rowOrder = [4, 5, 6, 7];
+  const rowsHTML = rowOrder.map(rNum => {
+    const rowItems = posDefs
+      .map((p, idx) => ({ ...p, idx }))
+      .filter(item => item.r === rNum);
+    if (!rowItems.length) return '';
+    const slotsInRowHTML = rowItems.map(item => {
+      const uid = slot.starters[item.idx];
+      const oc = uid ? getOwnedCard(uid) : null;
+      const isPicked = pendingSwapPick && pendingSwapPick.uid === uid;
+      if (oc) {
+        return `
+          <div class="tactical-slot-card" style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
+            ${buildCardHTML(oc, {
+              onTap: `onRosterSlotTap('starter', ${item.idx}, '${item.slotRole}', '${uid}')`,
+              footer: `<div style="text-align:center; font-size:0.65rem; color:${isPicked ? '#4ade80' : '#fde047'}; font-weight:800;">${isPicked ? '✓ Selezionato' : item.slotRole}</div>`
+            })}
+          </div>
+        `;
+      }
+      return `
+        <div class="tactical-empty-slot" onclick="onRosterSlotTap('starter', ${item.idx}, '${item.slotRole}', null)">
+          <div style="font-size:1.35rem;">➕</div>
+          <div style="font-weight:900; font-size:0.82rem; color:#fde047;">${item.slotRole}</div>
+          <div style="font-size:0.65rem; color:#cbd5e1;">Tocca per schierare</div>
+        </div>
+      `;
+    }).join('');
+    return `<div class="tactical-row">${slotsInRowHTML}</div>`;
+  }).join('');
+  document.getElementById('startersPitchRows').innerHTML = rowsHTML;
+
+  document.getElementById('benchGrid').innerHTML = [0, 1].map(bIdx => {
+    const uid = slot.bench[bIdx];
+    const oc = uid ? getOwnedCard(uid) : null;
+    const isPicked = pendingSwapPick && pendingSwapPick.uid === uid;
+    if (oc) {
+      return `
+        <div style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
+          ${buildCardHTML(oc, {
+            onTap: `onRosterSlotTap('bench', ${bIdx}, 'ANY', '${uid}')`,
+            footer: `<div style="text-align:center; font-size:0.7rem; color:${isPicked ? '#4ade80' : '#38bdf8'}; font-weight:800;">${isPicked ? '✓ Selezionato per scambio' : `Panchina #${bIdx+1}`}</div>`
+          })}
+        </div>
+      `;
+    }
+    return `
+      <div class="tcg-card" style="justify-content:center; align-items:center; min-height:175px; border-style:dashed;" onclick="onRosterSlotTap('bench', ${bIdx}, 'ANY', null)">
+        <div style="font-size:1.5rem;">➕</div>
+        <div style="font-weight:800; font-size:0.8rem;">Panchina #${bIdx+1}</div>
+      </div>
+    `;
+  }).join('');
+
+  const filtered = userData.collection.filter(oc => {
+    if (colRoleFilter === 'ALL') return true;
+    return getChar(oc.charId).roles.includes(colRoleFilter);
+  });
+  document.getElementById('colCount').textContent = userData.collection.length;
+  document.getElementById('collectionGrid').innerHTML = filtered.map(oc => {
+    const isPicked = pendingSwapPick && pendingSwapPick.uid === oc.uid;
+    return `
+      <div style="${isPicked ? 'outline:3px solid #fde047; border-radius:15px;' : ''}">
+        ${buildCardHTML(oc, {
+          onTap: `onCollectionCardTap('${oc.uid}')`,
+          footer: `<div style="text-align:center; font-size:0.65rem; color:${isPicked ? '#4ade80' : '#94a3b8'};">${isPicked ? '✓ Selezionato' : 'Tocca per scambiare · Tieni premuto: Info'}</div>`
+        })}
+      </div>
+    `;
+  }).join('');
+}
+
+function changeEditedSlot(idx) {
+  editedSlotIdx = parseInt(idx, 10);
+  renderTeamAndCollection();
+}
+function renameCurrentSlot(val) {
+  if (!val.trim()) return;
+  userData.slots[editedSlotIdx].name = val.trim();
+  saveUserData();
+  renderTeamAndCollection();
+}
+function changeSlotFormation(form) {
+  userData.slots[editedSlotIdx].formation = form;
+  saveUserData();
+  renderTeamAndCollection();
+}
+function setColRoleFilter(role, btn) {
+  colRoleFilter = role;
+  document.querySelectorAll('#colRoleFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTeamAndCollection();
+}
+
+function openCharPreviewModal(charId) {
+  const c = getChar(charId);
+  if (!c) return;
+  const isOwnedInCol = userData && userData.collection && userData.collection.some(oc => oc.charId === c.id);
+  const ownedOc = userData && userData.collection ? userData.collection.find(oc => oc.charId === c.id) : null;
+  const hasCustomPhoto = !!getCustomPhoto(c.id);
+  const comboInfo = c.tech && c.tech.combo
+    ? `<div style="color:#fde047; font-size:0.78rem; margin-top:4px;">🤝 Combinata: richiede altri ${c.tech.combo.count} compagni (${c.tech.combo.roles.join('/')}) con PT sufficienti (tutti consumano PT).</div>`
+    : '';
+  const passiveSlotInfo = (c.realRarity === 'R' || c.realRarity === 'SR')
+    ? `<div style="color:#c084fc; font-weight:800; margin-top:6px;">Slot Passiva (R / SR):</div>
+       <div>${(ownedOc && ownedOc.ownedPassiveId)
+         ? `🛡️ <strong>${getShopPassive(ownedOc.ownedPassiveId)?.name || ''}</strong> — ${getShopPassive(ownedOc.ownedPassiveId)?.desc || ''}`
+         : 'Nessuna passiva equipaggiata'}</div>`
+    : `<div style="color:#94a3b8; font-size:0.76rem; margin-top:6px;">Carta Comune (C): nessuno slot Passiva.</div>`;
+
+  const uploadTargetUid = ownedOc ? ownedOc.uid : '';
+
+  const html = `
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
+      <div style="width:190px; flex-shrink:0;">
+        ${buildCardHTML(c)}
+      </div>
+      <div style="flex:1; min-width:240px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3 style="font-size:1.15rem; font-weight:900; color:#fbbf24;">${c.name}</h3>
+          <span class="pill" style="font-size:0.74rem; color:${isOwnedInCol ? '#4ade80' : '#94a3b8'};">
+            ${isOwnedInCol ? '✓ Già in Collezione' : 'Non posseduto'}
+          </span>
+        </div>
+        <p style="font-size:0.82rem; color:#cbd5e1; margin:6px 0 8px;">
+          Rarità: <strong>${c.realRarity}</strong> · Ruolo: <strong>${c.roles.join('/')}</strong> · Elemento: <strong>${elemIcon(c.elem)} ${c.elem}</strong> · PT Max: <strong>${c.pt}</strong>
+        </p>
+
+        <div style="background:#0f172a; border:1px solid rgba(251,191,36,0.35); padding:10px; border-radius:10px; margin-bottom:10px;">
+          <div style="font-size:0.8rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">🖼️ Foto Personalizzata sulla Carta</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label class="btn-primary" style="display:inline-block; padding:8px 12px; font-size:0.8rem;">
+              📷 Carica Foto
+              <input type="file" accept="image/*" style="display:none;" onchange="handleCustomCardPhotoUpload('${uploadTargetUid}', '${c.id}', this, true)" />
+            </label>
+            ${hasCustomPhoto ? `<button class="btn-danger" style="padding:8px 12px; font-size:0.8rem;" onclick="resetCustomCardPhoto('${uploadTargetUid}', '${c.id}', true)">↩️ Ripristina Sprite</button>` : ''}
+          </div>
+        </div>
+
+        <div style="background:#0f172a; padding:10px; border-radius:10px; font-size:0.8rem; margin-bottom:10px;">
+          <div style="color:#38bdf8; font-weight:800;">Statistiche Base:</div>
+          <div style="margin-top:2px;">
+            ${c.roles.includes('POR') && c.roles.length === 1
+              ? `PAR: <strong>${c.par}</strong> · ATT: <strong>${c.atk}</strong> · DIF: <strong>${c.def}</strong>`
+              : `TIRO: <strong>${c.tiro}</strong> · ATT: <strong>${c.atk}</strong> · DIF: <strong>${c.def}</strong>`}
+          </div>
+          ${passiveSlotInfo}
+          <div style="color:#fde047; font-weight:800; margin-top:8px;">Super Tecnica Innata:</div>
+          <div>⚡ <strong>${c.tech.name}</strong> — Fase: <strong>${getTechPhaseDisplay(c.tech)}</strong> · Bonus: <strong>+${c.tech.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${c.tech.pt} PT</strong></div>
+          ${comboInfo}
+        </div>
+
+        <button class="btn-dark" style="width:100%;" onclick="closeGenericModal()">Chiudi Anteprima</button>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+function openCardInspectModal(uid) {
+  const oc = getOwnedCard(uid);
+  if (!oc) return;
+  const c = getChar(oc.charId);
+  const curExtra = oc.extraTechId ? getShopTech(oc.extraTechId) : null;
+  const uniqueTechIds = [...new Set(userData.ownedTechs)];
+  const hasCustomPhoto = !!getCustomPhoto(c.id);
+
+  const html = `
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
+      <div style="width:190px; flex-shrink:0;">
+        ${buildCardHTML(oc)}
+      </div>
+      <div style="flex:1; min-width:240px;">
+        <h3 style="font-size:1.15rem; font-weight:900; color:#fbbf24;">${c.name}</h3>
+        <p style="font-size:0.82rem; color:#cbd5e1; margin:4px 0 8px;">
+          Ruolo: <strong>${c.roles.join('/')}</strong> · Elemento: <strong>${c.elem}</strong> · PT Max: <strong>${c.pt}</strong>
+        </p>
+
+        <div style="background:#0f172a; border:1px solid rgba(251,191,36,0.35); padding:10px; border-radius:10px; margin-bottom:10px;">
+          <div style="font-size:0.8rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">🖼️ Foto Personalizzata sulla Carta</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label class="btn-primary" style="display:inline-block; padding:8px 12px; font-size:0.8rem;">
+              📷 Carica Foto
+              <input type="file" accept="image/*" style="display:none;" onchange="handleCustomCardPhotoUpload('${uid}', '${c.id}', this)" />
+            </label>
+            ${hasCustomPhoto ? `<button class="btn-danger" style="padding:8px 12px; font-size:0.8rem;" onclick="resetCustomCardPhoto('${uid}', '${c.id}')">↩️ Ripristina Sprite</button>` : ''}
+          </div>
+        </div>
+
+        <div style="background:#0f172a; padding:8px 10px; border-radius:10px; font-size:0.8rem; margin-bottom:10px;">
+          ${(c.realRarity === 'R' || c.realRarity === 'SR') ? `
+            <div style="color:#c084fc; font-weight:800;">Slot Passiva (Solo R / SR):</div>
+            <div>${oc.ownedPassiveId ? `🛡️ <strong>${getShopPassive(oc.ownedPassiveId)?.name || ''}</strong> — ${getShopPassive(oc.ownedPassiveId)?.desc || ''}` : 'Nessuna passiva equipaggiata'}</div>
+            ${(userData.ownedPassives && userData.ownedPassives.length) ? `
+              <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                <select id="equipPassiveSelect" style="flex:1; min-width:170px;">
+                  <option value="">-- Seleziona passiva dall'inventario --</option>
+                  ${[...new Set(userData.ownedPassives)].map(pid => {
+                    const sp = getShopPassive(pid);
+                    const cnt = userData.ownedPassives.filter(x => x === pid).length;
+                    return `<option value="${pid}">${sp.name} (${sp.desc}) (x${cnt})</option>`;
+                  }).join('')}
+                </select>
+                <button class="btn-purple" onclick="equipPassiveToCard('${uid}')">🛡️ Metti Passiva</button>
+              </div>
+            ` : `<div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">Acquista una Passiva nel Negozio per inserirla qui.</div>`}
+          ` : `<div style="color:#94a3b8; font-size:0.76rem;">Le carte Comuni (C) non hanno slot Passiva (solo R e SR).</div>`}
+          <div style="color:#fde047; font-weight:800; margin-top:6px;">Tecnica Innata (Fissa):</div>
+          <div>⚡ ${c.tech.name} — Fase: <strong>${getTechPhaseDisplay(c.tech)}</strong> · Bonus: <strong>+${c.tech.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${c.tech.pt} PT</strong></div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div style="font-size:0.8rem; font-weight:800; color:#fbbf24; margin-bottom:4px;">
+            Slot Super Tecnica Aggiuntiva (1 Slot):
+          </div>
+          <div style="font-size:0.78rem; color:#94a3b8; margin-bottom:6px;">
+            Attuale: <strong>${curExtra ? `${curExtra.name} [${getTechPhaseDisplay(curExtra)} +${curExtra.bonus} · ${curExtra.pt} PT]` : 'Nessuna'}</strong>
+          </div>
+          ${uniqueTechIds.length ? `
+            <select id="equipTechSelect" style="margin-bottom:6px;">
+              <option value="">-- Seleziona tecnica dall'inventario --</option>
+              ${uniqueTechIds.map(tid => {
+                const t = getShopTech(tid);
+                const count = userData.ownedTechs.filter(x => x === tid).length;
+                return `<option value="${tid}">${t.name} [${getTechPhaseDisplay(t)} +${t.bonus} | ${t.pt} PT] (x${count})</option>`;
+              }).join('')}
+            </select>
+            <button class="btn-gold" onclick="equipTechToCard('${uid}')">⚡ Equipaggia Tecnica</button>
+          ` : `<div style="font-size:0.76rem; color:#64748b;">Acquista Super Tecniche nel Negozio per insegnarle alle tue carte.</div>`}
+        </div>
+
+        <div style="margin-bottom:10px; background:#0f172a; border:1px solid rgba(16,185,129,0.35); padding:8px 10px; border-radius:10px;">
+          <div style="font-size:0.8rem; font-weight:800; color:#6ee7b7; margin-bottom:4px;">
+            🔥 Allenamento Inabikari Special (Max 1 Miglioria Permanente · Cap 7):
+          </div>
+          <div style="font-size:0.78rem; color:#cbd5e1; margin-bottom:6px;">
+            Attuale: <strong>${oc.inabikariBoostId ? `${getShopInabikari(oc.inabikariBoostId)?.name} (+1 ${getShopInabikari(oc.inabikariBoostId)?.label})` : 'Nessuna miglioria'}</strong>
+          </div>
+          ${(userData.ownedInabikari && userData.ownedInabikari.length) ? `
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <select id="equipInabikariSelect" style="flex:1; min-width:170px;">
+                <option value="">-- Seleziona allenamento Inabikari --</option>
+                ${[...new Set(userData.ownedInabikari)].map(ibid => {
+                  const ib = getShopInabikari(ibid);
+                  const cnt = userData.ownedInabikari.filter(x => x === ibid).length;
+                  return `<option value="${ibid}">${ib.name} (x${cnt})</option>`;
+                }).join('')}
+              </select>
+              <button class="btn-green" onclick="equipInabikariToCard('${uid}')">🔥 Applica / Sostituisci</button>
+            </div>
+          ` : `<div style="font-size:0.74rem; color:#94a3b8;">Acquista un allenamento Inabikari Special nel Negozio (5.000 🪙).</div>`}
+        </div>
+
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">
+            Cornice Estetica (Visibile anche sul campo!):
+          </div>
+          <select onchange="equipFrameToCard('${uid}', this.value)">
+            <option value="">Nessuna Cornice</option>
+            ${userData.ownedFrames.map(fid => {
+              const f = SHOP_FRAMES.find(x => x.id === fid);
+              return `<option value="${fid}" ${oc.frameId === fid ? 'selected' : ''}>${f ? f.name : fid}</option>`;
+            }).join('')}
+          </select>
+        </div>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function handleCustomCardPhotoUpload(uid, charId, inputEl, isPreview = false) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxDim = 240;
+      let w = img.width, h = img.height;
+      if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+      else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      if (!userData.customPhotos) userData.customPhotos = {};
+      userData.customPhotos[charId] = canvas.toDataURL('image/jpeg', 0.82);
+      saveUserData();
+      AudioEngine.sfxClick();
+      if (isPreview) openCharPreviewModal(charId);
+      else if (uid) openCardInspectModal(uid);
+      renderTeamAndCollection();
+      renderGachaBanner();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetCustomCardPhoto(uid, charId, isPreview = false) {
+  if (userData.customPhotos && userData.customPhotos[charId]) {
+    delete userData.customPhotos[charId];
+    saveUserData();
+    if (isPreview) openCharPreviewModal(charId);
+    else if (uid) openCardInspectModal(uid);
+    renderTeamAndCollection();
+    renderGachaBanner();
+  }
+}
+
+function equipPassiveToCard(uid) {
+  const pid = document.getElementById('equipPassiveSelect')?.value;
+  if (!pid) return;
+  const oc = getOwnedCard(uid);
+  const c = getChar(oc.charId);
+  if (c.realRarity !== 'R' && c.realRarity !== 'SR') {
+    alert('Solo i personaggi R o SR hanno lo slot Passiva!');
+    return;
+  }
+  const idx = (userData.ownedPassives || []).indexOf(pid);
+  if (idx === -1) return;
+  userData.ownedPassives.splice(idx, 1);
+  oc.ownedPassiveId = pid;
+  saveUserData();
+  AudioEngine.sfxClick();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+function equipTechToCard(uid) {
+  const tid = document.getElementById('equipTechSelect').value;
+  if (!tid) return;
+  const oc = getOwnedCard(uid);
+  if (oc.extraTechId) {
+    if (!confirm('Questa carta ha già una Super Tecnica aggiuntiva. Vuoi sovrascriverla?')) return;
+  }
+  const idx = userData.ownedTechs.indexOf(tid);
+  if (idx === -1) return;
+  userData.ownedTechs.splice(idx, 1);
+  oc.extraTechId = tid;
+  saveUserData();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+function equipFrameToCard(uid, fid) {
+  const oc = getOwnedCard(uid);
+  oc.frameId = fid || null;
+  saveUserData();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+const BANNERS = [
+  {
+    id: 0,
+    title: '⚡ POOL INIZIALE (25 Carte Ufficiali)',
+    desc: 'Il set classico con i protagonisti della Raimon e della Royal Academy.',
+    ratesText: 'Probabilità: SR 1.0% · R 10.0% · C 89.0%',
+    srRate: 0.01, rRate: 0.10,
+    featuredIds: ['c02', 'c03', 'c04', 'c01']
+  },
+  {
+    id: 1,
+    title: '🔥 SFIDA DEI CAMPIONI (30 Carte Ufficiali)',
+    desc: 'Banner ad alta difficoltà con Axel Blaze [SR], Shawn Froste [SR], Byron Love [R], Xavier Foster [R] e Joseph King [R]!',
+    ratesText: 'Probabilità Estreme: SR 0.5% · R 3.5% · C 96.0%',
+    srRate: 0.005, rRate: 0.035,
+    featuredIds: ['b01', 'b02', 'b03', 'b04', 'b05']
+  },
+  {
+    id: 2,
+    title: '🌟 GO & ARES: NUOVE STELLE (30 Carte Ufficiali)',
+    desc: 'Include Victor Blade GO, Sol Daystar, Bailong e i talenti GO & Ares!',
+    ratesText: 'Probabilità: SR 1.0% · R 8.0% · C 91.0%',
+    srRate: 0.01, rRate: 0.08,
+    featuredIds: ['g03', 'g04', 'g05', 'g10', 'g17']
+  }
+];
+
+function selectBanner(idx) {
+  selectedBannerIdx = idx;
+  [0,1,2].forEach(i => {
+    const el = document.getElementById('bannerTab' + i);
+    if (el) el.classList.toggle('active', i === idx);
+  });
+  renderGachaBanner();
+}
+
+function renderGachaBanner() {
+  const b = BANNERS[selectedBannerIdx];
+  document.getElementById('bannerTitle').textContent = b.title;
+  document.getElementById('bannerDesc').textContent = b.desc;
+  document.getElementById('bannerRates').textContent = b.ratesText;
+  document.getElementById('bannerFeaturedGrid').innerHTML = b.featuredIds.map(id =>
+    buildCardHTML(getChar(id))
+  ).join('');
+}
+
+function openBannerInfoModal(roleFilter = 'ALL') {
+  const b = BANNERS[selectedBannerIdx];
+  const cards = CHARACTERS.filter(c => c.banner === b.id && (roleFilter === 'ALL' || c.roles.includes(roleFilter)));
+  const html = `
+    <h3 style="color:#fbbf24; font-weight:900; margin-bottom:4px;">${b.title} — Database & Probabilità</h3>
+    <div style="font-size:0.82rem; color:#38bdf8; margin-bottom:10px;">${b.ratesText}</div>
+    <div class="filter-bar">
+      ${['ALL','POR','DIF','CEN','ATT'].map(r =>
+        `<button class="filter-btn ${roleFilter===r?'active':''}" onclick="openBannerInfoModal('${r}')">${r==='ALL'?'Tutti':r}</button>`
+      ).join('')}
+    </div>
+    <div class="card-grid">
+      ${cards.map(c => buildCardHTML(c)).join('')}
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function pullGacha(count) {
+  if (userData.tickets < count) {
+    alert(`Ti servono ${count} Ticket (🎫) per questa estrazione! Vinci partite per ottenerne altri.`);
+    return;
+  }
+  userData.tickets -= count;
+  const b = BANNERS[selectedBannerIdx];
+  const pool = CHARACTERS.filter(c => c.banner === b.id);
+  const poolSR = pool.filter(c => c.realRarity === 'SR');
+  const poolR = pool.filter(c => c.realRarity === 'R');
+  const poolC = pool.filter(c => c.realRarity === 'C');
+
+  const results = [];
+  let dupCoins = 0;
+
+  for (let i = 0; i < count; i++) {
+    const roll = Math.random();
+    let bucket = poolC;
+    if (roll < b.srRate && poolSR.length) bucket = poolSR;
+    else if (roll < b.srRate + b.rRate && poolR.length) bucket = poolR;
+
+    const chosen = bucket[Math.floor(Math.random() * bucket.length)];
+    const alreadyOwned = userData.collection.some(oc => oc.charId === chosen.id);
+    if (alreadyOwned) {
+      const refund = chosen.realRarity === 'SR' ? 250 : chosen.realRarity === 'R' ? 100 : 40;
+      dupCoins += refund;
+      userData.coins += refund;
+      results.push({ char: chosen, isDuplicate: true, refund });
+    } else {
+      userData.collection.push({
+        uid: 'u_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2,6),
+        charId: chosen.id,
+        extraTechId: null,
+        frameId: null
+      });
+      results.push({ char: chosen, isDuplicate: false, refund: 0 });
+    }
+  }
+
+  saveUserData();
+  AudioEngine.sfxGoal();
+
+  const html = `
+    <div style="text-align:center;">
+      <h2 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🎰 RISULTATO ESTRAZIONE (${count}x)</h2>
+      ${dupCoins > 0 ? `<div style="color:#fde047; font-size:0.84rem; margin-bottom:10px;">Doppioni convertiti automaticamente in <strong>+${dupCoins} 🪙</strong>!</div>` : ''}
+      <div class="card-grid" style="margin-bottom:14px;">
+        ${results.map(r => buildCardHTML(r.char, {
+          footer: r.isDuplicate
+            ? `<div style="text-align:center; font-size:0.68rem; color:#fbbf24; font-weight:800;">Doppione (+${r.refund} 🪙)</div>`
+            : `<div style="text-align:center; font-size:0.68rem; color:#4ade80; font-weight:800;">✨ NUOVA CARTA!</div>`
+        })).join('')}
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="closeGenericModal()">Ottimo!</button>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+let activeShopCategory = 'special';
+
+function selectShopCategory(cat, btn) {
+  activeShopCategory = cat;
+  AudioEngine.sfxClick();
+  document.querySelectorAll('#shopCategoryTabs .filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  ['special', 'techs', 'inabikari', 'passives', 'frames'].forEach(c => {
+    const el = document.getElementById('shopCat-' + c);
+    if (el) el.classList.toggle('hidden', c !== cat);
+  });
+}
+
+function setShopPhaseFilter(phase, btn) {
+  shopPhaseFilter = phase;
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShop();
+}
+function setShopBonusFilter(bonus, btn) {
+  shopBonusFilter = bonus;
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShop();
+}
+
+function renderShop() {
+  document.getElementById('shopSpecialCharsGrid').innerHTML = SHOP_SPECIAL_CHARS.map(sp => {
+    const ch = getChar(sp.charId);
+    const alreadyOwned = userData.collection.some(oc => oc.charId === sp.charId);
+    return `
+      <div style="background:#1c1607; border:2px solid #f59e0b; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+        ${buildCardHTML(ch)}
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.8rem; color:#fde68a; font-weight:800;">Pezzo Unico SR</span>
+          ${alreadyOwned
+            ? `<span class="pill" style="color:#4ade80;">Già in Collezione</span>`
+            : `<button class="btn-gold" onclick="buySpecialChar('${sp.charId}', ${sp.price})">${sp.price} 🪙</button>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const techs = SHOP_TECHNIQUES.filter(t => {
+    if (shopPhaseFilter !== 'ALL' && t.phase !== shopPhaseFilter) return false;
+    if (shopBonusFilter !== 0 && t.bonus !== shopBonusFilter) return false;
+    return true;
+  });
+
+  document.getElementById('shopTechGrid').innerHTML = techs.map(t => {
+    const ownedCount = userData.ownedTechs.filter(x => x === t.id).length;
+    return `
+      <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div style="font-weight:800; font-size:0.86rem; color:#bae6fd;">⚡ ${t.name}</div>
+          <div style="font-size:0.75rem; color:#cbd5e1;">
+            Fase: <strong>${getTechPhaseDisplay(t)}</strong> · Bonus: <strong style="color:#4ade80;">+${t.bonus}</strong> · Costo: <strong style="color:#fbbf24;">${t.pt} PT</strong>
+          </div>
+          <div style="font-size:0.7rem; color:#94a3b8;">In inventario: ${ownedCount}</div>
+        </div>
+        <button class="btn-gold" onclick="buyShopTech('${t.id}')">${t.price} 🪙</button>
+      </div>
+    `;
+  }).join('');
+
+  renderShopInabikari();
+  renderShopPassives();
+  document.getElementById('shopFramesGrid').innerHTML = SHOP_FRAMES.map(f => {
+    const owned = userData.ownedFrames.includes(f.id);
+    return `
+      <div class="${f.id}" style="background:#0f172a; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div style="font-weight:800; font-size:0.86rem;">🖼️ ${f.name}</div>
+          <div style="font-size:0.73rem; color:#cbd5e1;">Visibile in Collezione e sul campo 8×3!</div>
+        </div>
+        ${owned
+          ? `<span class="pill" style="color:#4ade80;">Sbloccata</span>`
+          : `<button class="btn-primary" onclick="buyShopFrame('${f.id}')">${f.price} 🪙</button>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function buySpecialChar(charId, price) {
+  if (userData.collection.some(oc => oc.charId === charId)) {
+    alert('Hai già questo personaggio speciale nella tua collezione!');
+    return;
+  }
+  if (userData.coins < price) {
+    alert(`Ti servono ${price} Monete (🪙) per acquistare questo personaggio speciale!`);
+    return;
+  }
+  userData.coins -= price;
+  userData.collection.push({
+    uid: 'u_sp_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    charId,
+    extraTechId: null,
+    frameId: 'frame-gold'
+  });
+  saveUserData();
+  AudioEngine.sfxGoal();
+  renderShop();
+  alert('Personaggio Speciale SR sbloccato e aggiunto alla tua collezione!');
+}
+
+function buyShopTech(tid) {
+  const t = getShopTech(tid);
+  if (!t || userData.coins < t.price) {
+    alert('Monete insufficienti!');
+    return;
+  }
+  userData.coins -= t.price;
+  userData.ownedTechs.push(tid);
+  saveUserData();
+  AudioEngine.sfxClick();
+  renderShop();
+}
+
+function getShopInabikari(ibid) {
+  return SHOP_INABIKARI_BOOSTS.find(x => x.id === ibid);
+}
+
+function renderShopInabikari() {
+  const el = document.getElementById('shopInabikariGrid');
+  if (!el) return;
+  el.innerHTML = SHOP_INABIKARI_BOOSTS.map(ib => {
+    const ownedCount = (userData.ownedInabikari || []).filter(x => x === ib.id).length;
+    return `
+      <div style="background:#0f172a; border:1px solid rgba(16,185,129,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div style="font-weight:900; font-size:0.9rem; color:#6ee7b7;">⚡ ${ib.name}</div>
+          <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">${ib.desc}</div>
+          <div style="font-size:0.72rem; color:#94a3b8; margin-top:3px;">In inventario: ${ownedCount}</div>
+        </div>
+        <button class="btn-green" onclick="buyShopInabikari('${ib.id}')">${ib.price} 🪙</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function buyShopInabikari(ibid) {
+  const ib = getShopInabikari(ibid);
+  if (!ib || userData.coins < ib.price) {
+    alert(`Ti servono ${ib ? ib.price : 5000} Monete (🪙) per acquistare questo allenamento Inabikari Special!`);
+    return;
+  }
+  if (!userData.ownedInabikari) userData.ownedInabikari = [];
+  userData.coins -= ib.price;
+  userData.ownedInabikari.push(ibid);
+  saveUserData();
+  AudioEngine.sfxGoal();
+  renderShop();
+}
+
+function equipInabikariToCard(uid) {
+  const ibid = document.getElementById('equipInabikariSelect')?.value;
+  if (!ibid) return;
+  const oc = getOwnedCard(uid);
+  const c = getChar(oc.charId);
+  const ib = getShopInabikari(ibid);
+  if (!oc || !c || !ib) return;
+
+  const baseVal = c[ib.stat] || 0;
+  if (baseVal >= 7) {
+    alert(`${c.name} ha già ${ib.label} al massimo (7)! Non puoi superare il limite di 7.`);
+    return;
+  }
+
+  if (oc.inabikariBoostId) {
+    const prevIb = getShopInabikari(oc.inabikariBoostId);
+    if (!confirm(`Questa carta ha già "${prevIb ? prevIb.name : oc.inabikariBoostId}". Vuoi sostituirla con "${ib.name}"? (La miglioria precedente verrà rimossa)`)) {
+      return;
+    }
+  }
+
+  const idx = (userData.ownedInabikari || []).indexOf(ibid);
+  if (idx === -1) return;
+  userData.ownedInabikari.splice(idx, 1);
+  oc.inabikariBoostId = ibid;
+  saveUserData();
+  AudioEngine.sfxGoal();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+function getShopPassive(pid) {
+  return SHOP_PASSIVES.find(p => p.id === pid);
+}
+
+function renderShopPassives() {
+  const el = document.getElementById('shopPassivesGrid');
+  if (!el) return;
+  el.innerHTML = SHOP_PASSIVES.map(p => {
+    const ownedCount = (userData.ownedPassives || []).filter(x => x === p.id).length;
+    return `
+      <div style="background:#0f172a; border:1px solid rgba(168,85,247,0.35); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div style="font-weight:800; font-size:0.86rem; color:#e9d5ff;">🛡️ ${p.name}</div>
+          <div style="font-size:0.75rem; color:#cbd5e1;">${p.desc}</div>
+          <div style="font-size:0.7rem; color:#94a3b8;">In inventario: ${ownedCount}</div>
+        </div>
+        <button class="btn-purple" onclick="buyShopPassive('${p.id}')">${p.price} 🪙</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function buyShopPassive(pid) {
+  const p = getShopPassive(pid);
+  if (!p || userData.coins < p.price) {
+    alert('Monete insufficienti!');
+    return;
+  }
+  if (!userData.ownedPassives) userData.ownedPassives = [];
+    if (!userData.ownedInabikari) userData.ownedInabikari = [];
+  userData.coins -= p.price;
+  userData.ownedPassives.push(pid);
+  saveUserData();
+  AudioEngine.sfxClick();
+  renderShop();
+}
+
+function buyShopFrame(fid) {
+  const f = SHOP_FRAMES.find(x => x.id === fid);
+  if (!f || userData.ownedFrames.includes(fid) || userData.coins < f.price) {
+    alert('Monete insufficienti o cornice già sbloccata!');
+    return;
+  }
+  userData.coins -= f.price;
+  userData.ownedFrames.push(fid);
+  saveUserData();
+  AudioEngine.sfxClick();
+  renderShop();
+}
+
+function openSettingsModal() {
+  const s = userData.settings;
+  const html = `
+    <h3 style="color:#fbbf24; font-weight:900; margin-bottom:12px;">⚙️ IMPOSTAZIONI DI GIOCO</h3>
+    <div style="display:flex; flex-direction:column; gap:12px; font-size:0.86rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:10px; border-radius:10px;">
+        <div>
+          <div style="font-weight:800;">🎲 Lancio Automatico Dado</div>
+          <div style="font-size:0.75rem; color:#94a3b8;">OFF: lanci tu il dado cliccandoci sopra · ON: lancio immediato</div>
+        </div>
+        <button class="${s.autoDice ? 'btn-green' : 'btn-dark'}" onclick="toggleSetting('autoDice')">${s.autoDice ? 'ON' : 'OFF'}</button>
+      </div>
+
+      <div style="background:#0f172a; padding:10px; border-radius:10px;">
+        <div style="font-weight:800; margin-bottom:6px;">🎵 Musica di Sottofondo (Stile Anime / OST Inazuma Eleven)</div>
+        <select onchange="updateSetting('bgmTrack', this.value)">
+          <option value="soccer_battle" ${s.bgmTrack==='soccer_battle'?'selected':''}>⚽ Soccer Battle — Match Adrenalinico (Anime OST)</option>
+          <option value="official_matches" ${s.bgmTrack==='official_matches'?'selected':''}>🏆 Official Matches — Torneo Ufficiale (Anime OST)</option>
+          <option value="burning_phase" ${s.bgmTrack==='burning_phase'?'selected':''}>🔥 Activate! Burning Phase — Climax & Gol (Anime OST)</option>
+          <option value="raimon_power" ${s.bgmTrack==='raimon_power'?'selected':''}>⚡ The Power of Raimon — Spirito di Squadra</option>
+          <option value="imperial_royal" ${s.bgmTrack==='imperial_royal'?'selected':''}>👑 Mortal Battle (Royal / Imperial) — Tensione</option>
+          <option value="custom" ${s.bgmTrack==='custom'?'selected':''}>🎧 Traccia Audio Caricata (${AudioEngine.customAudioName || 'Nessun file'})</option>
+          <option value="none" ${s.bgmTrack==='none'?'selected':''}>🔇 Nessuna Musica (Silenziosa)</option>
+        </select>
+        <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label class="btn-dark" style="display:inline-block; padding:6px 10px; font-size:0.78rem;">
+            📂 Carica MP3 / Audio dal Dispositivo
+            <input type="file" accept="audio/*" style="display:none;" onchange="if(this.files[0]) { AudioEngine.setCustomAudioFile(this.files[0]); openSettingsModal(); }" />
+          </label>
+          <span style="font-size:0.72rem; color:#94a3b8;">${AudioEngine.customAudioName ? `Attivo: ${AudioEngine.customAudioName}` : 'Puoi anche caricare un tuo file audio locale'}</span>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:8px;">
+          <div style="flex:1;">Volume Musica: <strong>${s.bgmVol}%</strong>
+            <input type="range" min="0" max="100" value="${s.bgmVol}" onchange="updateSetting('bgmVol', parseInt(this.value))" style="width:100%;" />
+          </div>
+          <div style="flex:1;">Volume Effetti: <strong>${s.sfxVol}%</strong>
+            <input type="range" min="0" max="100" value="${s.sfxVol}" onchange="updateSetting('sfxVol', parseInt(this.value))" style="width:100%;" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:10px; border-radius:10px;">
+        <span style="font-weight:800;">⏩ Velocità Partita</span>
+        <div style="display:flex; gap:6px;">
+          ${[1, 1.5, 2].map(sp => `<button class="${s.speed===sp?'btn-primary':'btn-dark'}" onclick="updateSetting('speed', ${sp})">${sp}x</button>`).join('')}
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:10px; border-radius:10px;">
+        <span style="font-weight:800;">🌐 Lingua Interfaccia</span>
+        <div style="display:flex; gap:6px;">
+          ${['IT','EN','ES'].map(lg => `<button class="${s.lang===lg?'btn-primary':'btn-dark'}" onclick="updateSetting('lang', '${lg}')">${lg}</button>`).join('')}
+        </div>
+      </div>
+
+      <div style="background:#0f172a; padding:10px; border-radius:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-green" style="flex:1;" onclick="saveMatchInPlace(); alert('Dati di gioco e partita salvati!');">💾 Salva Dati Partita</button>
+        <button class="btn-dark" style="flex:1;" onclick="exportBackupJSON()">📤 Esporta JSON</button>
+        <button class="btn-dark" style="flex:1;" onclick="importBackupJSON()">📥 Importa JSON</button>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function toggleSetting(key) {
+  userData.settings[key] = !userData.settings[key];
+  saveUserData();
+  openSettingsModal();
+}
+function updateSetting(key, val) {
+  userData.settings[key] = val;
+  saveUserData();
+  if (key === 'bgmTrack' || key === 'bgmVol') AudioEngine.startBgm();
+  openSettingsModal();
+}
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(userData, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `inazuma-save-${userData.email}.json`;
+  a.click();
+}
+function importBackupJSON() {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json';
+  inp.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.collection && parsed.slots) {
+          userData = parsed;
+          saveUserData();
+          closeGenericModal();
+          refreshAllUI();
+          alert('Salvataggio importato con successo!');
+        }
+      } catch (err) { alert('File JSON non valido.'); }
+    };
+    reader.readAsText(file);
+  };
+  inp.click();
+}
+
+let matchState = null;
+let selectedUnitUid = null;
+let matchActionMode = 'move';
+let pendingClash = null;
+let diceAnimTimer = null;
+
+function buildBenchUnitFromUid(uid, side, bIdx) {
+  const oc = getOwnedCard(uid);
+  const c = getChar(oc.charId);
+  return {
+    uid: oc.uid,
+    side,
+    charId: c.id,
+    name: c.name,
+    roles: c.roles,
+    elem: c.elem,
+    pt: c.pt,
+    maxPt: c.pt,
+    par: getEffectiveStatsForOwned(oc, c).par,
+    tiro: getEffectiveStatsForOwned(oc, c).tiro,
+    atk: getEffectiveStatsForOwned(oc, c).atk,
+    def: getEffectiveStatsForOwned(oc, c).def,
+    tech: c.tech,
+    extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
+    frameId: oc.frameId,
+    r: -1,
+    c: -1,
+    hasBall: false,
+    koTurns: 0,
+    benchIndex: bIdx
+  };
+}
+
+function startMatch(mode, index) {
+  const slot = userData.slots[userData.activeSlot];
+  if (slot.starters.filter(Boolean).length < 5) {
+    alert('Devi schierare 5 titolari nello slot attivo prima di iniziare una partita!');
+    switchTab('team');
+    return;
+  }
+
+  const posDefs = defaultFormationPositions(slot.formation);
+  const units = [];
+
+  slot.starters.forEach((uid, idx) => {
+    const oc = getOwnedCard(uid);
+    const c = getChar(oc.charId);
+    const p = posDefs[idx];
+    units.push({
+      uid: oc.uid,
+      side: 'usr',
+      charId: c.id,
+      name: c.name,
+      roles: c.roles,
+      elem: c.elem,
+      pt: c.pt,
+      maxPt: c.pt,
+      par: getEffectiveStatsForOwned(oc, c).par,
+      tiro: getEffectiveStatsForOwned(oc, c).tiro,
+      atk: getEffectiveStatsForOwned(oc, c).atk,
+      def: getEffectiveStatsForOwned(oc, c).def,
+      tech: c.tech,
+      extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
+      frameId: oc.frameId,
+      r: p.r,
+      c: p.c,
+      hasBall: idx === 4,
+      koTurns: 0,
+      onBench: false
+    });
+  });
+
+  (slot.bench || []).slice(0, 2).forEach((uid, bIdx) => {
+    if (!uid) return;
+    const bu = buildBenchUnitFromUid(uid, 'usr', bIdx);
+    bu.onBench = true;
+    units.push(bu);
+  });
+
+  let title = 'Partita Rapida CPU';
+  let rewardCoins = 120;
+  let rewardTickets = 1;
+  let oppIds = [];
+  let aiLevel = 2;
+
+  if (mode === 'tutorial') {
+    title = '🎓 Tutorial Guidato';
+    rewardCoins = 150;
+    rewardTickets = 5;
+    oppIds = ['c15','c25','c10','c19','c09'];
+    aiLevel = 1;
+  } else if (mode === 'ladder') {
+    const t = LADDER_TEAMS[index];
+    title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = Math.min(3, 1 + Math.floor(index/3));
+  } else if (mode === 'cup') {
+    const t = CUP_TEAMS[index];
+    title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = 2;
+  } else if (mode === 'boss') {
+    const t = BOSS_TEAMS[index];
+    title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = 3;
+  } else if (mode === 'local') {
+    title = '👥 1v1 Locale (Giocatore 1 vs Giocatore 2)';
+    rewardCoins = 80; rewardTickets = 0;
+    oppIds = ['g08','g06','g04','g03','b01'];
+  } else {
+    aiLevel = index;
+    const gks = CHARACTERS.filter(c => c.roles.includes('POR'));
+    const out = CHARACTERS.filter(c => !c.roles.includes('POR'));
+    oppIds = [
+      gks[Math.floor(Math.random()*gks.length)].id,
+      out[Math.floor(Math.random()*out.length)].id,
+      out[Math.floor(Math.random()*out.length)].id,
+      out[Math.floor(Math.random()*out.length)].id,
+      out[Math.floor(Math.random()*out.length)].id
+    ];
+  }
+
+  const oppCoords = [
+    { r:0, c:1 },
+    { r:1, c:1 },
+    { r:2, c:0 },
+    { r:2, c:2 },
+    { r:3, c:1 }
+  ];
+  oppIds.forEach((cid, idx) => {
+    const c = getChar(cid);
+    const coord = oppCoords[idx];
+    units.push({
+      uid: 'opp_' + idx,
+      side: 'cpu',
+      charId: c.id,
+      name: c.name,
+      roles: c.roles,
+      elem: c.elem,
+      pt: c.pt,
+      maxPt: c.pt,
+      par: c.par || 0,
+      tiro: c.tiro || 0,
+      atk: c.atk,
+      def: c.def,
+      tech: c.tech,
+      extraTech: null,
+      frameId: mode === 'boss' ? 'frame-crimson' : null,
+      r: coord.r,
+      c: coord.c,
+      hasBall: false,
+      koTurns: 0,
+      onBench: false
+    });
+  });
+
+  matchState = {
+    mode,
+    title,
+    rewardCoins,
+    rewardTickets,
+    aiLevel,
+    turn: 'usr',
+    moveCount: 1,
+    scoreUsr: 0,
+    scoreCpu: 0,
+    tutorialStep: mode === 'tutorial' ? 1 : 0,
+    units,
+    logs: [`⚽ Calcio d'inizio! ${title} — Vince chi segna 3 gol. Botta e risposta 1 mossa a testa!`]
+  };
+
+  const ballHolder = units.find(u => u.side === 'usr' && !u.onBench && u.hasBall);
+  selectedUnitUid = ballHolder ? ballHolder.uid : units.find(u => u.side === 'usr' && !u.onBench).uid;
+  matchActionMode = 'move';
+
+  userData.savedMatch = matchState;
+  saveUserData();
+
+  document.getElementById('arenaLobby').classList.add('hidden');
+  document.getElementById('matchScreen').classList.remove('hidden');
+  renderMatchPitch();
+}
+
+function openMatchSubModal() {
+  if (!matchState) return;
+  const activeSide = matchState.turn;
+  const isPlayerTurn = activeSide === 'usr' || matchState.mode === 'local';
+  if (!isPlayerTurn) return;
+
+  const benchPlayers = matchState.units.filter(u => u.side === activeSide && u.onBench);
+  const fieldPlayers = matchState.units.filter(u =>
+    u.side === activeSide &&
+    !u.onBench &&
+    !u.hasBall &&
+    !(u.r === 7 && u.c === 1) &&
+    !(u.r === 0 && u.c === 1)
+  );
+
+  if (!benchPlayers.length) {
+    alert('Non hai panchinari disponibili in questa squadra.');
+    return;
+  }
+  if (!fieldPlayers.length) {
+    alert('Nessun giocatore sostituibile disponibile (chi ha il pallone o è in porta non può essere sostituito).');
+    return;
+  }
+
+  const html = `
+    <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">🔄 SOSTITUZIONE IN CAMPO (Consuma 1 Mossa)</h3>
+    <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:10px;">
+      Scegli un panchinaro e un giocatore in campo senza palla da sostituire (eredita posizione e PT pieni):
+    </p>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:0.78rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">1. Seleziona Panchinaro:</div>
+      <select id="subBenchSelect">
+        ${benchPlayers.map(bp => `<option value="${bp.uid}">${bp.name} (${bp.roles.join('/')} · ${bp.elem} · ${bp.pt} PT)</option>`).join('')}
+      </select>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:0.78rem; font-weight:800; color:#fde047; margin-bottom:4px;">2. Seleziona Giocatore in Campo da far uscire (Senza Palla):</div>
+      <select id="subFieldSelect">
+        ${fieldPlayers.map(fp => `<option value="${fp.uid}">${fp.name} (${fp.roles.join('/')} · Pos (${fp.r+1},${fp.c+1}))</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn-purple" style="width:100%; padding:12px;" onclick="executeMatchSubstitution()">🔄 CONFERMA SOSTITUZIONE</button>
+  `;
+  openGenericModal(html);
+}
+
+function executeMatchSubstitution() {
+  const benchUid = document.getElementById('subBenchSelect').value;
+  const fieldUid = document.getElementById('subFieldSelect').value;
+  const benchUnit = matchState.units.find(u => u.uid === benchUid);
+  const fieldUnit = matchState.units.find(u => u.uid === fieldUid);
+  if (!benchUnit || !fieldUnit) return;
+  if (fieldUnit.hasBall) {
+    alert('Non puoi sostituire un giocatore che in questo momento ha il pallone!');
+    return;
+  }
+
+  benchUnit.onBench = false;
+  benchUnit.r = fieldUnit.r;
+  benchUnit.c = fieldUnit.c;
+  benchUnit.hasBall = fieldUnit.hasBall;
+  benchUnit.koTurns = 0;
+
+  fieldUnit.onBench = true;
+  fieldUnit.r = -1;
+  fieldUnit.c = -1;
+  fieldUnit.hasBall = false;
+  fieldUnit.koTurns = 0;
+
+  selectedUnitUid = benchUnit.uid;
+  closeGenericModal();
+  AudioEngine.sfxClick();
+  logMatch(`🔄 Sostituzione! Entra ${benchUnit.name} al posto di ${fieldUnit.name}.`);
+  advanceTurn();
+}
+
+function resumeSavedMatch() {
+  if (!userData.savedMatch) return;
+  matchState = userData.savedMatch;
+  const holder = matchState.units.find(u => u.side === matchState.turn && !u.onBench && u.hasBall && u.koTurns === 0)
+              || matchState.units.find(u => u.side === matchState.turn && !u.onBench && u.koTurns === 0);
+  selectedUnitUid = holder ? holder.uid : null;
+  matchActionMode = 'move';
+  document.getElementById('arenaLobby').classList.add('hidden');
+  document.getElementById('matchScreen').classList.remove('hidden');
+  renderMatchPitch();
+}
+
+function discardSavedMatch() {
+  userData.savedMatch = null;
+  saveUserData();
+  renderArenaLobby();
+}
+
+function saveMatchInPlace() {
+  if (!matchState) return;
+  userData.savedMatch = matchState;
+  saveUserData();
+  AudioEngine.sfxClick();
+  logMatch('💾 Partita salvata nel tuo profilo!');
+  renderMatchPitch();
+}
+
+function saveMatchAndExit() {
+  userData.savedMatch = matchState;
+  saveUserData();
+  document.getElementById('matchScreen').classList.add('hidden');
+  document.getElementById('arenaLobby').classList.remove('hidden');
+  renderArenaLobby();
+}
+
+function forfeitMatch() {
+  if (!confirm('Vuoi davvero ritirarti dalla partita?')) return;
+  matchState = null;
+  userData.savedMatch = null;
+  saveUserData();
+  document.getElementById('matchScreen').classList.add('hidden');
+  document.getElementById('arenaLobby').classList.remove('hidden');
+  renderArenaLobby();
+}
+
+function logMatch(msg) {
+  matchState.logs.unshift(`#${matchState.moveCount} · ${msg}`);
+  if (matchState.logs.length > 35) matchState.logs.pop();
+}
+
+function isGkTile(r, c) {
+  return (r === 0 && c === 1) || (r === 7 && c === 1);
+}
+
+function getShotRowPenalty(shooter) {
+  if (!shooter) return 0;
+  const gkRow = shooter.side === 'usr' ? 0 : 7;
+  return Math.max(0, Math.abs(shooter.r - gkRow) - 1);
+}
+
+function isRemovedGkWingCell(r, c) {
+  return (r === 0 && (c === 0 || c === 2)) || (r === 7 && (c === 0 || c === 2));
+}
+
+function getValidMovesForUnit(unit) {
+  if (!unit || unit.onBench || unit.koTurns > 0) return [];
+  if ((unit.side === 'usr' && unit.r === 7 && unit.c === 1) || (unit.side === 'cpu' && unit.r === 0 && unit.c === 1)) {
+    return [];
+  }
+  const res = [];
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      const nr = unit.r + dr;
+      const nc = unit.c + dc;
+      if (nr < 0 || nr > 7 || nc < 0 || nc > 2) continue;
+      if (isGkTile(nr, nc) || isRemovedGkWingCell(nr, nc)) continue;
+      const anyAlly = matchState.units.find(u => u.side === unit.side && !u.onBench && u.r === nr && u.c === nc);
+      if (anyAlly) continue;
+      const activeOpp = matchState.units.find(u => u.side !== unit.side && !u.onBench && u.r === nr && u.c === nc && u.koTurns === 0);
+      res.push({ r: nr, c: nc, isClash: !!activeOpp });
+    }
+  }
+  return res;
+}
+
+function getValidPassesForUnit(unit) {
+  if (!unit || unit.onBench || !unit.hasBall || unit.koTurns > 0) return [];
+  const isGk = (unit.side === 'usr' && unit.r === 7 && unit.c === 1) || (unit.side === 'cpu' && unit.r === 0 && unit.c === 1);
+  const maxRange = isGk ? 3 : 2;
+  return matchState.units.filter(u => {
+    if (u.side !== unit.side || u.onBench || u.uid === unit.uid || u.koTurns > 0) return false;
+    const dist = Math.max(Math.abs(u.r - unit.r), Math.abs(u.c - unit.c));
+    return dist <= maxRange;
+  });
+}
+
+function setMatchActionMode(mode) {
+  matchActionMode = mode;
+  renderMatchPitch();
+}
+
+function renderMatchPitch() {
+  if (!matchState) return;
+  document.getElementById('matchModeBadge').textContent = matchState.title;
+  document.getElementById('scoreUsr').textContent = matchState.scoreUsr;
+  document.getElementById('scoreCpu').textContent = matchState.scoreCpu;
+
+  const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
+  const turnLbl = matchState.turn === 'usr'
+    ? `🟢 TOCCHETTI A TE (Turno ${matchState.moveCount}/65)`
+    : (matchState.mode === 'local' ? `🔴 TURNO GIOCATORE 2 (Turno ${matchState.moveCount}/65)` : `⏳ TURNO AVVERSARIO... (Turno ${matchState.moveCount}/65)`);
+  document.getElementById('turnIndicator').textContent = turnLbl;
+
+  const tutBox = document.getElementById('tutorialBanner');
+  if (matchState.mode === 'tutorial') {
+    tutBox.classList.remove('hidden');
+    const msgs = [
+      '',
+      'Passo 1: Seleziona il tuo attaccante con la palla e clicca una casella gialla per avanzare verso la porta!',
+      'Passo 2: Ora premi "🔥 Tira in Porta" per calciare e provare il lancio dei dadi!',
+      'Passo 3: Continua ad alternare mosse con l’avversario fino a segnare 3 gol!'
+    ];
+    tutBox.textContent = msgs[Math.min(3, matchState.tutorialStep)];
+  } else {
+    tutBox.classList.add('hidden');
+  }
+
+  const selUnit = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
+  const validMoves = (isPlayerTurn && selUnit && selUnit.side === matchState.turn && matchActionMode === 'move')
+    ? getValidMovesForUnit(selUnit) : [];
+  const validPasses = (isPlayerTurn && selUnit && selUnit.side === matchState.turn && matchActionMode === 'pass')
+    ? getValidPassesForUnit(selUnit) : [];
+
+  let leftPenHTML = '';
+  let rightPenHTML = '';
+  for (let r = 0; r < 8; r++) {
+    if (r === 0 || r === 7) {
+      leftPenHTML += `<div class="row-pen-tag gk-row">P</div>`;
+      rightPenHTML += `<div class="row-pen-tag gk-row">P</div>`;
+    } else {
+      const sidePen = Math.max(0, Math.abs(r - 0) - 1);
+      const labelTxt = sidePen === 0 ? '0' : `-${sidePen}`;
+      const tagHTML = `<div class="row-pen-tag" title="Malus distanza per riga di tiro: ${labelTxt}">${labelTxt}</div>`;
+      leftPenHTML += tagHTML;
+      rightPenHTML += tagHTML;
+    }
+  }
+  document.getElementById('pitchLeftPen').innerHTML = leftPenHTML;
+  document.getElementById('pitchRightPen').innerHTML = rightPenHTML;
+
+  const grid = document.getElementById('pitchGrid');
+  let cellsHTML = '';
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 3; c++) {
+      if (isRemovedGkWingCell(r, c)) {
+        cellsHTML += `<div style="visibility:hidden; pointer-events:none;"></div>`;
+        continue;
+      }
+      const isGoalCpu = (r === 0 && c === 1);
+      const isGoalUsr = (r === 7 && c === 1);
+      const mv = validMoves.find(m => m.r === r && m.c === c);
+      const ps = validPasses.find(u => u.r === r && u.c === c);
+
+      let cls = 'pitch-cell';
+      if (isGoalCpu) cls += ' goal-cpu';
+      if (isGoalUsr) cls += ' goal-usr';
+      if (mv) cls += mv.isClash ? ' valid-clash' : ' valid-move';
+      if (ps) cls += ' valid-pass';
+
+      const tileUnits = matchState.units.filter(u => !u.onBench && u.r === r && u.c === c);
+      tileUnits.sort((a, b) => a.koTurns - b.koTurns);
+
+      let tokenHTML = '';
+      if (tileUnits.length > 0) {
+        const isMulti = tileUnits.length > 1;
+        tokenHTML = tileUnits.map(u => {
+          const ch = getChar(u.charId);
+          const frameCls = u.frameId || '';
+          const selCls = u.uid === selectedUnitUid ? 'selected' : '';
+          const koCls = u.koTurns > 0 ? 'ko' : '';
+          return `
+            <div class="pitch-token ${u.side==='cpu'?'cpu':''} ${frameCls} ${selCls} ${koCls}" style="${isMulti ? 'margin-bottom:2px; padding:2px 3px;' : ''}" onclick="event.stopPropagation(); handleUnitClick('${u.uid}', ${r}, ${c})">
+              <div class="token-top">
+                <span>${u.roles[0]}</span>
+                <span>${elemIcon(u.elem)} ${u.pt}</span>
+              </div>
+              ${!isMulti ? `<div class="token-sprite">${renderArtwork(ch, true)}</div>` : ''}
+              <div class="token-name">${u.name}</div>
+              ${u.hasBall ? `<div class="ball-badge">⚽</div>` : ''}
+              ${u.koTurns > 0 ? `<div class="ko-badge">K.O. (${u.koTurns})</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      cellsHTML += `
+        <div class="${cls}" onclick="handleCellClick(${r}, ${c})">
+          <span class="cell-coord">${isGoalCpu ? 'PORTA AVV' : isGoalUsr ? 'TUA PORTA' : `${r+1},${c+1}`}</span>
+          ${tokenHTML}
+        </div>
+      `;
+    }
+  }
+  grid.innerHTML = cellsHTML;
+
+  if (selUnit) {
+    const isGK = selUnit.roles.includes('POR') && selUnit.roles.length === 1;
+    const shotPen = getShotRowPenalty(selUnit);
+    const effShot = Math.max(0, selUnit.tiro - shotPen);
+    const statLine = isGK
+      ? `PAR: ${selUnit.par} · ATT: ${selUnit.atk} · DIF: ${selUnit.def}`
+      : `TIRO: ${selUnit.tiro}${shotPen > 0 ? ` (-${shotPen} dist. = <strong>${effShot}</strong>)` : ''} · ATT: ${selUnit.atk} · DIF: ${selUnit.def}`;
+    document.getElementById('selectedUnitInfo').innerHTML =
+      `<strong>${selUnit.name}</strong> (${selUnit.roles.join('/')} · ${selUnit.elem}) | PT: <strong>${selUnit.pt}/${selUnit.maxPt}</strong> | ${statLine}`;
+  } else {
+    document.getElementById('selectedUnitInfo').textContent = 'Seleziona un tuo giocatore attivo sul campo.';
+  }
+
+  const canAct = isPlayerTurn && selUnit && selUnit.side === matchState.turn && selUnit.koTurns === 0;
+  const hasBench = matchState.units.some(u => u.side === matchState.turn && u.onBench);
+  document.getElementById('btnActMove').disabled = !canAct || getValidMovesForUnit(selUnit).length === 0;
+  document.getElementById('btnActPass').disabled = !canAct || !selUnit.hasBall || getValidPassesForUnit(selUnit).length === 0;
+  document.getElementById('btnActShoot').disabled = !canAct || !selUnit.hasBall;
+  document.getElementById('btnActSub').disabled = !isPlayerTurn || !hasBench;
+  document.getElementById('btnActWait').disabled = !isPlayerTurn;
+
+  document.getElementById('matchLog').innerHTML = matchState.logs.map(l => `<div>${l}</div>`).join('');
+}
+
+function handleUnitClick(uid, r, c) {
+  if (!matchState) return;
+  const clickedUnit = matchState.units.find(u => u.uid === uid && !u.onBench);
+  const selUnit = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
+  const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
+
+  if (isPlayerTurn && selUnit && selUnit.side === matchState.turn && matchActionMode === 'pass') {
+    const validPasses = getValidPassesForUnit(selUnit);
+    if (validPasses.some(u => u.uid === uid)) {
+      executePass(selUnit, clickedUnit);
+      return;
+    }
+  }
+
+  if (isPlayerTurn && selUnit && selUnit.side === matchState.turn && matchActionMode === 'move') {
+    const validMoves = getValidMovesForUnit(selUnit);
+    const mv = validMoves.find(m => m.r === r && m.c === c);
+    if (mv) {
+      executeMoveOrClash(selUnit, r, c);
+      return;
+    }
+  }
+
+  if (clickedUnit && clickedUnit.side === matchState.turn && clickedUnit.koTurns === 0) {
+    selectedUnitUid = clickedUnit.uid;
+    matchActionMode = 'move';
+    AudioEngine.sfxClick();
+    renderMatchPitch();
+  }
+}
+
+function handleCellClick(r, c) {
+  if (!matchState) return;
+  const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
+  if (!isPlayerTurn) return;
+  const selUnit = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
+  if (!selUnit || selUnit.side !== matchState.turn || selUnit.koTurns > 0) return;
+
+  if (matchActionMode === 'move') {
+    const validMoves = getValidMovesForUnit(selUnit);
+    if (validMoves.some(m => m.r === r && m.c === c)) {
+      executeMoveOrClash(selUnit, r, c);
+    }
+  }
+}
+
+function executePass(fromUnit, toUnit) {
+  fromUnit.hasBall = false;
+  toUnit.hasBall = true;
+  selectedUnitUid = toUnit.uid;
+  matchActionMode = 'move';
+  AudioEngine.sfxClick();
+  logMatch(`⚽ ${fromUnit.name} passa la palla a ${toUnit.name}!`);
+
+  const activeOppOnTile = matchState.units.find(
+    u => u.side !== toUnit.side && !u.onBench && u.r === toUnit.r && u.c === toUnit.c && u.koTurns === 0
+  );
+  if (activeOppOnTile) {
+    logMatch(`⚔️ ${activeOppOnTile.name} era già nella casella di ${toUnit.name}: parte subito lo scontro Dribbling vs Difesa!`);
+    startClash({
+      type: 'dribble',
+      attacker: toUnit,
+      defender: activeOppOnTile,
+      targetR: toUnit.r,
+      targetC: toUnit.c
+    });
+    return;
+  }
+
+  advanceTurn();
+}
+
+function passTurnAction() {
+  AudioEngine.sfxClick();
+  logMatch(`⏭️ ${matchState.turn === 'usr' ? 'Hai mantenuto' : 'L’avversario mantiene'} la posizione.`);
+  advanceTurn();
+}
+
+function executeMoveOrClash(mover, targetR, targetC) {
+  const activeOpp = matchState.units.find(u => u.side !== mover.side && !u.onBench && u.r === targetR && u.c === targetC && u.koTurns === 0);
+  if (!activeOpp) {
+    mover.r = targetR;
+    mover.c = targetC;
+    AudioEngine.sfxClick();
+    logMatch(`👟 ${mover.name} si sposta in (${targetR+1},${targetC+1}).`);
+    if (matchState.mode === 'tutorial' && matchState.tutorialStep === 1) matchState.tutorialStep = 2;
+    advanceTurn();
+    return;
+  }
+
+  if (mover.hasBall) {
+    logMatch(`⚔️ Scontro in Dribbling! ${mover.name} (con palla) sfida ${activeOpp.name} in (${targetR+1},${targetC+1})!`);
+    startClash({
+      type: 'dribble',
+      attacker: mover,
+      defender: activeOpp,
+      targetR,
+      targetC
+    });
+  } else if (activeOpp.hasBall) {
+    logMatch(`⚔️ Scontro sulla palla! ${mover.name} affronta ${activeOpp.name} (con palla) in (${targetR+1},${targetC+1})!`);
+    startClash({
+      type: 'tackle',
+      attacker: activeOpp,
+      defender: mover,
+      targetR,
+      targetC
+    });
+  } else {
+    mover.r = targetR;
+    mover.c = targetC;
+    AudioEngine.sfxClick();
+    logMatch(`👟 ${mover.name} entra nella casella (${targetR+1},${targetC+1}) condividendola con ${activeOpp.name}.`);
+    advanceTurn();
+  }
+}
+
+function hasBlockTechnique(unit) {
+  if (!unit) return false;
+  return [unit.tech, unit.extraTech].some(t => t && t.phase === 'Difesa' && t.canBlock);
+}
+
+function attemptShoot() {
+  const shooter = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
+  if (!shooter || !shooter.hasBall) return;
+  const oppSide = shooter.side === 'usr' ? 'cpu' : 'usr';
+  const oppGk = matchState.units.find(u => u.side === oppSide && !u.onBench && u.roles.includes('POR'));
+
+  const minR = shooter.side === 'usr' ? 1 : shooter.r + 1;
+  const maxR = shooter.side === 'usr' ? shooter.r - 1 : 6;
+
+  const blockerWithTech = matchState.units.find(u =>
+    u.side === oppSide &&
+    !u.onBench &&
+    u.uid !== oppGk.uid &&
+    u.koTurns === 0 &&
+    u.r >= minR &&
+    u.r <= maxR &&
+    hasBlockTechnique(u)
+  );
+
+  if (blockerWithTech) {
+    openBlockChoicePopup(shooter, blockerWithTech, oppGk);
+  } else {
+    startClash({
+      type: 'shot',
+      attacker: shooter,
+      defender: oppGk
+    });
+  }
+}
+
+function openBlockChoicePopup(shooter, blocker, oppGk) {
+  const rowPen = getShotRowPenalty(shooter);
+  const bTech = [blocker.tech, blocker.extraTech].find(t => t && t.phase === 'Difesa' && t.canBlock);
+  const html = `
+    <div style="text-align:center;">
+      <h3 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🛡️ TECNICA DI DIFESA (BLOCCO) SULLA TRAIETTORIA!</h3>
+      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">
+        Il tiro di <strong>${shooter.name}</strong> (malus distanza: <strong>-${rowPen}</strong>) sta viaggiando verso la porta, ma <strong>${blocker.name}</strong> possiede la tecnica di difesa <strong>${bTech.name} (Blocco)</strong> (+${bTech.bonus} · ${bTech.pt} PT)!
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-gold" style="padding:11px;" onclick="resolveBlockPopupChoice('${shooter.uid}', '${blocker.uid}', '${oppGk.uid}', true)">
+          🛡️ Intervieni in Difesa (Blocco) con ${blocker.name} (${bTech.name}: prova a fermare o depotenziare il tiro)
+        </button>
+        <button class="btn-dark" style="padding:10px;" onclick="resolveBlockPopupChoice('${shooter.uid}', '${blocker.uid}', '${oppGk.uid}', false)">
+          ➡️ Lascia andare il tiro direttamente contro ${oppGk.name}
+        </button>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
+  closeGenericModal();
+  const shooter = matchState.units.find(u => u.uid === shooterUid);
+  const blocker = matchState.units.find(u => u.uid === blockerUid);
+  const oppGk = matchState.units.find(u => u.uid === gkUid);
+  if (!shooter || !oppGk) return;
+
+  if (useBlock && blocker) {
+    logMatch(`🧱 ${blocker.name} interviene in Blocco sul tiro di ${shooter.name}!`);
+    startClash({
+      type: 'block',
+      attacker: shooter,
+      defender: blocker,
+      gk: oppGk
+    });
+  } else {
+    logMatch(`⚡ Il tiro di ${shooter.name} prosegue direttamente contro ${oppGk.name}!`);
+    startClash({
+      type: 'shot',
+      attacker: shooter,
+      defender: oppGk
+    });
+  }
+}
+
+function getElementAdvantage(atkElem, defElem) {
+  if ((atkElem === 'Fuoco' && defElem === 'Albero') ||
+      (atkElem === 'Albero' && defElem === 'Vento') ||
+      (atkElem === 'Vento' && defElem === 'Montagna') ||
+      (atkElem === 'Montagna' && defElem === 'Fuoco')) return 1;
+  if ((defElem === 'Fuoco' && atkElem === 'Albero') ||
+      (defElem === 'Albero' && atkElem === 'Vento') ||
+      (defElem === 'Vento' && atkElem === 'Montagna') ||
+      (defElem === 'Montagna' && atkElem === 'Fuoco')) return -1;
+  return 0;
+}
+
+function startClash(cfg) {
+  const usrUnit = cfg.attacker.side === 'usr' ? cfg.attacker : cfg.defender;
+  const cpuUnit = cfg.attacker.side === 'cpu' ? cfg.attacker : cfg.defender;
+
+  let usrPhase = '';
+  let cpuPhase = '';
+  if (cfg.type === 'shot') {
+    usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Parata';
+    cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Parata';
+  } else if (cfg.type === 'block') {
+    usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Difesa';
+    cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Difesa';
+  } else if (cfg.type === 'dribble') {
+    usrPhase = cfg.attacker.side === 'usr' ? 'Dribbling' : 'Difesa';
+    cpuPhase = cfg.attacker.side === 'cpu' ? 'Dribbling' : 'Difesa';
+  } else if (cfg.type === 'tackle') {
+    usrPhase = cfg.defender.side === 'usr' ? 'Difesa' : 'Dribbling';
+    cpuPhase = cfg.defender.side === 'cpu' ? 'Difesa' : 'Dribbling';
+  }
+
+  pendingClash = {
+    ...cfg,
+    usrUnit,
+    cpuUnit,
+    usrPhase,
+    cpuPhase,
+    usrTechChosen: null,
+    cpuTechChosen: null,
+    diceRolled: false
+  };
+
+  const cpuTechs = [cpuUnit.tech, cpuUnit.extraTech].filter(t => t && t.phase === cpuPhase && cpuUnit.pt >= t.pt);
+  if (cpuTechs.length && (Math.random() < 0.65 || cfg.type === 'shot')) {
+    pendingClash.cpuTechChosen = cpuTechs[0];
+  }
+
+  document.getElementById('clashTitle').textContent =
+    cfg.type === 'shot' ? '🔥 TIRO IN PORTA!' :
+    cfg.type === 'block' ? '🧱 BLOCCO DIFENSIVO!' :
+    cfg.type === 'dribble' ? '⚡ DUELLO IN DRIBBLING!' : '🛡️ CONTRASTO DIFENSIVO!';
+
+  const adv = getElementAdvantage(usrUnit.elem, cpuUnit.elem);
+  document.getElementById('clashSubtitle').innerHTML =
+    `Fase Tua: <strong>${usrPhase}</strong> (PT: <strong>${usrUnit.pt}/${usrUnit.maxPt}</strong>) vs Avversario: <strong>${cpuPhase}</strong>` +
+    (adv === 1 ? ' · <span style="color:#4ade80;">Vantaggio Elementale (+1 al tuo risultato!)</span>' :
+     adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (+1 al risultato avversario!)</span>' : '');
+
+  document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
+  document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
+
+  const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== cfg.attacker.side);
+  const matchingUsrTechs = [usrUnit.tech, usrUnit.extraTech].filter(t =>
+    t && t.phase === usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(usrUnit, t)
+  );
+
+  document.getElementById('clashDiceStep').classList.add('hidden');
+  document.getElementById('clashResultBanner').classList.add('hidden');
+  document.getElementById('btnClashContinue').classList.add('hidden');
+
+  if (matchingUsrTechs.length > 0) {
+    const stepBox = document.getElementById('clashTechStep');
+    stepBox.classList.remove('hidden');
+    document.getElementById('clashTechPrompt').textContent =
+      `⚡ ${usrUnit.name} ha ${usrUnit.pt} PT — Vuoi attivare una Super Tecnica per la fase ${usrPhase}?`;
+    document.getElementById('clashTechButtons').innerHTML = matchingUsrTechs.map((t, idx) => {
+      const comboPartners = t.combo ? getComboPartnersForTech(usrUnit, t) : [];
+      const extraNote = t.combo
+        ? ` (Combinata: -${t.pt} PT tu + -${t.pt} PT ciascuno a ${comboPartners.map(p => p.name).join(' e ')})`
+        : ((t.reqDefRow || t.reqDefenders) ? ` (Consuma ${t.pt} PT tu + ${t.pt} PT ciascuno dei ${(t.reqDefRow || t.reqDefenders)} DIF sulla riga difensiva)` : ` → restano ${Math.max(0, usrUnit.pt - t.pt)} PT`);
+      return `
+        <button class="btn-gold" onclick="selectClashTechnique(${idx})">
+          ⚡ Usa ${t.name} (+${t.bonus} Dado · Consuma ${t.pt} PT${extraNote})
+        </button>
+      `;
+    }).join('') + `
+      <button class="btn-dark" onclick="selectClashTechnique(-1)">🎲 Non usare tecnica (0 PT consumati)</button>
+    `;
+  } else {
+    document.getElementById('clashTechStep').classList.add('hidden');
+    prepareDiceStep();
+  }
+
+  document.getElementById('clashOverlay').classList.remove('hidden');
+}
+
+function getComboPartnersForTech(unit, tech) {
+  if (!tech || !tech.combo) return [];
+  const reqCount = tech.combo.count || 0;
+  const allowedRoles = tech.combo.roles || [];
+  const side = unit.side;
+  return matchState.units.filter(u =>
+    u.uid !== unit.uid &&
+    u.side === side &&
+    !u.onBench &&
+    u.koTurns === 0 &&
+    u.roles.some(r => allowedRoles.includes(r)) &&
+    u.pt >= tech.pt
+  ).slice(0, reqCount);
+}
+
+function canUseTechWithRequirements(unit, tech) {
+  if (!tech || unit.pt < tech.pt) return false;
+  if (tech.combo) {
+    const partners = getComboPartnersForTech(unit, tech);
+    if (partners.length < (tech.combo.count || 0)) return false;
+  }
+  if ((tech.reqDefRow || tech.reqDefenders)) {
+    const defRow = unit.side === 'usr' ? 6 : 1;
+    const activeDefsOnRow = matchState.units.filter(
+      u => u.side === unit.side && !u.onBench && u.koTurns === 0 && u.r === defRow && u.roles.includes('DIF')
+    );
+    if (activeDefsOnRow.length < (tech.reqDefRow || tech.reqDefenders)) return false;
+  }
+  return true;
+}
+
+function getAvailableUsrTechs() {
+  const u = pendingClash.usrUnit;
+  const isUsrBlockingShot = (pendingClash && pendingClash.type === 'block' && u.side !== pendingClash.attacker.side);
+  return [u.tech, u.extraTech].filter(t =>
+    t && t.phase === pendingClash.usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(u, t)
+  );
+}
+
+function selectClashTechnique(idx) {
+  const matchingUsrTechs = getAvailableUsrTechs();
+  if (idx >= 0 && matchingUsrTechs[idx]) {
+    pendingClash.usrTechChosen = matchingUsrTechs[idx];
+  }
+  document.getElementById('clashTechStep').classList.add('hidden');
+  prepareDiceStep();
+}
+
+function prepareDiceStep() {
+  const diceStep = document.getElementById('clashDiceStep');
+  diceStep.classList.remove('hidden');
+
+  const usrBox = document.getElementById('usrDiceBox');
+  const cpuBox = document.getElementById('cpuDiceBox');
+  const btnRoll = document.getElementById('btnRollPlayerDice');
+
+  usrBox.textContent = '🎲';
+  cpuBox.textContent = '🎲';
+  document.getElementById('usrTotalCalc').textContent = '';
+  document.getElementById('cpuTotalCalc').textContent = '';
+
+  if (userData.settings.autoDice) {
+    btnRoll.classList.add('hidden');
+    usrBox.classList.remove('dice-clickable');
+    playerTriggerDiceRoll();
+  } else {
+    btnRoll.classList.remove('hidden');
+    usrBox.classList.add('dice-clickable');
+  }
+}
+
+function rollDie() {
+  return 1 + Math.floor(Math.random() * 6);
+}
+
+function getEquippedPassiveBonus(unit, phase) {
+  const oc = getOwnedCard(unit.uid);
+  const pid = oc && oc.ownedPassiveId;
+  if (!pid) return 0;
+  const sp = getShopPassive(pid);
+  if (!sp) return 0;
+  let b = 0;
+  if (sp.applyAllPhases) b += sp.applyAllPhases;
+  if ((phase === 'Difesa' || phase === 'Parata') && sp.applyDefBlockPar) b += sp.applyDefBlockPar;
+  if (phase === 'Difesa' && sp.applyDefBlock) b += sp.applyDefBlock;
+  if (phase === 'Tiro' && sp.applyShot) b += sp.applyShot;
+  if (phase === 'Tiro' && sp.applyShotWhenBehindOrEven && matchState.scoreUsr <= matchState.scoreCpu) b += sp.applyShotWhenBehindOrEven;
+  if (phase === 'Dribbling' && sp.applyDribble) b += sp.applyDribble;
+  if ((phase === 'Dribbling' || phase === 'Difesa') && sp.applyDribbleDef) b += sp.applyDribbleDef;
+  if ((phase === 'Dribbling' || phase === 'Tiro') && sp.applyDribbleShot) b += sp.applyDribbleShot;
+  if (phase === 'Difesa' && sp.applyBlock && pendingClash && pendingClash.type === 'block') b += sp.applyBlock;
+  if (phase === 'Parata' && sp.applyParata) b += sp.applyParata;
+  if (sp.applyLowPtBonus && unit.pt < (unit.maxPt / 2)) b += sp.applyLowPtBonus;
+  return b;
+}
+
+function getUnitPhaseBaseStat(unit, phase, shooterRowForPenalty = null) {
+  let base = 0;
+  if (phase === 'Tiro') {
+    base = unit.tiro;
+  } else if (phase === 'Dribbling') {
+    base = unit.atk;
+  } else if (phase === 'Difesa') {
+    base = unit.def;
+  } else if (phase === 'Blocco') {
+    base = unit.def;
+  } else if (phase === 'Parata') {
+    base = unit.par;
+  }
+  return base + getEquippedPassiveBonus(unit, phase);
+}
+
+function playerTriggerDiceRoll() {
+  if (!pendingClash || pendingClash.diceRolled) return;
+  pendingClash.diceRolled = true;
+
+  const usrBox = document.getElementById('usrDiceBox');
+  const cpuBox = document.getElementById('cpuDiceBox');
+  const btnRoll = document.getElementById('btnRollPlayerDice');
+
+  btnRoll.classList.add('hidden');
+  usrBox.classList.remove('dice-clickable');
+  usrBox.classList.add('dice-rolling');
+  cpuBox.classList.add('dice-rolling');
+
+  let ticks = 0;
+  const maxTicks = Math.max(5, Math.round(10 / userData.settings.speed));
+  diceAnimTimer = setInterval(() => {
+    usrBox.textContent = 1 + Math.floor(Math.random() * 6);
+    cpuBox.textContent = 1 + Math.floor(Math.random() * 6);
+    AudioEngine.sfxDice();
+    ticks++;
+    if (ticks >= maxTicks) {
+      clearInterval(diceAnimTimer);
+      usrBox.classList.remove('dice-rolling');
+      cpuBox.classList.remove('dice-rolling');
+      resolveClashCalculation();
+    }
+  }, 65);
+}
+
+function resolveClashCalculation() {
+  const pc = pendingClash;
+  const adv = getElementAdvantage(pc.usrUnit.elem, pc.cpuUnit.elem);
+
+  let usrTechBonus = 0;
+  if (pc.usrTechChosen) {
+    pc.usrUnit.pt = Math.max(0, pc.usrUnit.pt - pc.usrTechChosen.pt);
+    const usrOc = getOwnedCard(pc.usrUnit.uid);
+    const maestroBonus = (usrOc && usrOc.ownedPassiveId === 'p03') ? 1 : 0;
+    usrTechBonus = pc.usrTechChosen.bonus + maestroBonus;
+    if (pc.usrTechChosen.combo) {
+      const cPartners = getComboPartnersForTech(pc.usrUnit, pc.usrTechChosen);
+      cPartners.forEach(cp => { cp.pt = Math.max(0, cp.pt - pc.usrTechChosen.pt); });
+      logMatch(`🤝 Tecnica combinata ${pc.usrTechChosen.name}: -${pc.usrTechChosen.pt} PT anche per ${cPartners.map(cp => cp.name).join(' e ')}!`);
+    }
+    if ((pc.usrTechChosen.reqDefRow || pc.usrTechChosen.reqDefenders)) {
+      const defRow = pc.usrUnit.side === 'usr' ? 6 : 1;
+      const defs = matchState.units.filter(
+        m => m.side === pc.usrUnit.side && !m.onBench && m.koTurns === 0 && m.r === defRow && m.roles.includes('DIF')
+      ).slice(0, (pc.usrTechChosen.reqDefRow || pc.usrTechChosen.reqDefenders));
+      defs.forEach(d => { d.pt = Math.max(0, d.pt - pc.usrTechChosen.pt); });
+      logMatch(`⚡ ${pc.usrUnit.name} attiva ${pc.usrTechChosen.name} (-${pc.usrTechChosen.pt} PT a testa con ${defs.map(d => d.name).join(' e ')}, +${usrTechBonus})!`);
+    } else {
+      logMatch(`⚡ ${pc.usrUnit.name} attiva ${pc.usrTechChosen.name} (-${pc.usrTechChosen.pt} PT, +${usrTechBonus})!`);
+    }
+  }
+  let cpuTechBonus = 0;
+  if (pc.cpuTechChosen) {
+    pc.cpuUnit.pt = Math.max(0, pc.cpuUnit.pt - pc.cpuTechChosen.pt);
+    cpuTechBonus = pc.cpuTechChosen.bonus;
+    logMatch(`⚡ ${pc.cpuUnit.name} attiva ${pc.cpuTechChosen.name} (-${pc.cpuTechChosen.pt} PT, +${cpuTechBonus})!`);
+  }
+
+  let usrDie = rollDie();
+  let cpuDie = rollDie();
+  if (matchState.mode === 'tutorial' && matchState.tutorialStep <= 2 && pc.attacker.side === 'usr') {
+    usrDie = 6;
+    cpuDie = 1;
+  }
+
+  const usrElemBonus = adv === 1 ? 1 : 0;
+  const cpuElemBonus = adv === -1 ? 1 : 0;
+
+  const extraDefWeakening = pc.shotPowerPenalty || 0;
+  const usrShotRowPen = pc.usrPhase === 'Tiro' ? (getShotRowPenalty(pc.usrUnit) + extraDefWeakening) : 0;
+  const cpuShotRowPen = pc.cpuPhase === 'Tiro' ? (getShotRowPenalty(pc.cpuUnit) + extraDefWeakening) : 0;
+
+  const usrBase = getUnitPhaseBaseStat(pc.usrUnit, pc.usrPhase);
+  const cpuBase = getUnitPhaseBaseStat(pc.cpuUnit, pc.cpuPhase);
+
+  const usrTotal = usrBase + usrDie + usrElemBonus + usrTechBonus - usrShotRowPen;
+  const cpuTotal = cpuBase + cpuDie + cpuElemBonus + cpuTechBonus - cpuShotRowPen;
+
+  document.getElementById('usrDiceBox').textContent = usrDie;
+  document.getElementById('cpuDiceBox').textContent = cpuDie;
+  document.getElementById('usrTotalCalc').textContent =
+    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrElemBonus ? ` + ${elemIcon(pc.usrUnit.elem)}${usrElemBonus}` : ''}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
+  document.getElementById('cpuTotalCalc').textContent =
+    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuElemBonus ? ` + ${elemIcon(pc.cpuUnit.elem)}${cpuElemBonus}` : ''}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
+
+  const resBanner = document.getElementById('clashResultBanner');
+  resBanner.classList.remove('hidden');
+  document.getElementById('btnClashContinue').classList.remove('hidden');
+
+  const atkWins = (pc.attacker.side === 'usr') ? (usrTotal >= cpuTotal) : (cpuTotal > usrTotal);
+  pc.atkWins = atkWins;
+
+  if (pc.type === 'shot') {
+    if (atkWins) {
+      resBanner.style.background = 'rgba(16,185,129,0.22)';
+      resBanner.style.color = '#4ade80';
+      resBanner.textContent = `⚽ GOOOOOL DI ${pc.attacker.name.toUpperCase()}! (${usrTotal} vs ${cpuTotal})`;
+      AudioEngine.sfxGoal();
+    } else {
+      resBanner.style.background = 'rgba(239,68,68,0.22)';
+      resBanner.style.color = '#fca5a5';
+      resBanner.textContent = `🧤 PARATA DI ${pc.defender.name.toUpperCase()}! ${pc.attacker.name} K.O. 2 turni (${usrTotal} vs ${cpuTotal})`;
+    }
+  } else if (pc.type === 'block') {
+    if (atkWins) {
+      resBanner.style.background = 'rgba(245,158,11,0.22)';
+      resBanner.style.color = '#fde047';
+      resBanner.textContent = `💥 ${pc.attacker.name} sfonda il blocco di ${pc.defender.name} (K.O. 2 turni) e va al tiro contro il portiere!`;
+    } else {
+      resBanner.style.background = 'rgba(56,189,248,0.22)';
+      resBanner.style.color = '#bae6fd';
+      resBanner.textContent = `🧱 ${pc.defender.name} MURATO E RECUPERA PALLA! (${usrTotal} vs ${cpuTotal})`;
+    }
+  } else {
+    if (atkWins) {
+      resBanner.style.background = 'rgba(16,185,129,0.22)';
+      resBanner.style.color = '#4ade80';
+      resBanner.textContent = `⚡ ${pc.attacker.name} supera ${pc.defender.name} (K.O. per 2 turni)!`;
+    } else {
+      resBanner.style.background = 'rgba(239,68,68,0.22)';
+      resBanner.style.color = '#fca5a5';
+      resBanner.textContent = `🛡️ ${pc.defender.name} ruba palla e manda ${pc.attacker.name} K.O. per 2 turni!`;
+    }
+  }
+}
+
+function finishClashModal() {
+  const pc = pendingClash;
+  document.getElementById('clashOverlay').classList.add('hidden');
+  pendingClash = null;
+
+  if (pc.type === 'shot') {
+    if (pc.atkWins) {
+      handleGoalScored(pc.attacker.side, pc.attacker.name);
+      return;
+    } else {
+      pc.attacker.hasBall = false;
+      pc.attacker.koTurns = 2;
+      pc.defender.hasBall = true;
+      logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}! ${pc.attacker.name} va K.O. per 2 turni!`);
+      advanceTurn();
+      return;
+    }
+  }
+
+  if (pc.type === 'block') {
+    if (pc.atkWins) {
+      pc.defender.koTurns = 2;
+      pc.shotPowerPenalty = (pc.shotPowerPenalty || 0) + 1;
+      logMatch(`💥 ${pc.defender.name} viene superato (K.O. 2 turni) ma depotenziando il tiro (-1), che prosegue verso ${pc.gk.name}!`);
+      startClash({
+        type: 'shot',
+        attacker: pc.attacker,
+        defender: pc.gk,
+        shotPowerPenalty: pc.shotPowerPenalty
+      });
+      return;
+    } else {
+      pc.attacker.hasBall = false;
+      pc.defender.hasBall = true;
+      logMatch(`🧱 ${pc.defender.name} blocca il tiro di ${pc.attacker.name} e conquista la palla!`);
+      advanceTurn();
+      return;
+    }
+  }
+
+  if (pc.atkWins) {
+    pc.defender.koTurns = 2;
+    if (pc.type === 'dribble') {
+      pc.attacker.r = pc.targetR;
+      pc.attacker.c = pc.targetC;
+    }
+    logMatch(`⚡ ${pc.attacker.name} vince lo scontro! ${pc.defender.name} è K.O. per 2 turni.`);
+  } else {
+    pc.attacker.hasBall = false;
+    pc.attacker.koTurns = 2;
+    pc.defender.hasBall = true;
+    if (pc.type === 'tackle') {
+      pc.defender.r = pc.targetR;
+      pc.defender.c = pc.targetC;
+    }
+    logMatch(`🛡️ ${pc.defender.name} vince lo scontro e ruba palla! ${pc.attacker.name} è K.O. per 2 turni.`);
+  }
+  advanceTurn();
+}
+
+function handleGoalScored(scoringSide, scorerName) {
+  if (scoringSide === 'usr') matchState.scoreUsr++;
+  else matchState.scoreCpu++;
+
+  logMatch(`⚽ GOOOOOL! ${scorerName} segna! Punteggio: TU ${matchState.scoreUsr} - ${matchState.scoreCpu} AVV`);
+  if (matchState.mode === 'tutorial' && matchState.tutorialStep === 2) matchState.tutorialStep = 3;
+
+  if (matchState.scoreUsr >= 3 || matchState.scoreCpu >= 3) {
+    endMatchVictory(matchState.scoreUsr >= 3);
+    return;
+  }
+  if (matchState.moveCount >= 65) {
+    endMatchByTurnLimit();
+    return;
+  }
+
+  const concedingSide = scoringSide === 'usr' ? 'cpu' : 'usr';
+  const usrCoords = [{r:7,c:1},{r:6,c:1},{r:5,c:0},{r:5,c:2},{r:4,c:1}];
+  const cpuCoords = [{r:0,c:1},{r:1,c:1},{r:2,c:0},{r:2,c:2},{r:3,c:1}];
+  let uIdx = 0, cIdx = 0;
+
+  matchState.units.forEach(u => {
+    if (u.onBench) return;
+    u.hasBall = false;
+    u.koTurns = 0;
+    if (u.side === 'usr') {
+      const p = usrCoords[uIdx++] || {r:5,c:1};
+      u.r = p.r; u.c = p.c;
+    } else {
+      const p = cpuCoords[cIdx++] || {r:2,c:1};
+      u.r = p.r; u.c = p.c;
+    }
+  });
+
+  const kickoffUnit = matchState.units.filter(u => u.side === concedingSide && !u.onBench).pop();
+  if (kickoffUnit) kickoffUnit.hasBall = true;
+
+  matchState.turn = concedingSide;
+  matchState.moveCount++;
+  if (concedingSide === 'usr' && kickoffUnit) selectedUnitUid = kickoffUnit.uid;
+  userData.savedMatch = matchState;
+  saveUserData();
+  renderMatchPitch();
+
+  if (concedingSide === 'cpu' && matchState.mode !== 'local') {
+    setTimeout(runCpuSingleAction, Math.round(650 / userData.settings.speed));
+  }
+}
+
+function endMatchVictory(playerWon) {
+  const coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
+  const tickets = playerWon ? matchState.rewardTickets : 0;
+  userData.coins += coins;
+  userData.tickets += tickets;
+  userData.savedMatch = null;
+  saveUserData();
+
+  document.getElementById('matchScreen').classList.add('hidden');
+  document.getElementById('arenaLobby').classList.remove('hidden');
+  renderArenaLobby();
+
+  openGenericModal(`
+    <div style="text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:6px;">${playerWon ? '🏆' : '💔'}</div>
+      <h2 style="color:${playerWon ? '#fbbf24' : '#f87171'}; font-weight:900; margin-bottom:6px;">
+        ${playerWon ? 'VITTORIA!' : 'SCONFITTA!'}
+      </h2>
+      <p style="font-size:0.92rem; color:#e2e8f0; margin-bottom:12px;">
+        Risultato Finale: <strong>TU ${matchState.scoreUsr} - ${matchState.scoreCpu} AVV</strong>
+      </p>
+      <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
+        Ricompense: +${coins} 🪙 · +${tickets} 🎫
+      </div>
+      <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
+    </div>
+  `);
+  matchState = null;
+}
+
+function endMatchByTurnLimit() {
+  if (!matchState) return;
+  const usrScore = matchState.scoreUsr;
+  const cpuScore = matchState.scoreCpu;
+  const isDraw = usrScore === cpuScore;
+  const playerWon = usrScore > cpuScore;
+
+  const coins = isDraw
+    ? Math.round(matchState.rewardCoins * 0.5)
+    : (playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25));
+  const tickets = playerWon ? matchState.rewardTickets : 0;
+
+  userData.coins += coins;
+  userData.tickets += tickets;
+  userData.savedMatch = null;
+  saveUserData();
+
+  document.getElementById('matchScreen').classList.add('hidden');
+  document.getElementById('arenaLobby').classList.remove('hidden');
+  renderArenaLobby();
+
+  openGenericModal(`
+    <div style="text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:6px;">${isDraw ? '🤝' : (playerWon ? '🏆' : '💔')}</div>
+      <h2 style="color:${isDraw ? '#38bdf8' : (playerWon ? '#fbbf24' : '#f87171')}; font-weight:900; margin-bottom:6px;">
+        ${isDraw ? 'FINE DEI 65 TURNI — PAREGGIO!' : (playerWon ? 'FINE DEI 65 TURNI — VITTORIA!' : 'FINE DEI 65 TURNI — SCONFITTA!')}
+      </h2>
+      <p style="font-size:0.92rem; color:#e2e8f0; margin-bottom:12px;">
+        Risultato Finale al 65° Turno: <strong>TU ${usrScore} - ${cpuScore} AVV</strong>
+      </p>
+      <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
+        Ricompense: +${coins} 🪙 · +${tickets} 🎫
+      </div>
+      <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
+    </div>
+  `);
+  matchState = null;
+}
+
+function advanceTurn() {
+  if (!matchState) return;
+  if (matchState.moveCount >= 65) {
+    endMatchByTurnLimit();
+    return;
+  }
+
+  const nextSide = matchState.turn === 'usr' ? 'cpu' : 'usr';
+  matchState.units.forEach(u => {
+    if (u.side === nextSide && !u.onBench && u.koTurns > 0) u.koTurns--;
+  });
+
+  matchState.turn = nextSide;
+  matchState.moveCount++;
+  matchActionMode = 'move';
+
+  const holder = matchState.units.find(u => u.side === nextSide && !u.onBench && u.hasBall && u.koTurns === 0)
+              || matchState.units.find(u => u.side === nextSide && !u.onBench && u.koTurns === 0);
+  if (holder) selectedUnitUid = holder.uid;
+
+  userData.savedMatch = matchState;
+  saveUserData();
+  renderMatchPitch();
+
+  if (nextSide === 'cpu' && matchState.mode !== 'local') {
+    setTimeout(runCpuSingleAction, Math.round(620 / userData.settings.speed));
+  }
+}
+
+function runCpuSingleAction() {
+  if (!matchState || matchState.turn !== 'cpu' || pendingClash) return;
+
+  const cpuUnits = matchState.units.filter(u => u.side === 'cpu' && !u.onBench && u.koTurns === 0);
+  const ballHolder = cpuUnits.find(u => u.hasBall);
+
+  if (ballHolder) {
+    if (ballHolder.r >= 5 || (ballHolder.r >= 4 && Math.random() < 0.55)) {
+      selectedUnitUid = ballHolder.uid;
+      attemptShoot();
+      return;
+    }
+
+    const moves = getValidMovesForUnit(ballHolder);
+    if (moves.length > 0) {
+      moves.sort((a, b) => {
+        const distA = Math.abs(7 - a.r) + Math.abs(1 - a.c) + (a.isClash ? 1.5 : 0);
+        const distB = Math.abs(7 - b.r) + Math.abs(1 - b.c) + (b.isClash ? 1.5 : 0);
+        return distA - distB;
+      });
+      executeMoveOrClash(ballHolder, moves[0].r, moves[0].c);
+      return;
+    }
+
+    const passes = getValidPassesForUnit(ballHolder);
+    if (passes.length > 0) {
+      passes.sort((a, b) => b.r - a.r);
+      executePass(ballHolder, passes[0]);
+      return;
+    }
+  } else {
+    const usrHolder = matchState.units.find(u => u.side === 'usr' && !u.onBench && u.hasBall);
+    const outfielders = cpuUnits.filter(u => !(u.r === 0 && u.c === 1));
+    if (usrHolder && outfielders.length > 0) {
+      outfielders.sort((a, b) =>
+        (Math.abs(a.r - usrHolder.r) + Math.abs(a.c - usrHolder.c)) -
+        (Math.abs(b.r - usrHolder.r) + Math.abs(b.c - usrHolder.c))
+      );
+      const chaser = outfielders[0];
+      const moves = getValidMovesForUnit(chaser);
+      if (moves.length > 0) {
+        moves.sort((a, b) =>
+          (Math.abs(a.r - usrHolder.r) + Math.abs(a.c - usrHolder.c)) -
+          (Math.abs(b.r - usrHolder.r) + Math.abs(b.c - usrHolder.c))
+        );
+        executeMoveOrClash(chaser, moves[0].r, moves[0].c);
+        return;
+      }
+    }
+  }
+
+  passTurnAction();
+}
+
+function openGenericModal(html) {
+  document.getElementById('genericModalContent').innerHTML = html;
+  document.getElementById('genericModalOverlay').classList.remove('hidden');
+}
+function closeGenericModal() {
+  document.getElementById('genericModalOverlay').classList.add('hidden');
+}
+</script>
+</body>
+</html>
