@@ -3020,8 +3020,8 @@ function startClash(cfg) {
   const adv = getElementAdvantage(usrUnit.elem, cpuUnit.elem);
   document.getElementById('clashSubtitle').innerHTML =
     `Fase Tua: <strong>${usrPhase}</strong> (PT: <strong>${usrUnit.pt}/${usrUnit.maxPt}</strong>) vs Avversario: <strong>${cpuPhase}</strong>` +
-    (adv === 1 ? ' · <span style="color:#4ade80;">Vantaggio Elementale (tiri 2 dadi, tieni il più alto!)</span>' :
-     adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (l’avversario tira 2 dadi!)</span>' : '');
+    (adv === 1 ? ' · <span style="color:#4ade80;">Vantaggio Elementale (+1 al tuo risultato!)</span>' :
+     adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (+1 al risultato avversario!)</span>' : '');
 
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
@@ -3132,11 +3132,8 @@ function prepareDiceStep() {
   }
 }
 
-function rollDie(hasAdvantage) {
-  const d1 = 1 + Math.floor(Math.random() * 6);
-  if (!hasAdvantage) return d1;
-  const d2 = 1 + Math.floor(Math.random() * 6);
-  return Math.max(d1, d2);
+function rollDie() {
+  return 1 + Math.floor(Math.random() * 6);
 }
 
 function getEquippedPassiveBonus(unit, phase) {
@@ -3238,12 +3235,15 @@ function resolveClashCalculation() {
     logMatch(`⚡ ${pc.cpuUnit.name} attiva ${pc.cpuTechChosen.name} (-${pc.cpuTechChosen.pt} PT, +${cpuTechBonus})!`);
   }
 
-  let usrDie = rollDie(adv === 1);
-  let cpuDie = rollDie(adv === -1);
+  let usrDie = rollDie();
+  let cpuDie = rollDie();
   if (matchState.mode === 'tutorial' && matchState.tutorialStep <= 2 && pc.attacker.side === 'usr') {
     usrDie = 6;
     cpuDie = 1;
   }
+
+  const usrElemBonus = adv === 1 ? 1 : 0;
+  const cpuElemBonus = adv === -1 ? 1 : 0;
 
   const extraDefWeakening = pc.shotPowerPenalty || 0;
   const usrShotRowPen = pc.usrPhase === 'Tiro' ? (getShotRowPenalty(pc.usrUnit) + extraDefWeakening) : 0;
@@ -3252,15 +3252,15 @@ function resolveClashCalculation() {
   const usrBase = getUnitPhaseBaseStat(pc.usrUnit, pc.usrPhase);
   const cpuBase = getUnitPhaseBaseStat(pc.cpuUnit, pc.cpuPhase);
 
-  const usrTotal = usrBase + usrDie + usrTechBonus - usrShotRowPen;
-  const cpuTotal = cpuBase + cpuDie + cpuTechBonus - cpuShotRowPen;
+  const usrTotal = usrBase + usrDie + usrElemBonus + usrTechBonus - usrShotRowPen;
+  const cpuTotal = cpuBase + cpuDie + cpuElemBonus + cpuTechBonus - cpuShotRowPen;
 
   document.getElementById('usrDiceBox').textContent = usrDie;
   document.getElementById('cpuDiceBox').textContent = cpuDie;
   document.getElementById('usrTotalCalc').textContent =
-    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
+    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrElemBonus ? ` + ${elemIcon(pc.usrUnit.elem)}${usrElemBonus}` : ''}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
   document.getElementById('cpuTotalCalc').textContent =
-    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
+    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuElemBonus ? ` + ${elemIcon(pc.cpuUnit.elem)}${cpuElemBonus}` : ''}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
 
   const resBanner = document.getElementById('clashResultBanner');
   resBanner.classList.remove('hidden');
