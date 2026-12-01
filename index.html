@@ -272,7 +272,7 @@
   <button class="nav-tab active" data-tab="arena" onclick="switchTab('arena')">⚽ Arena & Modalità</button>
   <button class="nav-tab" data-tab="team" onclick="switchTab('team')">📋 Squadre & Collezione</button>
   <button class="nav-tab" data-tab="gacha" onclick="switchTab('gacha')">🎰 Gacha Banner</button>
-  <button class="nav-tab" data-tab="shop" onclick="switchTab('shop')">🛒 Negozio (60 Tecniche)</button>
+  <button class="nav-tab" data-tab="shop" onclick="switchTab('shop')">🛒 Negozio</button>
 </nav>
 
 <main class="container">
@@ -472,7 +472,8 @@
       </div>
       <div class="filter-bar" id="shopCategoryTabs" style="margin-bottom:0;">
         <button class="filter-btn active" data-cat="special" onclick="selectShopCategory('special', this)">⭐ Personaggi Speciali</button>
-        <button class="filter-btn" data-cat="techs" onclick="selectShopCategory('techs', this)">⚡ Super Tecniche (60)</button>
+        <button class="filter-btn" data-cat="techs" onclick="selectShopCategory('techs', this)">⚡ Super Tecniche</button>
+        <button class="filter-btn" data-cat="inabikari" onclick="selectShopCategory('inabikari', this)">⚡ Inabikari Special</button>
         <button class="filter-btn" data-cat="passives" onclick="selectShopCategory('passives', this)">🛡️ Abilità Passive</button>
         <button class="filter-btn" data-cat="frames" onclick="selectShopCategory('frames', this)">🖼️ Cornici Estetiche</button>
       </div>
@@ -508,6 +509,14 @@
         <button class="filter-btn" onclick="setShopBonusFilter(6, this)">+6 Dadi</button>
       </div>
       <div id="shopTechGrid" class="grid-2" style="max-height:460px; overflow-y:auto; padding-right:4px;"></div>
+    </div>
+
+    <div id="shopCat-inabikari" class="panel hidden">
+      <div class="section-title">
+        <span>⚡ Inabikari Special — Allenamenti Permanenti (5.000 🪙 ciascuno)</span>
+        <span style="font-size:0.78rem; color:#fde68a;">Max 1 miglioria per carta (sostituibile) · Cap massimo statistica: 7</span>
+      </div>
+      <div id="shopInabikariGrid" class="grid-2"></div>
     </div>
 
     <div id="shopCat-passives" class="panel hidden">
@@ -776,7 +785,7 @@ const CHARACTERS = [
   { id:'c19', banner:0, name:'Light Nobel "Novel"', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:1, hair:'#ea580c', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado Oscuro', phase:'Tiro', bonus:2, pt:15} },
   { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Spirale Difensiva', phase:'Difesa', bonus:2, pt:15} },
-  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muro di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
+  { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muro di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   { id:'c23', banner:0, name:'Tamugan Jar', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Zanne d\'Avorio', phase:'Tiro', bonus:2, pt:15} },
   { id:'c24', banner:0, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
   // Toad Ironside -> Fuoco, Dribbling Illusorio (Dribbling +2), Comune (max 3)
@@ -802,7 +811,7 @@ const CHARACTERS = [
   { id:'b14', banner:1, name:'Max Carson', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Finta Veloce', phase:'Dribbling', bonus:1, pt:10} },
   { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
   { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Difesa Tagliente', phase:'Difesa', bonus:2, pt:15} },
-  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Colpo del Gigante', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
+  { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Colpo del Gigante', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR','ATT'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:3, atk:2, def:1, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
   { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:15} },
@@ -811,7 +820,7 @@ const CHARACTERS = [
   { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:15} },
   { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
+  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano Suprema X', phase:'Parata', bonus:2, pt:15} },
   { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tocco Virtuoso', phase:'Dribbling', bonus:2, pt:15} },
@@ -823,15 +832,15 @@ const CHARACTERS = [
   { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:3, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Raggio Solare', phase:'Tiro', bonus:2, pt:15} },
   { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:4, def:0, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Drago Bianco V2', phase:'Tiro', bonus:3, pt:20} },
   // C -> misto basse (<=2) e medie (<=3)
-  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Balzo Boom', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
+  { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Balzo Boom', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   { id:'g07', banner:2, name:'Ryoma Nishiki', roles:['CEN','ATT'], elem:'Montagna', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Fendente del Samurai', phase:'Dribbling', bonus:2, pt:15} },
   { id:'g08', banner:2, name:'Samguk Han', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#1e293b', kit:'#059669', trim:'#facc15', acc:'none', passive:'', tech:{name:'Colpo della Foresta', phase:'Parata', bonus:2, pt:15} },
   { id:'g09', banner:2, name:'Lucian Dark', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0f172a', kit:'#312e81', trim:'#a855f7', acc:'none', passive:'', tech:{name:'Stella nera', phase:'Tiro', bonus:2, pt:15} },
   { id:'g10', banner:2, name:'Tezcat', roles:['ATT'], elem:'Albero', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#a855f7', kit:'#312e81', trim:'#facc15', acc:'none', passive:'', tech:{name:'Cenere Nera', phase:'Tiro', bonus:3, pt:20} },
-  { id:'g11', banner:2, name:'Goldie Lemmon', roles:['DIF'], elem:'Fuoco', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Impasto di Goldie', phase:'Difesa', canBlock:true, bonus:2, pt:15} },
+  { id:'g11', banner:2, name:'Goldie Lemmon', roles:['DIF'], elem:'Fuoco', realRarity:'C', pt:45, tiro:2, atk:3, def:4, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Impasto di Goldie', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   { id:'g12', banner:2, name:'Eugene Peabody', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Super scatto', phase:'Dribbling', bonus:1, pt:10} },
   { id:'g13', banner:2, name:'Aitor Cazador', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#0f766e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trappola Silvestre', phase:'Difesa', bonus:2, pt:15} },
-  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Blocco Solido', phase:'Difesa', canBlock:true, bonus:1, pt:10} },
+  { id:'g14', banner:2, name:'Doug McArthur', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Blocco Solido', phase:'Difesa', canBlock:true, bonus:1, pt:15} },
   { id:'g15', banner:2, name:'Michael Ballzack', roles:['ATT'], elem:'Montagna', realRarity:'C', pt:40, tiro:3, atk:2, def:0, hair:'#92400e', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Serpente a Sonagli', phase:'Tiro', bonus:1, pt:10} },
   { id:'g16', banner:2, name:'Gabi Garcia GO', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete Nebulosa', phase:'Difesa', bonus:2, pt:15} },
   { id:'g17', banner:2, name:'Elliot Ember', roles:['ATT'], elem:'Albero', realRarity:'R', pt:55, tiro:4, atk:3, def:2, hair:'#ea580c', kit:'#1e3a8a', trim:'#f97316', acc:'spiky', passive:'', tech:{name:'Pinguino Supremo', phase:'Tiro', bonus:2, pt:20} },
@@ -870,8 +879,8 @@ const SHOP_TECHNIQUES = [
   { id:'t06', name:'Scatto Leggero', phase:'Dribbling', bonus:1, pt:10, price:90 },
   { id:'t07', name:'Contrasto Solido', phase:'Difesa', bonus:1, pt:10, price:90 },
   { id:'t08', name:'Guardia di Pietra', phase:'Difesa', bonus:1, pt:10, price:90 },
-  { id:'t09', name:'Muro Base', phase:'Difesa', canBlock:true, bonus:1, pt:10, price:90 },
-  { id:'t10', name:'Scudo Basso', phase:'Difesa', canBlock:true, bonus:1, pt:10, price:90 },
+  { id:'t09', name:'Muro Base', phase:'Difesa', canBlock:true, bonus:1, pt:15, price:90 },
+  { id:'t10', name:'Scudo Basso', phase:'Difesa', canBlock:true, bonus:1, pt:15, price:90 },
   { id:'t11', name:'Presa Sicura', phase:'Parata', bonus:1, pt:10, price:90 },
   { id:'t12', name:'Pugno d’Aria', phase:'Parata', bonus:1, pt:10, price:90 },
 
@@ -883,8 +892,8 @@ const SHOP_TECHNIQUES = [
   { id:'t18', name:'Passo Fantasma', phase:'Dribbling', bonus:2, pt:15, price:180 },
   { id:'t19', name:'Scivolata Polare', phase:'Difesa', bonus:2, pt:15, price:180 },
   { id:'t20', name:'Taglio del Vento', phase:'Difesa', bonus:2, pt:15, price:180 },
-  { id:'t21', name:'Barriera di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:15, price:180 },
-  { id:'t22', name:'Scudo d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:15, price:180 },
+  { id:'t21', name:'Barriera di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:20, price:180 },
+  { id:'t22', name:'Scudo d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:20, price:180 },
   { id:'t23', name:'Pugno Esplosivo', phase:'Parata', bonus:2, pt:15, price:180 },
   { id:'t24', name:'Mano Doppio Impatto', phase:'Parata', bonus:2, pt:15, price:180 },
 
@@ -896,8 +905,8 @@ const SHOP_TECHNIQUES = [
   { id:'t30', name:'Scia Stellare', phase:'Dribbling', bonus:3, pt:25, price:300 },
   { id:'t31', name:'Morsa del Drago', phase:'Difesa', bonus:3, pt:25, price:300 },
   { id:'t32', name:'Ciclone Difensivo', phase:'Difesa', bonus:3, pt:25, price:300 },
-  { id:'t33', name:'Montagna Invalicabile', phase:'Difesa', canBlock:true, bonus:3, pt:25, price:300 },
-  { id:'t34', name:'Muraglia di Ghiaccio', phase:'Difesa', canBlock:true, bonus:3, pt:25, price:300 },
+  { id:'t33', name:'Montagna Invalicabile', phase:'Difesa', canBlock:true, bonus:3, pt:30, price:300 },
+  { id:'t34', name:'Muraglia di Ghiaccio', phase:'Difesa', canBlock:true, bonus:3, pt:30, price:300 },
   { id:'t35', name:'Zanna di Bestia', phase:'Parata', bonus:3, pt:25, price:300 },
   { id:'t36', name:'Mano del Colosso EX', phase:'Parata', bonus:3, pt:25, price:300 },
 
@@ -908,7 +917,7 @@ const SHOP_TECHNIQUES = [
   { id:'t41', name:'Teletrasporto Spaziale', phase:'Dribbling', bonus:4, pt:30, price:460 },
   { id:'t42', name:'Paesaggio Glaciale', phase:'Difesa', bonus:4, pt:30, price:460 },
   { id:'t43', name:'Ragnatela Infernale', phase:'Difesa', bonus:4, pt:30, price:460 },
-  { id:'t44', name:'Fortezza d’Oro', phase:'Difesa', canBlock:true, bonus:4, pt:30, price:460 },
+  { id:'t44', name:'Fortezza d’Oro', phase:'Difesa', canBlock:true, bonus:4, pt:35, price:460 },
   { id:'t45', name:'Mano di Luce V2', phase:'Parata', bonus:4, pt:30, price:460 },
   { id:'t46', name:'Scudo di Forza Suprema', phase:'Parata', bonus:4, pt:30, price:460 },
 
@@ -917,7 +926,7 @@ const SHOP_TECHNIQUES = [
   { id:'t49', name:'Furia del Tuono', phase:'Dribbling', bonus:5, pt:40, price:650 },
   { id:'t50', name:'Passo Dimensionale', phase:'Dribbling', bonus:5, pt:40, price:650 },
   { id:'t51', name:'Tempesta d’Acciaio', phase:'Difesa', bonus:5, pt:40, price:650 },
-  { id:'t52', name:'Titano di Terra', phase:'Difesa', canBlock:true, bonus:5, pt:40, price:650 },
+  { id:'t52', name:'Titano di Terra', phase:'Difesa', canBlock:true, bonus:5, pt:45, price:650 },
   { id:'t53', name:'Mano Dimensionale', phase:'Parata', bonus:5, pt:40, price:650 },
   { id:'t54', name:'Presa Divina', phase:'Parata', bonus:5, pt:40, price:650 },
 
@@ -925,8 +934,15 @@ const SHOP_TECHNIQUES = [
   { id:'t56', name:'Alba della Fenice', phase:'Tiro', bonus:6, pt:50, price:900 },
   { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:50, price:900 },
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:50, price:900 },
-  { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:50, price:900 },
+  { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:55, price:900 },
   { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:50, price:900 }
+];
+
+const SHOP_INABIKARI_BOOSTS = [
+  { id:'ib_tiro', name:'Boost Tiro (Inabikari Special)', stat:'tiro', label:'Tiro', desc:'Migliora permanentemente di +1 la statistica Tiro (max 7).', price:5000 },
+  { id:'ib_atk', name:'Boost Dribbling (Inabikari Special)', stat:'atk', label:'Dribbling', desc:'Migliora permanentemente di +1 la statistica Dribbling (max 7).', price:5000 },
+  { id:'ib_def', name:'Boost Difesa (Inabikari Special)', stat:'def', label:'Difesa', desc:'Migliora permanentemente di +1 la statistica Difesa (max 7).', price:5000 },
+  { id:'ib_par', name:'Boost Parata (Inabikari Special)', stat:'par', label:'Parata', desc:'Migliora permanentemente di +1 la statistica Parata (max 7).', price:5000 }
 ];
 
 const SHOP_PASSIVES = [
@@ -1103,6 +1119,7 @@ function createNewProfile(email) {
     collection: initialCards,
     ownedTechs: [],
     ownedPassives: [],
+    ownedInabikari: [],
     ownedFrames: [],
     customPhotos: {},
     activeSlot: 0,
@@ -1144,6 +1161,7 @@ function handleLogin() {
     userData = JSON.parse(raw);
     if (!userData.customPhotos) userData.customPhotos = {};
     if (!userData.ownedPassives) userData.ownedPassives = [];
+  if (!userData.ownedInabikari) userData.ownedInabikari = [];
     if (!userData.settings) userData.settings = { autoDice:false, bgmTrack:'inazuma', bgmVol:35, sfxVol:65, speed:1, packAnim:true, lang:'IT' };
   } else {
     isNew = true;
@@ -1520,24 +1538,44 @@ function assignCardToSlot(type, posIdx, uid) {
   renderTeamAndCollection();
 }
 
+function getEffectiveStatsForOwned(ownedCard, baseChar) {
+  const res = {
+    par: baseChar.par || 0,
+    tiro: baseChar.tiro || 0,
+    atk: baseChar.atk || 0,
+    def: baseChar.def || 0,
+    boostedStat: null
+  };
+  if (ownedCard && ownedCard.inabikariBoostId) {
+    const ib = SHOP_INABIKARI_BOOSTS.find(x => x.id === ownedCard.inabikariBoostId);
+    if (ib && typeof res[ib.stat] === 'number') {
+      res[ib.stat] = Math.min(7, res[ib.stat] + 1);
+      res.boostedStat = ib.stat;
+    }
+  }
+  return res;
+}
+
 function buildCardHTML(ownedOrChar, options = {}) {
   const isOwned = !!ownedOrChar.uid;
   const c = isOwned ? getChar(ownedOrChar.charId) : ownedOrChar;
   const frameClass = isOwned && ownedOrChar.frameId ? ownedOrChar.frameId : '';
   const extraTech = isOwned && ownedOrChar.extraTechId ? getShopTech(ownedOrChar.extraTechId) : null;
   const isGK = c.roles.includes('POR') && c.roles.length === 1;
+  const eff = isOwned ? getEffectiveStatsForOwned(ownedOrChar, c) : { par: c.par || 0, tiro: c.tiro || 0, atk: c.atk || 0, def: c.def || 0, boostedStat: null };
+  const ibObj = isOwned && ownedOrChar.inabikariBoostId ? SHOP_INABIKARI_BOOSTS.find(x => x.id === ownedOrChar.inabikariBoostId) : null;
 
   const statsHTML = isGK
-    ? `<div><span class="stat-lbl">PAR</span><span class="stat-val" style="color:#fbbf24;">${c.par}</span></div>
-       <div><span class="stat-lbl">ATT</span><span class="stat-val">${c.atk}</span></div>
-       <div><span class="stat-lbl">DIF</span><span class="stat-val">${c.def}</span></div>`
+    ? `<div><span class="stat-lbl">PAR${eff.boostedStat==='par'?'⚡':''}</span><span class="stat-val" style="color:#fbbf24;">${eff.par}</span></div>
+       <div><span class="stat-lbl">ATT${eff.boostedStat==='atk'?'⚡':''}</span><span class="stat-val">${eff.atk}</span></div>
+       <div><span class="stat-lbl">DIF${eff.boostedStat==='def'?'⚡':''}</span><span class="stat-val">${eff.def}</span></div>`
     : (c.roles.includes('POR')
-      ? `<div><span class="stat-lbl">PAR/TIRO</span><span class="stat-val" style="color:#fbbf24;">${c.par}/${c.tiro}</span></div>
-         <div><span class="stat-lbl">ATT</span><span class="stat-val">${c.atk}</span></div>
-         <div><span class="stat-lbl">DIF</span><span class="stat-val">${c.def}</span></div>`
-      : `<div><span class="stat-lbl">TIRO</span><span class="stat-val" style="color:#f87171;">${c.tiro}</span></div>
-         <div><span class="stat-lbl">ATT</span><span class="stat-val" style="color:#38bdf8;">${c.atk}</span></div>
-         <div><span class="stat-lbl">DIF</span><span class="stat-val" style="color:#34d399;">${c.def}</span></div>`);
+      ? `<div><span class="stat-lbl">PAR/TIRO</span><span class="stat-val" style="color:#fbbf24;">${eff.par}/${eff.tiro}</span></div>
+         <div><span class="stat-lbl">ATT${eff.boostedStat==='atk'?'⚡':''}</span><span class="stat-val">${eff.atk}</span></div>
+         <div><span class="stat-lbl">DIF${eff.boostedStat==='def'?'⚡':''}</span><span class="stat-val">${eff.def}</span></div>`
+      : `<div><span class="stat-lbl">TIRO${eff.boostedStat==='tiro'?'⚡':''}</span><span class="stat-val" style="color:#f87171;">${eff.tiro}</span></div>
+         <div><span class="stat-lbl">ATT${eff.boostedStat==='atk'?'⚡':''}</span><span class="stat-val" style="color:#38bdf8;">${eff.atk}</span></div>
+         <div><span class="stat-lbl">DIF${eff.boostedStat==='def'?'⚡':''}</span><span class="stat-val" style="color:#34d399;">${eff.def}</span></div>`);
 
   const roleMain = c.roles[0];
   const pressAttrs = isOwned
@@ -1556,6 +1594,7 @@ function buildCardHTML(ownedOrChar, options = {}) {
       <div class="card-stats">${statsHTML}</div>
       <div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${getTechPhaseDisplay(c.tech)} +${c.tech.bonus} · -${c.tech.pt}PT]</div>
       ${extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : ''}
+      ${ibObj ? `<div class="tech-chip extra" style="background:rgba(16,185,129,0.18); border-color:rgba(16,185,129,0.5); color:#6ee7b7;">🔥 ${ibObj.label} +1 (Inabikari)</div>` : ''}
       ${options.footer ? `<div style="margin-top:2px;">${options.footer}</div>` : ''}
     </div>
   `;
@@ -1880,6 +1919,28 @@ function openCardInspectModal(uid) {
           ` : `<div style="font-size:0.76rem; color:#64748b;">Acquista Super Tecniche nel Negozio per insegnarle alle tue carte.</div>`}
         </div>
 
+        <div style="margin-bottom:10px; background:#0f172a; border:1px solid rgba(16,185,129,0.35); padding:8px 10px; border-radius:10px;">
+          <div style="font-size:0.8rem; font-weight:800; color:#6ee7b7; margin-bottom:4px;">
+            🔥 Allenamento Inabikari Special (Max 1 Miglioria Permanente · Cap 7):
+          </div>
+          <div style="font-size:0.78rem; color:#cbd5e1; margin-bottom:6px;">
+            Attuale: <strong>${oc.inabikariBoostId ? `${getShopInabikari(oc.inabikariBoostId)?.name} (+1 ${getShopInabikari(oc.inabikariBoostId)?.label})` : 'Nessuna miglioria'}</strong>
+          </div>
+          ${(userData.ownedInabikari && userData.ownedInabikari.length) ? `
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <select id="equipInabikariSelect" style="flex:1; min-width:170px;">
+                <option value="">-- Seleziona allenamento Inabikari --</option>
+                ${[...new Set(userData.ownedInabikari)].map(ibid => {
+                  const ib = getShopInabikari(ibid);
+                  const cnt = userData.ownedInabikari.filter(x => x === ibid).length;
+                  return `<option value="${ibid}">${ib.name} (x${cnt})</option>`;
+                }).join('')}
+              </select>
+              <button class="btn-green" onclick="equipInabikariToCard('${uid}')">🔥 Applica / Sostituisci</button>
+            </div>
+          ` : `<div style="font-size:0.74rem; color:#94a3b8;">Acquista un allenamento Inabikari Special nel Negozio (5.000 🪙).</div>`}
+        </div>
+
         <div>
           <div style="font-size:0.8rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">
             Cornice Estetica (Visibile anche sul campo!):
@@ -2112,7 +2173,7 @@ function selectShopCategory(cat, btn) {
   document.querySelectorAll('#shopCategoryTabs .filter-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
-  ['special', 'techs', 'passives', 'frames'].forEach(c => {
+  ['special', 'techs', 'inabikari', 'passives', 'frames'].forEach(c => {
     const el = document.getElementById('shopCat-' + c);
     if (el) el.classList.toggle('hidden', c !== cat);
   });
@@ -2170,6 +2231,7 @@ function renderShop() {
     `;
   }).join('');
 
+  renderShopInabikari();
   renderShopPassives();
   document.getElementById('shopFramesGrid').innerHTML = SHOP_FRAMES.map(f => {
     const owned = userData.ownedFrames.includes(f.id);
@@ -2222,6 +2284,73 @@ function buyShopTech(tid) {
   renderShop();
 }
 
+function getShopInabikari(ibid) {
+  return SHOP_INABIKARI_BOOSTS.find(x => x.id === ibid);
+}
+
+function renderShopInabikari() {
+  const el = document.getElementById('shopInabikariGrid');
+  if (!el) return;
+  el.innerHTML = SHOP_INABIKARI_BOOSTS.map(ib => {
+    const ownedCount = (userData.ownedInabikari || []).filter(x => x === ib.id).length;
+    return `
+      <div style="background:#0f172a; border:1px solid rgba(16,185,129,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <div style="font-weight:900; font-size:0.9rem; color:#6ee7b7;">⚡ ${ib.name}</div>
+          <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">${ib.desc}</div>
+          <div style="font-size:0.72rem; color:#94a3b8; margin-top:3px;">In inventario: ${ownedCount}</div>
+        </div>
+        <button class="btn-green" onclick="buyShopInabikari('${ib.id}')">${ib.price} 🪙</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function buyShopInabikari(ibid) {
+  const ib = getShopInabikari(ibid);
+  if (!ib || userData.coins < ib.price) {
+    alert(`Ti servono ${ib ? ib.price : 5000} Monete (🪙) per acquistare questo allenamento Inabikari Special!`);
+    return;
+  }
+  if (!userData.ownedInabikari) userData.ownedInabikari = [];
+  userData.coins -= ib.price;
+  userData.ownedInabikari.push(ibid);
+  saveUserData();
+  AudioEngine.sfxGoal();
+  renderShop();
+}
+
+function equipInabikariToCard(uid) {
+  const ibid = document.getElementById('equipInabikariSelect')?.value;
+  if (!ibid) return;
+  const oc = getOwnedCard(uid);
+  const c = getChar(oc.charId);
+  const ib = getShopInabikari(ibid);
+  if (!oc || !c || !ib) return;
+
+  const baseVal = c[ib.stat] || 0;
+  if (baseVal >= 7) {
+    alert(`${c.name} ha già ${ib.label} al massimo (7)! Non puoi superare il limite di 7.`);
+    return;
+  }
+
+  if (oc.inabikariBoostId) {
+    const prevIb = getShopInabikari(oc.inabikariBoostId);
+    if (!confirm(`Questa carta ha già "${prevIb ? prevIb.name : oc.inabikariBoostId}". Vuoi sostituirla con "${ib.name}"? (La miglioria precedente verrà rimossa)`)) {
+      return;
+    }
+  }
+
+  const idx = (userData.ownedInabikari || []).indexOf(ibid);
+  if (idx === -1) return;
+  userData.ownedInabikari.splice(idx, 1);
+  oc.inabikariBoostId = ibid;
+  saveUserData();
+  AudioEngine.sfxGoal();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
 function getShopPassive(pid) {
   return SHOP_PASSIVES.find(p => p.id === pid);
 }
@@ -2251,6 +2380,7 @@ function buyShopPassive(pid) {
     return;
   }
   if (!userData.ownedPassives) userData.ownedPassives = [];
+  if (!userData.ownedInabikari) userData.ownedInabikari = [];
   userData.coins -= p.price;
   userData.ownedPassives.push(pid);
   saveUserData();
@@ -2397,10 +2527,10 @@ function buildBenchUnitFromUid(uid, side, bIdx) {
     elem: c.elem,
     pt: c.pt,
     maxPt: c.pt,
-    par: c.par || 0,
-    tiro: c.tiro || 0,
-    atk: c.atk,
-    def: c.def,
+    par: getEffectiveStatsForOwned(oc, c).par,
+    tiro: getEffectiveStatsForOwned(oc, c).tiro,
+    atk: getEffectiveStatsForOwned(oc, c).atk,
+    def: getEffectiveStatsForOwned(oc, c).def,
     tech: c.tech,
     extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
     frameId: oc.frameId,
@@ -2436,10 +2566,10 @@ function startMatch(mode, index) {
       elem: c.elem,
       pt: c.pt,
       maxPt: c.pt,
-      par: c.par || 0,
-      tiro: c.tiro || 0,
-      atk: c.atk,
-      def: c.def,
+      par: getEffectiveStatsForOwned(oc, c).par,
+      tiro: getEffectiveStatsForOwned(oc, c).tiro,
+      atk: getEffectiveStatsForOwned(oc, c).atk,
+      def: getEffectiveStatsForOwned(oc, c).def,
       tech: c.tech,
       extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
       frameId: oc.frameId,
@@ -2690,7 +2820,7 @@ function isGkTile(r, c) {
 function getShotRowPenalty(shooter) {
   if (!shooter) return 0;
   const gkRow = shooter.side === 'usr' ? 0 : 7;
-  return Math.max(1, Math.abs(shooter.r - gkRow));
+  return Math.max(0, Math.abs(shooter.r - gkRow) - 1);
 }
 
 function isRemovedGkWingCell(r, c) {
@@ -2774,8 +2904,9 @@ function renderMatchPitch() {
       leftPenHTML += `<div class="row-pen-tag gk-row">P</div>`;
       rightPenHTML += `<div class="row-pen-tag gk-row">P</div>`;
     } else {
-      const sidePen = Math.max(1, Math.abs(r - 0));
-      const tagHTML = `<div class="row-pen-tag" title="Malus distanza per riga di tiro: -${sidePen}">-${sidePen}</div>`;
+      const sidePen = Math.max(0, Math.abs(r - 0) - 1);
+      const labelTxt = sidePen === 0 ? '0' : `-${sidePen}`;
+      const tagHTML = `<div class="row-pen-tag" title="Malus distanza per riga di tiro: ${labelTxt}">${labelTxt}</div>`;
       leftPenHTML += tagHTML;
       rightPenHTML += tagHTML;
     }
