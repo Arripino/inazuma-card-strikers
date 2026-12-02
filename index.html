@@ -759,21 +759,21 @@ function renderArtwork(charObj, isToken = false) {
 const CHARACTERS = [
   // --- BANNER 0: POOL INIZIALE (25 Carte) ---
   // Mark Evans -> Raro (R), stats alte/elevate (max 4-5)
-  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:5, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce', phase:'Parata', bonus:3, pt:20} },
+  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:5, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce (E1)', phase:'Parata', bonus:2, pt:15} },
   // Jude Sharp -> SR, stats pro (max 6)
   { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:5, atk:6, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore n°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
   // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
-  { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', bonus:1, pt:10} },
   // Malcolm Night -> Raro (R), stats alte/elevate (max 4-5)
-  { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, tiro:2, atk:3, def:4, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Falce Rotante', phase:'Difesa', bonus:3, pt:20} },
+  { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:50, tiro:2, atk:3, def:4, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Taglio roteante', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   // Comuni (C) -> misto basse (<=2) e medie (<=3)
   { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Calcio Gemello', phase:'Tiro', bonus:3, pt:20, combo:{ count:1, roles:['ATT'], sameSideOnly:true }} },
-  { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF','CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:3, def:2, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:2, pt:15} },
-  { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:3, def:1, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Danza del Vento', phase:'Dribbling', bonus:2, pt:15} },
+  { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:3, def:2, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro roteante', phase:'Tiro', bonus:1, pt:10} },
   { id:'c08', banner:0, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Stoccata Micidiale', phase:'Tiro', bonus:2, pt:15} },
   { id:'c09', banner:0, name:'Kevin Dragonfly', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:0, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Dragon Crash', phase:'Tiro', bonus:2, pt:15} },
   { id:'c10', banner:0, name:'Steve Eagle "Falco"', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Passaggio Rapido', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'c11', banner:0, name:'Thomas Feldt', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#334155', kit:'#166534', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Barriera Energetica', phase:'Parata', bonus:2, pt:15} },
+  { id:'c11', banner:0, name:'Thomas Feldt', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#334155', kit:'#166534', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Barriera Magnetica', phase:'Parata', bonus:1, pt:10} },
   { id:'c12', banner:0, name:'Johan Tassman "Talisman"', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#6b21a8', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Fantasma', phase:'Tiro', bonus:2, pt:15} },
   // Sail Bluesea "Cloak" -> ATT e CEN, Fuoco, Ninja Dribbling (Dribbling +1), stat basse non sopra al 3 (max 2-3)
   { id:'c13', banner:0, name:'Sail Bluesea "Cloak"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:1, hair:'#0f172a', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Ninja Dribbling', phase:'Dribbling', bonus:1, pt:10} },
@@ -942,7 +942,8 @@ const SHOP_INABIKARI_BOOSTS = [
   { id:'ib_tiro', name:'Boost Tiro (Inabikari Special)', stat:'tiro', label:'Tiro', desc:'Migliora permanentemente di +1 la statistica Tiro (max 7).', price:5000 },
   { id:'ib_atk', name:'Boost Dribbling (Inabikari Special)', stat:'atk', label:'Dribbling', desc:'Migliora permanentemente di +1 la statistica Dribbling (max 7).', price:5000 },
   { id:'ib_def', name:'Boost Difesa (Inabikari Special)', stat:'def', label:'Difesa', desc:'Migliora permanentemente di +1 la statistica Difesa (max 7).', price:5000 },
-  { id:'ib_par', name:'Boost Parata (Inabikari Special)', stat:'par', label:'Parata', desc:'Migliora permanentemente di +1 la statistica Parata (max 7).', price:5000 }
+  { id:'ib_par', name:'Boost Parata (Inabikari Special)', stat:'par', label:'Parata', desc:'Migliora permanentemente di +1 la statistica Parata (max 7).', price:5000 },
+  { id:'ib_pt', name:'Boost Energia (Inabikari Special)', stat:'pt', label:'PT Max', bonusPt:15, desc:'Aumenta permanentemente di +15 i PT massimi della carta.', price:5000 }
 ];
 
 const SHOP_PASSIVES = [
@@ -1544,13 +1545,19 @@ function getEffectiveStatsForOwned(ownedCard, baseChar) {
     tiro: baseChar.tiro || 0,
     atk: baseChar.atk || 0,
     def: baseChar.def || 0,
+    pt: baseChar.pt || 0,
     boostedStat: null
   };
   if (ownedCard && ownedCard.inabikariBoostId) {
     const ib = SHOP_INABIKARI_BOOSTS.find(x => x.id === ownedCard.inabikariBoostId);
-    if (ib && typeof res[ib.stat] === 'number') {
-      res[ib.stat] = Math.min(7, res[ib.stat] + 1);
-      res.boostedStat = ib.stat;
+    if (ib) {
+      if (ib.stat === 'pt' && ib.bonusPt) {
+        res.pt = (baseChar.pt || 0) + ib.bonusPt;
+        res.boostedStat = 'pt';
+      } else if (typeof res[ib.stat] === 'number') {
+        res[ib.stat] = Math.min(7, res[ib.stat] + 1);
+        res.boostedStat = ib.stat;
+      }
     }
   }
   return res;
@@ -1586,7 +1593,7 @@ function buildCardHTML(ownedOrChar, options = {}) {
     <div class="tcg-card rarity-${c.realRarity} ${frameClass}" ${pressAttrs}>
       <div class="card-top">
         <span class="badge-role role-${roleMain}">${c.roles.join('/')}</span>
-        <span style="color:${c.realRarity==='SR'?'#fbbf24':c.realRarity==='R'?'#38bdf8':'#94a3b8'};">${c.realRarity} · ${c.pt}PT</span>
+        <span style="color:${c.realRarity==='SR'?'#fbbf24':c.realRarity==='R'?'#38bdf8':'#94a3b8'};">${c.realRarity} · ${eff.pt}PT${eff.boostedStat==='pt'?'⚡':''}</span>
         <span class="badge-elem">${elemIcon(c.elem)}</span>
       </div>
       <div class="sprite-box">${renderArtwork(c, false)}</div>
@@ -2328,10 +2335,12 @@ function equipInabikariToCard(uid) {
   const ib = getShopInabikari(ibid);
   if (!oc || !c || !ib) return;
 
-  const baseVal = c[ib.stat] || 0;
-  if (baseVal >= 7) {
-    alert(`${c.name} ha già ${ib.label} al massimo (7)! Non puoi superare il limite di 7.`);
-    return;
+  if (ib.stat !== 'pt') {
+    const baseVal = c[ib.stat] || 0;
+    if (baseVal >= 7) {
+      alert(`${c.name} ha già ${ib.label} al massimo (7)! Non puoi superare il limite di 7.`);
+      return;
+    }
   }
 
   if (oc.inabikariBoostId) {
@@ -2525,8 +2534,8 @@ function buildBenchUnitFromUid(uid, side, bIdx) {
     name: c.name,
     roles: c.roles,
     elem: c.elem,
-    pt: c.pt,
-    maxPt: c.pt,
+    pt: getEffectiveStatsForOwned(oc, c).pt,
+    maxPt: getEffectiveStatsForOwned(oc, c).pt,
     par: getEffectiveStatsForOwned(oc, c).par,
     tiro: getEffectiveStatsForOwned(oc, c).tiro,
     atk: getEffectiveStatsForOwned(oc, c).atk,
@@ -2564,8 +2573,8 @@ function startMatch(mode, index) {
       name: c.name,
       roles: c.roles,
       elem: c.elem,
-      pt: c.pt,
-      maxPt: c.pt,
+      pt: getEffectiveStatsForOwned(oc, c).pt,
+      maxPt: getEffectiveStatsForOwned(oc, c).pt,
       par: getEffectiveStatsForOwned(oc, c).par,
       tiro: getEffectiveStatsForOwned(oc, c).tiro,
       atk: getEffectiveStatsForOwned(oc, c).atk,
@@ -2643,8 +2652,8 @@ function startMatch(mode, index) {
       name: c.name,
       roles: c.roles,
       elem: c.elem,
-      pt: c.pt,
-      maxPt: c.pt,
+      pt: getEffectiveStatsForOwned(oc, c).pt,
+      maxPt: getEffectiveStatsForOwned(oc, c).pt,
       par: c.par || 0,
       tiro: c.tiro || 0,
       atk: c.atk,
