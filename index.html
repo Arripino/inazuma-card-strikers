@@ -571,12 +571,12 @@
 
     <div id="shopCat-techs" class="panel hidden">
       <div class="section-title">
-        <span>⚡ Super Tecniche Riutilizzabili (60 Tecniche da +1 a +6)</span>
+        <span>⚡ Super Tecniche Riutilizzabili (da +1 a +6)</span>
         <span style="font-size:0.78rem; color:#94a3b8;">Ogni tecnica mostra il costo in PT e fa affidamento a 1 sola fase</span>
       </div>
       <div class="filter-bar">
         <button class="filter-btn active" onclick="setShopPhaseFilter('ALL', this)">Tutte le Fasi</button>
-        <button class="filter-btn" onclick="setShopPhaseFilter('Tiro', this)">🔥 Tiro</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('Tiro', this)">🔥 Tiro (incl. Catena & Lunga)</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Dribbling', this)">⚡ Dribbling</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Difesa', this)">🛡️ Difesa (incl. Blocco)</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Parata', this)">🧤 Parata</button>
@@ -846,21 +846,21 @@ const CHARACTERS = [
   // Jude Sharp -> SR, stats pro (max 6)
   { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:5, atk:6, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore n°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
   // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
-  { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', bonus:1, pt:10} },
+  { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', shotType:'chain', bonus:1, pt:15} },
   // Malcolm Night -> Raro (R), stats alte/elevate (max 4-5)
   { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:50, tiro:2, atk:3, def:4, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Taglio roteante', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   // Comuni (C) -> misto basse (<=2) e medie (<=3)
   { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Calcio Gemello', phase:'Tiro', bonus:3, pt:20, combo:{ count:1, roles:['ATT'], sameSideOnly:true }} },
   { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:3, def:2, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro roteante', phase:'Tiro', bonus:1, pt:10} },
-  { id:'c08', banner:0, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Stoccata Micidiale', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c08', banner:0, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Stoccata Micidiale', phase:'Tiro', shotType:'chain', bonus:2, pt:20} },
   { id:'c09', banner:0, name:'Kevin Dragonfly', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:0, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Dragon Crash', phase:'Tiro', bonus:2, pt:15} },
   { id:'c10', banner:0, name:'Steve Eagle "Falco"', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Passaggio Rapido', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c11', banner:0, name:'Thomas Feldt', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#334155', kit:'#166534', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Barriera Magnetica', phase:'Parata', bonus:1, pt:10} },
   { id:'c12', banner:0, name:'Johan Tassman "Talisman"', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#6b21a8', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Fantasma', phase:'Tiro', bonus:2, pt:15} },
   // Sail Bluesea "Cloak" -> ATT e CEN, Fuoco, Ninja Dribbling (Dribbling +1), stat basse non sopra al 3 (max 2-3)
   { id:'c13', banner:0, name:'Sail Bluesea "Cloak"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:1, hair:'#0f172a', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Ninja Dribbling', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'c14', banner:0, name:'Sonny Wright', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tiro Solare', phase:'Tiro', bonus:2, pt:15} },
+  { id:'c14', banner:0, name:'Sonny Wright', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tiro Solare', phase:'Tiro', shotType:'chain', bonus:2, pt:20} },
   { id:'c15', banner:0, name:'Mickey Way', roles:['POR'], elem:'Albero', rarity:'POR_C', realRarity:'C', pt:40, par:3, tiro:0, atk:0, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata Pelosa', phase:'Parata', bonus:2, pt:15} },
   { id:'c16', banner:0, name:'Albert Green', roles:['POR'], elem:'Fuoco', rarity:'POR_C', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#15803d', kit:'#166534', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muraglia Infinita', phase:'Parata', bonus:3, pt:20, reqDefRow:2} },
   { id:'c17', banner:0, name:'Peter Drent', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Terremoto', phase:'Difesa', bonus:2, pt:15} },
@@ -880,7 +880,7 @@ const CHARACTERS = [
   { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:60, tiro:5, atk:4, def:5, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:3, pt:20} },
   // R -> stats alte (<=4) ed elevate (<=5)
   { id:'b03', banner:1, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:5, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:20} },
-  { id:'b04', banner:1, name:'Xavier Foster "Xene"', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:20} },
+  { id:'b04', banner:1, name:'Xavier Foster "Xene"', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', shotType:'long', bonus:3, pt:30} },
   { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scudo di Forza', phase:'Parata', bonus:3, pt:20} },
   // C -> misto basse (<=2) e medie (<=3)
   { id:'b06', banner:1, name:'Caleb Stonewall', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Finta Tagliente', phase:'Dribbling', bonus:2, pt:15} },
@@ -902,7 +902,7 @@ const CHARACTERS = [
   { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Spada di Odino', phase:'Tiro', bonus:2, pt:15} },
   { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:15} },
-  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', bonus:2, pt:15} },
+  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', shotType:'long', bonus:2, pt:25} },
   { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
   { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano Suprema X', phase:'Parata', bonus:2, pt:15} },
   { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:15} },
@@ -911,7 +911,7 @@ const CHARACTERS = [
 
   // --- BANNER 2: GO & ARES: NUOVE STELLE (28 Carte nel gacha + 2 Speciali SR in Negozio) ---
   // R -> stats alte (<=4) ed elevate (<=5)
-  { id:'g03', banner:2, name:'Victor Blade GO', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Spada di Fuoco', phase:'Tiro', bonus:3, pt:20} },
+  { id:'g03', banner:2, name:'Victor Blade GO', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Spada di Fuoco', phase:'Tiro', shotType:'chain', bonus:3, pt:25} },
   { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:3, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Raggio Solare', phase:'Tiro', bonus:2, pt:15} },
   { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:4, def:0, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Drago Bianco V2', phase:'Tiro', bonus:3, pt:20} },
   // C -> misto basse (<=2) e medie (<=3)
@@ -944,8 +944,8 @@ const CHARACTERS = [
 ];
 
 const SPECIAL_CHARS_DATA = {
-  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:3, def:0, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', bonus:2, pt:25} },
-  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:4, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:25} }
+  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:3, def:0, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', shotType:'chain', bonus:2, pt:20} },
+  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:4, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:10} }
 };
 
 const SHOP_SPECIAL_CHARS = [
@@ -955,8 +955,8 @@ const SHOP_SPECIAL_CHARS = [
 
 const SHOP_TECHNIQUES = [
   { id:'t01', name:'Tiro Rapido', phase:'Tiro', bonus:1, pt:10, price:90 },
-  { id:'t02', name:'Calcio Scintilla', phase:'Tiro', bonus:1, pt:10, price:90 },
-  { id:'t03', name:'Tiro Teso', phase:'Tiro', bonus:1, pt:10, price:90 },
+  { id:'t02', name:'Calcio Scintilla', phase:'Tiro', shotType:'chain', bonus:1, pt:15, price:110 },
+  { id:'t03', name:'Tiro Teso', phase:'Tiro', shotType:'long', bonus:1, pt:20, price:130 },
   { id:'t04', name:'Finta Foglia', phase:'Dribbling', bonus:1, pt:10, price:90 },
   { id:'t05', name:'Passo Gelido', phase:'Dribbling', bonus:1, pt:10, price:90 },
   { id:'t06', name:'Scatto Leggero', phase:'Dribbling', bonus:1, pt:10, price:90 },
@@ -968,8 +968,8 @@ const SHOP_TECHNIQUES = [
   { id:'t12', name:'Pugno d’Aria', phase:'Parata', bonus:1, pt:10, price:90 },
 
   { id:'t13', name:'Tiro a Spirale', phase:'Tiro', bonus:2, pt:15, price:180 },
-  { id:'t14', name:'Bolide Cremisi', phase:'Tiro', bonus:2, pt:15, price:180 },
-  { id:'t15', name:'Lancia di Ghiaccio', phase:'Tiro', bonus:2, pt:15, price:180 },
+  { id:'t14', name:'Bolide Cremisi', phase:'Tiro', shotType:'chain', bonus:2, pt:20, price:210 },
+  { id:'t15', name:'Lancia di Ghiaccio', phase:'Tiro', shotType:'long', bonus:2, pt:25, price:240 },
   { id:'t16', name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:15, price:180 },
   { id:'t17', name:'Vortice d’Aria', phase:'Dribbling', bonus:2, pt:15, price:180 },
   { id:'t18', name:'Passo Fantasma', phase:'Dribbling', bonus:2, pt:15, price:180 },
@@ -981,8 +981,8 @@ const SHOP_TECHNIQUES = [
   { id:'t24', name:'Mano Doppio Impatto', phase:'Parata', bonus:2, pt:15, price:180 },
 
   { id:'t25', name:'Tornado di Fuoco EX', phase:'Tiro', bonus:3, pt:25, price:300 },
-  { id:'t26', name:'Tormenta Glaciale EX', phase:'Tiro', bonus:3, pt:25, price:300 },
-  { id:'t27', name:'Colpo Supersonico', phase:'Tiro', bonus:3, pt:25, price:300 },
+  { id:'t26', name:'Tormenta Glaciale EX', phase:'Tiro', shotType:'chain', bonus:3, pt:30, price:340 },
+  { id:'t27', name:'Colpo Supersonico', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:380 },
   { id:'t28', name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:25, price:300 },
   { id:'t29', name:'Danza delle Fiamme', phase:'Dribbling', bonus:3, pt:25, price:300 },
   { id:'t30', name:'Scia Stellare', phase:'Dribbling', bonus:3, pt:25, price:300 },
@@ -994,8 +994,8 @@ const SHOP_TECHNIQUES = [
   { id:'t36', name:'Mano del Colosso EX', phase:'Parata', bonus:3, pt:25, price:300 },
 
   { id:'t37', name:'Tempesta di Fuoco', phase:'Tiro', bonus:4, pt:30, price:460 },
-  { id:'t38', name:'Supernova', phase:'Tiro', bonus:4, pt:30, price:460 },
-  { id:'t39', name:'Pinguino Imperatore n°3', phase:'Tiro', bonus:4, pt:30, price:460 },
+  { id:'t38', name:'Supernova', phase:'Tiro', shotType:'chain', bonus:4, pt:35, price:510 },
+  { id:'t39', name:'Pinguino Imperatore n°3', phase:'Tiro', shotType:'long', bonus:4, pt:40, price:560 },
   { id:'t40', name:'Campo Minato', phase:'Dribbling', bonus:4, pt:30, price:460 },
   { id:'t41', name:'Teletrasporto Spaziale', phase:'Dribbling', bonus:4, pt:30, price:460 },
   { id:'t42', name:'Paesaggio Glaciale', phase:'Difesa', bonus:4, pt:30, price:460 },
@@ -1004,8 +1004,8 @@ const SHOP_TECHNIQUES = [
   { id:'t45', name:'Mano di Luce V2', phase:'Parata', bonus:4, pt:30, price:460 },
   { id:'t46', name:'Scudo di Forza Suprema', phase:'Parata', bonus:4, pt:30, price:460 },
 
-  { id:'t47', name:'Big Bang Stellare', phase:'Tiro', bonus:5, pt:40, price:650 },
-  { id:'t48', name:'Jet Stream', phase:'Tiro', bonus:5, pt:40, price:650 },
+  { id:'t47', name:'Big Bang Stellare', phase:'Tiro', shotType:'chain', bonus:5, pt:45, price:710 },
+  { id:'t48', name:'Jet Stream', phase:'Tiro', shotType:'long', bonus:5, pt:50, price:770 },
   { id:'t49', name:'Furia del Tuono', phase:'Dribbling', bonus:5, pt:40, price:650 },
   { id:'t50', name:'Passo Dimensionale', phase:'Dribbling', bonus:5, pt:40, price:650 },
   { id:'t51', name:'Tempesta d’Acciaio', phase:'Difesa', bonus:5, pt:40, price:650 },
@@ -1013,12 +1013,31 @@ const SHOP_TECHNIQUES = [
   { id:'t53', name:'Mano Dimensionale', phase:'Parata', bonus:5, pt:40, price:650 },
   { id:'t54', name:'Presa Divina', phase:'Parata', bonus:5, pt:40, price:650 },
 
-  { id:'t55', name:'Ultima Risorsa Suprema', phase:'Tiro', bonus:6, pt:50, price:900 },
-  { id:'t56', name:'Alba della Fenice', phase:'Tiro', bonus:6, pt:50, price:900 },
+  { id:'t55', name:'Ultima Risorsa Suprema', phase:'Tiro', shotType:'chain', bonus:6, pt:55, price:980 },
+  { id:'t56', name:'Alba della Fenice', phase:'Tiro', shotType:'long', bonus:6, pt:60, price:1050 },
   { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:50, price:900 },
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:50, price:900 },
   { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:55, price:900 },
-  { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:50, price:900 }
+  { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:50, price:900 },
+
+  // --- NUOVE SUPER TECNICHE AGGIUNTE IN NEGOZIO ---
+  { id:'t61', name:'Muro di Fango', phase:'Difesa', canBlock:true, bonus:2, pt:20, price:190 },
+  { id:'t62', name:'Lamine D\'oro DD', phase:'Tiro', bonus:4, pt:35, price:520, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true } },
+
+  { id:'t63', name:'Saetta Inazuma', phase:'Tiro', bonus:1, pt:10, price:95 },
+  { id:'t64', name:'Fiamma del Deserto', phase:'Tiro', shotType:'long', bonus:2, pt:25, price:245 },
+  { id:'t65', name:'Doppio Drago Reale', phase:'Tiro', shotType:'chain', bonus:3, pt:30, price:350 },
+  { id:'t66', name:'Dribbling Mirage', phase:'Dribbling', bonus:1, pt:10, price:95 },
+  { id:'t67', name:'Volo dell’Aquila', phase:'Dribbling', bonus:2, pt:15, price:185 },
+  { id:'t68', name:'Fulmine Rimbalzante', phase:'Dribbling', bonus:3, pt:25, price:310 },
+  { id:'t69', name:'Scatto Fantasma EX', phase:'Dribbling', bonus:4, pt:30, price:470 },
+  { id:'t70', name:'Contrasto di Ferro', phase:'Difesa', bonus:1, pt:10, price:95 },
+  { id:'t71', name:'Blocco Sismico', phase:'Difesa', canBlock:true, bonus:3, pt:30, price:320 },
+  { id:'t72', name:'Scudo Magmatico', phase:'Difesa', canBlock:true, bonus:4, pt:35, price:480 },
+  { id:'t73', name:'Presa del Titano', phase:'Parata', bonus:2, pt:15, price:185 },
+  { id:'t74', name:'Parata Miraggio', phase:'Parata', bonus:3, pt:25, price:310 },
+  { id:'t75', name:'Mano del Giudizio', phase:'Parata', bonus:4, pt:30, price:470 },
+  { id:'t76', name:'Cataclisma Solare', phase:'Tiro', shotType:'long', bonus:4, pt:40, price:570 }
 ];
 
 const SHOP_INABIKARI_BOOSTS = [
@@ -1633,6 +1652,7 @@ function handleOnlineMessage(data) {
     const shooter = matchState.units.find(u => u.uid === data.shooterUid);
     const blocker = matchState.units.find(u => u.uid === data.blockerUid);
     const oppGk = matchState.units.find(u => u.uid === data.gkUid);
+    if (data.shotContext) activeShotContext = data.shotContext;
     if (shooter && blocker && oppGk) {
       openBlockChoicePopup(shooter, blocker, oppGk);
     }
@@ -1857,6 +1877,8 @@ function getOwnedCard(uid) {
 function getTechPhaseDisplay(tech) {
   if (!tech) return '';
   if (tech.phase === 'Difesa' && tech.canBlock) return 'Difesa (Blocco)';
+  if (tech.phase === 'Tiro' && tech.shotType === 'long') return 'Tiro (Lunga Distanza)';
+  if (tech.phase === 'Tiro' && tech.shotType === 'chain') return 'Tiro (Catena)';
   return tech.phase;
 }
 
@@ -3827,15 +3849,124 @@ function hasBlockTechnique(unit) {
   return [unit.tech, unit.extraTech].some(t => t && t.phase === 'Difesa' && t.canBlock);
 }
 
+function getAvailableChainTechniques(unit) {
+  if (!unit) return [];
+  return [unit.tech, unit.extraTech].filter(t => t && t.phase === 'Tiro' && t.shotType === 'chain' && canUseTechWithRequirements(unit, t));
+}
+
+let activeShotContext = null;
+
 function attemptShoot() {
   const shooter = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
   if (!shooter || !shooter.hasBall) return;
   const oppSide = shooter.side === 'usr' ? 'cpu' : 'usr';
   const oppGk = matchState.units.find(u => u.side === oppSide && !u.onBench && u.roles.includes('POR'));
 
+  activeShotContext = {
+    shooterUid: shooter.uid,
+    gkUid: oppGk.uid,
+    shooterTech: null,
+    ignoreDistanceMalus: false,
+    chainUsed: false,
+    chainUnitUid: null,
+    chainTech: null,
+    chainBonusTotal: 0,
+    shotPowerPenalty: 0
+  };
+
+  // Step 1: If shooter is controlled by human player (not CPU AI), let them pick Tiro Super Technique first
+  // so Lunga Distanza / Catena / Normal shot properties apply along the entire trajectory!
+  const isCpuAiShooter = (matchState.mode !== 'local' && matchState.mode !== 'online' && shooter.side === 'cpu');
+  const shotTechs = [shooter.tech, shooter.extraTech].filter(t => t && t.phase === 'Tiro' && canUseTechWithRequirements(shooter, t));
+
+  if (isCpuAiShooter) {
+    if (shotTechs.length > 0 && Math.random() < 0.75) {
+      activeShotContext.shooterTech = shotTechs[0];
+      if (shotTechs[0].shotType === 'long') activeShotContext.ignoreDistanceMalus = true;
+    }
+    proceedAfterShooterTechChoice();
+    return;
+  }
+
+  if (shotTechs.length > 0) {
+    const basePen = getShotRowPenalty(shooter);
+    const html = `
+      <div style="text-align:center;">
+        <h3 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🔥 PREPARA IL TIRO IN PORTA!</h3>
+        <p style="font-size:0.83rem; color:#cbd5e1; margin-bottom:10px;">
+          <strong>${shooter.name}</strong> (PT: <strong>${shooter.pt}/${shooter.maxPt}</strong> · Malus distanza attuale: <strong>-${basePen}</strong>) sta per calciare verso <strong>${oppGk.name}</strong>:
+        </p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${shotTechs.map((t, idx) => {
+            const tag = t.shotType === 'long'
+              ? ' · 🌐 LUNGA DISTANZA (Annulla il malus distanza!)'
+              : (t.shotType === 'chain' ? ' · 🔗 TIRO A CATENA' : '');
+            return `
+              <button class="btn-gold" style="padding:11px;" onclick="selectInitialShotTech(${idx})">
+                ⚡ ${t.name} (+${t.bonus} Dado · -${t.pt} PT${tag})
+              </button>
+            `;
+          }).join('')}
+          <button class="btn-dark" style="padding:10px;" onclick="selectInitialShotTech(-1)">
+            ⚽ Tiro Normale (0 PT · Malus distanza -${basePen})
+          </button>
+        </div>
+      </div>
+    `;
+    openGenericModal(html);
+  } else {
+    proceedAfterShooterTechChoice();
+  }
+}
+
+function selectInitialShotTech(idx) {
+  closeGenericModal();
+  if (!activeShotContext) return;
+  const shooter = matchState.units.find(u => u.uid === activeShotContext.shooterUid);
+  const shotTechs = [shooter.tech, shooter.extraTech].filter(t => t && t.phase === 'Tiro' && canUseTechWithRequirements(shooter, t));
+  if (idx >= 0 && shotTechs[idx]) {
+    activeShotContext.shooterTech = shotTechs[idx];
+    if (shotTechs[idx].shotType === 'long') {
+      activeShotContext.ignoreDistanceMalus = true;
+    }
+  }
+  proceedAfterShooterTechChoice();
+}
+
+function proceedAfterShooterTechChoice() {
+  if (!activeShotContext) return;
+  const shooter = matchState.units.find(u => u.uid === activeShotContext.shooterUid);
+  const oppGk = matchState.units.find(u => u.uid === activeShotContext.gkUid);
+  if (!shooter || !oppGk) return;
+
   const minR = shooter.side === 'usr' ? 1 : shooter.r + 1;
   const maxR = shooter.side === 'usr' ? shooter.r - 1 : 6;
 
+  // Step 2: Check for a teammate in intermediate rows with a Chain Shot technique (`shotType === 'chain'`)
+  const chainPartner = matchState.units.find(u =>
+    u.side === shooter.side &&
+    !u.onBench &&
+    u.uid !== shooter.uid &&
+    u.koTurns === 0 &&
+    u.r >= minR &&
+    u.r <= maxR &&
+    getAvailableChainTechniques(u).length > 0
+  );
+
+  const isCpuAiShooter = (matchState.mode !== 'local' && matchState.mode !== 'online' && shooter.side === 'cpu');
+  if (chainPartner && !activeShotContext.chainChecked) {
+    activeShotContext.chainChecked = true;
+    if (isCpuAiShooter) {
+      const cTech = getAvailableChainTechniques(chainPartner)[0];
+      executeChainShotRoll(chainPartner, cTech);
+      return;
+    }
+    openChainShotPopup(shooter, chainPartner);
+    return;
+  }
+
+  // Step 3: Check for an opponent defender in intermediate rows with a Defensive Block technique
+  const oppSide = shooter.side === 'usr' ? 'cpu' : 'usr';
   const blockerWithTech = matchState.units.find(u =>
     u.side === oppSide &&
     !u.onBench &&
@@ -3854,32 +3985,101 @@ function attemptShoot() {
         type: 'ONLINE_BLOCK_PROMPT',
         shooterUid: shooter.uid,
         blockerUid: blockerWithTech.uid,
-        gkUid: oppGk.uid
+        gkUid: oppGk.uid,
+        shotContext: activeShotContext
       });
     } else {
       openBlockChoicePopup(shooter, blockerWithTech, oppGk);
     }
   } else {
-    const clashCfg = {
-      type: 'shot',
-      attacker: shooter,
-      defender: oppGk
-    };
-    if (matchState.mode === 'online') {
-      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
-    }
-    startClash(clashCfg);
+    launchFinalShotClash(shooter, oppGk);
   }
 }
 
+function openChainShotPopup(shooter, chainPartner) {
+  const cTechs = getAvailableChainTechniques(chainPartner);
+  const html = `
+    <div style="text-align:center;">
+      <h3 style="color:#38bdf8; font-weight:900; margin-bottom:6px;">🔗 TIRO A CATENA DISPONIBILE SULLA TRAIETTORIA!</h3>
+      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">
+        Il tiro di <strong>${shooter.name}</strong> sta passando accanto al compagno <strong>${chainPartner.name}</strong> (TIRO: <strong>${chainPartner.tiro}</strong> · PT: <strong>${chainPartner.pt}/${chainPartner.maxPt}</strong>)!<br/>
+        Puoi attivare una tecnica <strong>Tiro (Catena)</strong> per rilanciare un dado aggiuntivo con <strong>${chainPartner.name}</strong> e <strong>sommare</strong> la sua potenza al tiro iniziale!
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        ${cTechs.map((t, idx) => `
+          <button class="btn-gold" style="padding:11px;" onclick="resolveChainPopupChoice('${chainPartner.uid}', ${idx})">
+            🔗 Concatena con ${chainPartner.name}: ${t.name} (+${t.bonus} + TIRO ${chainPartner.tiro} + 🎲 · -${t.pt} PT)
+          </button>
+        `).join('')}
+        <button class="btn-dark" style="padding:10px;" onclick="resolveChainPopupChoice(null, -1)">
+          ➡️ Non concatenare (prosegui col tiro singolo)
+        </button>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function resolveChainPopupChoice(chainPartnerUid, techIdx) {
+  closeGenericModal();
+  if (!activeShotContext) return;
+  if (chainPartnerUid && techIdx >= 0) {
+    const partner = matchState.units.find(u => u.uid === chainPartnerUid);
+    const cTechs = getAvailableChainTechniques(partner);
+    if (partner && cTechs[techIdx]) {
+      executeChainShotRoll(partner, cTechs[techIdx]);
+      return;
+    }
+  }
+  proceedAfterShooterTechChoice();
+}
+
+function executeChainShotRoll(partner, cTech) {
+  partner.pt = Math.max(0, partner.pt - cTech.pt);
+  const chainDie = rollDie();
+  const baseTiro = getUnitPhaseBaseStat(partner, 'Tiro');
+  const addedPower = baseTiro + cTech.bonus + chainDie;
+
+  activeShotContext.chainUsed = true;
+  activeShotContext.chainUnitUid = partner.uid;
+  activeShotContext.chainTech = cTech;
+  activeShotContext.chainBonusTotal = addedPower;
+
+  AudioEngine.sfxGoal();
+  logMatch(`🔗 TIRO A CATENA! ${partner.name} devia il tiro con ${cTech.name} (-${cTech.pt} PT): TIRO ${baseTiro} + ⚡${cTech.bonus} + 🎲${chainDie} = +${addedPower} di potenza aggiunta!`);
+  proceedAfterShooterTechChoice();
+}
+
+function launchFinalShotClash(shooter, oppGk) {
+  const ctx = activeShotContext || {};
+  const clashCfg = {
+    type: 'shot',
+    attacker: shooter,
+    defender: oppGk,
+    preselectedAttackerTech: ctx.shooterTech || null,
+    ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
+    chainBonusTotal: ctx.chainBonusTotal || 0,
+    chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
+    shotPowerPenalty: ctx.shotPowerPenalty || 0
+  };
+  activeShotContext = null;
+  if (matchState.mode === 'online') {
+    sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+  }
+  startClash(clashCfg);
+}
+
 function openBlockChoicePopup(shooter, blocker, oppGk) {
-  const rowPen = getShotRowPenalty(shooter);
+  const ctx = activeShotContext || {};
+  const rowPen = ctx.ignoreDistanceMalus ? 0 : getShotRowPenalty(shooter);
   const bTech = [blocker.tech, blocker.extraTech].find(t => t && t.phase === 'Difesa' && t.canBlock);
+  const extraChainTxt = ctx.chainUsed ? ` (potenziato da Tiro a Catena +${ctx.chainBonusTotal}!)` : '';
+  const longRangeTxt = ctx.ignoreDistanceMalus ? ' · Lunga Distanza (0 malus)' : ` (malus distanza: -${rowPen})`;
   const html = `
     <div style="text-align:center;">
       <h3 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🛡️ TECNICA DI DIFESA (BLOCCO) SULLA TRAIETTORIA!</h3>
       <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">
-        Il tiro di <strong>${shooter.name}</strong> (malus distanza: <strong>-${rowPen}</strong>) sta viaggiando verso la porta, ma <strong>${blocker.name}</strong> possiede la tecnica di difesa <strong>${bTech.name} (Blocco)</strong> (+${bTech.bonus} · ${bTech.pt} PT)!
+        Il tiro di <strong>${shooter.name}</strong>${longRangeTxt}${extraChainTxt} sta viaggiando verso la porta, ma <strong>${blocker.name}</strong> possiede la tecnica di difesa <strong>${bTech.name} (Blocco)</strong> (+${bTech.bonus} · ${bTech.pt} PT)!
       </p>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button class="btn-gold" style="padding:11px;" onclick="resolveBlockPopupChoice('${shooter.uid}', '${blocker.uid}', '${oppGk.uid}', true)">
@@ -3901,13 +4101,21 @@ function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
   const oppGk = matchState.units.find(u => u.uid === gkUid);
   if (!shooter || !oppGk) return;
 
+  const ctx = activeShotContext || {};
+  activeShotContext = null;
+
   if (useBlock && blocker) {
     logMatch(`🧱 ${blocker.name} interviene in Blocco sul tiro di ${shooter.name}!`);
     const clashCfg = {
       type: 'block',
       attacker: shooter,
       defender: blocker,
-      gk: oppGk
+      gk: oppGk,
+      preselectedAttackerTech: ctx.shooterTech || null,
+      ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
+      chainBonusTotal: ctx.chainBonusTotal || 0,
+      chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
+      shotPowerPenalty: ctx.shotPowerPenalty || 0
     };
     if (matchState.mode === 'online') {
       sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
@@ -3918,7 +4126,12 @@ function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
     const clashCfg = {
       type: 'shot',
       attacker: shooter,
-      defender: oppGk
+      defender: oppGk,
+      preselectedAttackerTech: ctx.shooterTech || null,
+      ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
+      chainBonusTotal: ctx.chainBonusTotal || 0,
+      chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
+      shotPowerPenalty: ctx.shotPowerPenalty || 0
     };
     if (matchState.mode === 'online') {
       sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
@@ -3990,31 +4203,51 @@ function startClash(cfg, fromNetwork = false) {
     oppDieValue: null
   };
 
+  const hasPreselectedAtkTech = (cfg.preselectedAttackerTech !== undefined);
+  if (hasPreselectedAtkTech && cfg.preselectedAttackerTech) {
+    if (liveAttacker.side === usrUnit.side) {
+      pendingClash.usrTechChosen = cfg.preselectedAttackerTech;
+      if (cfg.preselectedAttackerTech.shotType === 'long') pendingClash.ignoreDistanceMalus = true;
+    } else {
+      pendingClash.cpuTechChosen = cfg.preselectedAttackerTech;
+      if (cfg.preselectedAttackerTech.shotType === 'long') pendingClash.ignoreDistanceMalus = true;
+    }
+  }
+
   if (!isOnline) {
-    const cpuTechs = [cpuUnit.tech, cpuUnit.extraTech].filter(t => t && t.phase === cpuPhase && cpuUnit.pt >= t.pt);
-    if (cpuTechs.length && (Math.random() < 0.65 || cfg.type === 'shot')) {
-      pendingClash.cpuTechChosen = cpuTechs[0];
+    if (!(hasPreselectedAtkTech && liveAttacker.side === cpuUnit.side)) {
+      const cpuTechs = [cpuUnit.tech, cpuUnit.extraTech].filter(t => t && t.phase === cpuPhase && cpuUnit.pt >= t.pt);
+      if (cpuTechs.length && (Math.random() < 0.65 || cfg.type === 'shot')) {
+        pendingClash.cpuTechChosen = cpuTechs[0];
+        if (cpuTechs[0].shotType === 'long') pendingClash.ignoreDistanceMalus = true;
+      }
     }
   }
 
   document.getElementById('clashTitle').textContent =
-    cfg.type === 'shot' ? '🔥 TIRO IN PORTA!' :
+    cfg.type === 'shot' ? (cfg.chainBonusTotal ? '🔗🔥 TIRO A CATENA IN PORTA!' : (pendingClash.ignoreDistanceMalus ? '🌐🔥 TIRO LUNGA DISTANZA!' : '🔥 TIRO IN PORTA!')) :
     cfg.type === 'block' ? '🧱 BLOCCO DIFENSIVO!' :
     cfg.type === 'dribble' ? '⚡ DUELLO IN DRIBBLING!' : '🛡️ CONTRASTO DIFENSIVO!';
 
   const adv = getElementAdvantage(usrUnit.elem, cpuUnit.elem);
+  const chainBadge = cfg.chainBonusTotal ? ` · <span style="color:#38bdf8;">🔗 Catena: +${cfg.chainBonusTotal}</span>` : '';
+  const longBadge = pendingClash.ignoreDistanceMalus ? ` · <span style="color:#4ade80;">🌐 Lunga Distanza (0 malus)</span>` : '';
   document.getElementById('clashSubtitle').innerHTML =
     `Fase Tua: <strong>${usrPhase}</strong> (PT: <strong>${usrUnit.pt}/${usrUnit.maxPt}</strong>) vs Avversario: <strong>${cpuPhase}</strong>` +
+    longBadge + chainBadge +
     (adv === 1 ? ' · <span style="color:#4ade80;">Vantaggio Elementale (+1 al tuo risultato!)</span>' :
      adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (+1 al risultato avversario!)</span>' : '');
 
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
 
+  const isUsrPreselectedShooter = (hasPreselectedAtkTech && liveAttacker.side === usrUnit.side);
   const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== liveAttacker.side);
-  const matchingUsrTechs = [usrUnit.tech, usrUnit.extraTech].filter(t =>
-    t && t.phase === usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(usrUnit, t)
-  );
+  const matchingUsrTechs = isUsrPreselectedShooter
+    ? []
+    : [usrUnit.tech, usrUnit.extraTech].filter(t =>
+        t && t.phase === usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(usrUnit, t)
+      );
 
   document.getElementById('clashDiceStep').classList.add('hidden');
   document.getElementById('clashResultBanner').classList.add('hidden');
@@ -4042,7 +4275,7 @@ function startClash(cfg, fromNetwork = false) {
     document.getElementById('clashTechStep').classList.add('hidden');
     if (isOnline) {
       pendingClash.myChoiceDone = true;
-      sendOnlineMsg({ type: 'ONLINE_CLASH_CHOICE', techChosen: null });
+      sendOnlineMsg({ type: 'ONLINE_CLASH_CHOICE', techChosen: pendingClash.usrTechChosen || null });
       checkOnlineBothClashChoicesReady();
     } else {
       prepareDiceStep();
@@ -4283,21 +4516,30 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
   const cpuElemBonus = adv === -1 ? 1 : 0;
 
   const extraDefWeakening = pc.shotPowerPenalty || 0;
-  const usrShotRowPen = pc.usrPhase === 'Tiro' ? (getShotRowPenalty(pc.usrUnit) + extraDefWeakening) : 0;
-  const cpuShotRowPen = pc.cpuPhase === 'Tiro' ? (getShotRowPenalty(pc.cpuUnit) + extraDefWeakening) : 0;
+  const usrLongRange = !!pc.ignoreDistanceMalus || (pc.usrTechChosen && pc.usrTechChosen.shotType === 'long');
+  const cpuLongRange = !!pc.ignoreDistanceMalus || (pc.cpuTechChosen && pc.cpuTechChosen.shotType === 'long');
+
+  const usrDistPen = (pc.usrPhase === 'Tiro' && !usrLongRange) ? getShotRowPenalty(pc.usrUnit) : 0;
+  const cpuDistPen = (pc.cpuPhase === 'Tiro' && !cpuLongRange) ? getShotRowPenalty(pc.cpuUnit) : 0;
+
+  const usrShotRowPen = pc.usrPhase === 'Tiro' ? (usrDistPen + extraDefWeakening) : 0;
+  const cpuShotRowPen = pc.cpuPhase === 'Tiro' ? (cpuDistPen + extraDefWeakening) : 0;
+
+  const usrChainBonus = (pc.usrPhase === 'Tiro' && pc.chainBonusTotal) ? pc.chainBonusTotal : 0;
+  const cpuChainBonus = (pc.cpuPhase === 'Tiro' && pc.chainBonusTotal) ? pc.chainBonusTotal : 0;
 
   const usrBase = getUnitPhaseBaseStat(pc.usrUnit, pc.usrPhase);
   const cpuBase = getUnitPhaseBaseStat(pc.cpuUnit, pc.cpuPhase);
 
-  const usrTotal = usrBase + usrDie + usrElemBonus + usrTechBonus - usrShotRowPen;
-  const cpuTotal = cpuBase + cpuDie + cpuElemBonus + cpuTechBonus - cpuShotRowPen;
+  const usrTotal = usrBase + usrDie + usrElemBonus + usrTechBonus + usrChainBonus - usrShotRowPen;
+  const cpuTotal = cpuBase + cpuDie + cpuElemBonus + cpuTechBonus + cpuChainBonus - cpuShotRowPen;
 
   document.getElementById('usrDiceBox').textContent = usrDie;
   document.getElementById('cpuDiceBox').textContent = cpuDie;
   document.getElementById('usrTotalCalc').textContent =
-    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrElemBonus ? ` + ${elemIcon(pc.usrUnit.elem)}${usrElemBonus}` : ''}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
+    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrElemBonus ? ` + ${elemIcon(pc.usrUnit.elem)}${usrElemBonus}` : ''}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrChainBonus ? ` + 🔗${usrChainBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
   document.getElementById('cpuTotalCalc').textContent =
-    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuElemBonus ? ` + ${elemIcon(pc.cpuUnit.elem)}${cpuElemBonus}` : ''}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
+    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuElemBonus ? ` + ${elemIcon(pc.cpuUnit.elem)}${cpuElemBonus}` : ''}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuChainBonus ? ` + 🔗${cpuChainBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
 
   const resBanner = document.getElementById('clashResultBanner');
   resBanner.classList.remove('hidden');
@@ -4376,12 +4618,19 @@ function finishClashModal() {
       pc.defender.koTurns = 2;
       pc.shotPowerPenalty = (pc.shotPowerPenalty || 0) + 1;
       logMatch(`💥 ${pc.defender.name} viene superato (K.O. 2 turni) ma depotenziando il tiro (-1), che prosegue verso ${pc.gk.name}!`);
-      startClash({
+      const nextShotCfg = {
         type: 'shot',
         attacker: pc.attacker,
         defender: pc.gk,
+        preselectedAttackerTech: null,
+        ignoreDistanceMalus: !!pc.ignoreDistanceMalus || !!(pc.usrTechChosen && pc.usrTechChosen.shotType === 'long') || !!(pc.cpuTechChosen && pc.cpuTechChosen.shotType === 'long'),
+        chainBonusTotal: pc.chainBonusTotal || 0,
         shotPowerPenalty: pc.shotPowerPenalty
-      });
+      };
+      if (matchState && matchState.mode === 'online') {
+        sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: nextShotCfg });
+      }
+      startClash(nextShotCfg);
       return;
     } else {
       pc.attacker.hasBall = false;
