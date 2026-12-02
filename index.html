@@ -3248,8 +3248,8 @@ function startMatch(mode, index) {
       name: c.name,
       roles: c.roles,
       elem: c.elem,
-      pt: c.pt,
-      maxPt: c.pt,
+      pt: getEffectiveStatsForOwned(oc, c).pt,
+      maxPt: getEffectiveStatsForOwned(oc, c).pt,
       par: getEffectiveStatsForOwned(oc, c).par,
       tiro: getEffectiveStatsForOwned(oc, c).tiro,
       atk: getEffectiveStatsForOwned(oc, c).atk,
@@ -3327,8 +3327,8 @@ function startMatch(mode, index) {
       name: c.name,
       roles: c.roles,
       elem: c.elem,
-      pt: getEffectiveStatsForOwned(oc, c).pt,
-      maxPt: getEffectiveStatsForOwned(oc, c).pt,
+      pt: c.pt,
+      maxPt: c.pt,
       par: c.par || 0,
       tiro: c.tiro || 0,
       atk: c.atk,
@@ -3700,7 +3700,7 @@ function handleUnitClick(uid, r, c) {
   if (!matchState) return;
   const clickedUnit = matchState.units.find(u => u.uid === uid && !u.onBench);
   const selUnit = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
-  const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
+  const isPlayerTurn = matchState.mode === 'online' ? (matchState.turn === getMyOnlineSide()) : (matchState.turn === 'usr' || matchState.mode === 'local');
 
   if (isPlayerTurn && selUnit && selUnit.side === matchState.turn && matchActionMode === 'pass') {
     const validPasses = getValidPassesForUnit(selUnit);
@@ -3729,7 +3729,7 @@ function handleUnitClick(uid, r, c) {
 
 function handleCellClick(r, c) {
   if (!matchState) return;
-  const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
+  const isPlayerTurn = matchState.mode === 'online' ? (matchState.turn === getMyOnlineSide()) : (matchState.turn === 'usr' || matchState.mode === 'local');
   if (!isPlayerTurn) return;
   const selUnit = matchState.units.find(u => u.uid === selectedUnitUid && !u.onBench);
   if (!selUnit || selUnit.side !== matchState.turn || selUnit.koTurns > 0) return;
