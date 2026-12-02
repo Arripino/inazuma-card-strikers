@@ -1569,7 +1569,7 @@ function buildCardHTML(ownedOrChar, options = {}) {
   const frameClass = isOwned && ownedOrChar.frameId ? ownedOrChar.frameId : '';
   const extraTech = isOwned && ownedOrChar.extraTechId ? getShopTech(ownedOrChar.extraTechId) : null;
   const isGK = c.roles.includes('POR') && c.roles.length === 1;
-  const eff = isOwned ? getEffectiveStatsForOwned(ownedOrChar, c) : { par: c.par || 0, tiro: c.tiro || 0, atk: c.atk || 0, def: c.def || 0, boostedStat: null };
+  const eff = isOwned ? getEffectiveStatsForOwned(ownedOrChar, c) : { par: c.par || 0, tiro: c.tiro || 0, atk: c.atk || 0, def: c.def || 0, pt: c.pt || 0, boostedStat: null };
   const ibObj = isOwned && ownedOrChar.inabikariBoostId ? SHOP_INABIKARI_BOOSTS.find(x => x.id === ownedOrChar.inabikariBoostId) : null;
 
   const statsHTML = isGK
@@ -2573,8 +2573,8 @@ function startMatch(mode, index) {
       name: c.name,
       roles: c.roles,
       elem: c.elem,
-      pt: getEffectiveStatsForOwned(oc, c).pt,
-      maxPt: getEffectiveStatsForOwned(oc, c).pt,
+      pt: c.pt,
+      maxPt: c.pt,
       par: getEffectiveStatsForOwned(oc, c).par,
       tiro: getEffectiveStatsForOwned(oc, c).tiro,
       atk: getEffectiveStatsForOwned(oc, c).atk,
