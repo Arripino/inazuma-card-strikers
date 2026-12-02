@@ -270,6 +270,7 @@
 
 <nav class="navbar" id="mainNav">
   <button class="nav-tab active" data-tab="arena" onclick="switchTab('arena')">⚽ Arena & Modalità</button>
+  <button class="nav-tab" data-tab="online" onclick="switchTab('online')">🌐 Online PvP</button>
   <button class="nav-tab" data-tab="team" onclick="switchTab('team')">📋 Squadre & Collezione</button>
   <button class="nav-tab" data-tab="gacha" onclick="switchTab('gacha')">🎰 Gacha Banner</button>
   <button class="nav-tab" data-tab="shop" onclick="switchTab('shop')">🛒 Negozio</button>
@@ -337,12 +338,22 @@
         <div id="bossList" class="grid-2"></div>
       </div>
 
-      <div class="panel">
-        <div class="section-title"><span>🤝 Sfida Locale 1v1 (Stesso Dispositivo)</span></div>
-        <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:10px;">
-          Gioca contro un amico sullo stesso schermo con alternanza 1 mossa a testa!
-        </p>
-        <button class="btn-dark" onclick="startMatch('local', 0)">👥 Avvia 1v1 Locale</button>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="section-title"><span>🌐 Sfida Online 1v1 (Stanza con Codice)</span><span class="pill" style="color:#4ade80;">PvP</span></div>
+          <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:10px;">
+            Crea una stanza con codice da inviare a un amico oppure unisciti con codice, scegli la tua squadra e lancia ciascuno il proprio dado!
+          </p>
+          <button class="btn-primary" style="width:100%;" onclick="switchTab('online')">🌐 Apri Lobby Online</button>
+        </div>
+
+        <div class="panel">
+          <div class="section-title"><span>🤝 Sfida Locale 1v1 (Stesso Dispositivo)</span></div>
+          <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:10px;">
+            Gioca contro un amico sullo stesso schermo con alternanza 1 mossa a testa!
+          </p>
+          <button class="btn-dark" style="width:100%;" onclick="startMatch('local', 0)">👥 Avvia 1v1 Locale</button>
+        </div>
       </div>
     </div>
 
@@ -385,6 +396,77 @@
           </div>
 
           <div id="matchLog" class="log-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-online" class="hidden">
+    <div class="panel">
+      <div class="section-title">
+        <span>🌐 Multigiocatore Online — Stanza Privata</span>
+        <span id="onlineConnBadge" class="pill" style="color:#94a3b8;">⚪ Non connesso</span>
+      </div>
+      <p style="font-size:0.83rem; color:#cbd5e1; margin-bottom:14px;">
+        Crea una stanza per generare un <strong>Codice Stanza</strong> da condividere con il tuo avversario, oppure inserisci il codice ricevuto per unirti. Quando entrambi siete nella stanza, ciascuno sceglie la propria squadra e si scende in campo!
+      </p>
+
+      <div id="onlineEntryGrid" class="grid-2">
+        <div style="background:#0f172a; border:1px solid rgba(56,189,248,0.35); border-radius:14px; padding:14px;">
+          <div style="font-weight:900; font-size:0.95rem; color:#38bdf8; margin-bottom:6px;">🏠 Crea una Nuova Stanza</div>
+          <p style="font-size:0.78rem; color:#94a3b8; margin-bottom:12px;">
+            Genera un codice stanza univoco da inviare all'altro giocatore.
+          </p>
+          <button id="btnCreateOnlineRoom" class="btn-gold" style="width:100%; padding:11px;" onclick="createOnlineRoom()">✨ Crea Stanza</button>
+        </div>
+
+        <div style="background:#0f172a; border:1px solid rgba(16,185,129,0.35); border-radius:14px; padding:14px;">
+          <div style="font-weight:900; font-size:0.95rem; color:#4ade80; margin-bottom:6px;">🔑 Unisciti a una Stanza</div>
+          <p style="font-size:0.78rem; color:#94a3b8; margin-bottom:8px;">
+            Inserisci il codice stanza ricevuto dall'host:
+          </p>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="joinRoomCodeInput" placeholder="ES. IE-4829" style="text-transform:uppercase; font-weight:800; letter-spacing:1px;" />
+            <button id="btnJoinOnlineRoom" class="btn-green" style="padding:10px 16px; white-space:nowrap;" onclick="joinOnlineRoom()">➡️ Unisciti</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="onlineRoomLobbyBox" class="hidden" style="margin-top:14px; background:linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.98)); border:2px solid #38bdf8; border-radius:16px; padding:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <div style="font-size:0.75rem; color:#94a3b8; font-weight:800;">CODICE STANZA (Condividilo con l'avversario):</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:3px;">
+              <span id="displayRoomCode" style="font-size:1.45rem; font-weight:900; letter-spacing:2px; color:#fbbf24; background:#090d16; padding:4px 12px; border-radius:10px; border:1px solid rgba(251,191,36,0.45);">-</span>
+              <button class="btn-dark" onclick="copyOnlineRoomCode()">📋 Copia</button>
+            </div>
+          </div>
+          <button class="btn-danger" onclick="leaveOnlineRoom()">🚪 Esci dalla Stanza</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div style="background:#090d16; border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:12px;">
+            <div style="font-size:0.75rem; color:#38bdf8; font-weight:900; margin-bottom:4px;">👤 TU (Giocatore Locale)</div>
+            <div id="onlineMyName" style="font-weight:800; font-size:0.9rem; margin-bottom:8px;">-</div>
+            <div style="font-size:0.76rem; color:#cbd5e1; margin-bottom:4px;">Scegli la tua Squadra per la partita:</div>
+            <select id="onlineMySlotSelect" onchange="onOnlineSelectTeamSlot(this.value)" style="margin-bottom:8px;"></select>
+            <div id="onlineMyTeamSummary" style="font-size:0.75rem; color:#94a3b8; margin-bottom:8px;"></div>
+            <button id="btnOnlineReady" class="btn-green" style="width:100%; padding:10px;" onclick="toggleOnlineReady()">✅ Conferma Squadra & Pronto</button>
+          </div>
+
+          <div style="background:#090d16; border:1px solid rgba(244,63,94,0.4); border-radius:12px; padding:12px;">
+            <div style="font-size:0.75rem; color:#f43f5e; font-weight:900; margin-bottom:4px;">🆚 AVVERSARIO</div>
+            <div id="onlineOppName" style="font-weight:800; font-size:0.9rem; margin-bottom:8px; color:#94a3b8;">In attesa di un giocatore...</div>
+            <div id="onlineOppTeamInfo" style="font-size:0.78rem; color:#cbd5e1; margin-bottom:8px;">Nessuna squadra ancora selezionata</div>
+            <div id="onlineOppReadyBadge" class="pill" style="display:inline-flex; color:#94a3b8;">⏳ In attesa</div>
+          </div>
+        </div>
+
+        <div id="onlineStartBar" style="text-align:center;">
+          <div id="onlineLobbyStatusMsg" style="font-size:0.84rem; color:#fde68a; font-weight:800; margin-bottom:8px;">
+            Condividi il codice stanza con l'altro giocatore...
+          </div>
+          <button id="btnStartOnlineMatch" class="btn-gold hidden" style="width:100%; font-size:1rem; padding:13px;" onclick="hostStartOnlineMatch()">⚡ AVVIA PARTITA ONLINE!</button>
         </div>
       </div>
     </div>
@@ -575,6 +657,7 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const AudioEngine = {
   ctx: null,
@@ -1003,6 +1086,587 @@ const BOSS_TEAMS = [
   { name:'BOSS FINALE: Dream Team SR', rewardCoins:650, rewardTickets:6, ids:['g08','g06','c02','g03','b01'] }
 ];
 
+
+/* ==================== ONLINE PvP ROOM & DUAL-DICE ENGINE ==================== */
+const PEER_PREFIX = 'ie-cs-room-2026-';
+let onlineState = {
+  peer: null,
+  conn: null,
+  role: null, // 'host' | 'guest'
+  roomCode: null,
+  connected: false,
+  myReady: false,
+  oppReady: false,
+  oppEmail: null,
+  oppRosterPayload: null
+};
+
+function generateRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = 'IE-';
+  for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function buildMyOnlineRosterPayload() {
+  const slotIdx = userData.activeSlot || 0;
+  const slot = userData.slots[slotIdx];
+  const posDefs = defaultFormationPositions(slot.formation);
+  const starters = slot.starters.map((uid, idx) => {
+    if (!uid) return null;
+    const oc = getOwnedCard(uid);
+    const c = getChar(oc.charId);
+    const eff = getEffectiveStatsForOwned(oc, c);
+    return {
+      charId: c.id,
+      name: c.name,
+      roles: c.roles,
+      elem: c.elem,
+      pt: eff.pt,
+      maxPt: eff.pt,
+      par: eff.par,
+      tiro: eff.tiro,
+      atk: eff.atk,
+      def: eff.def,
+      tech: c.tech,
+      extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
+      ownedPassiveId: oc.ownedPassiveId || null,
+      frameId: oc.frameId || null,
+      r: posDefs[idx].r,
+      c: posDefs[idx].c
+    };
+  }).filter(Boolean);
+
+  const bench = (slot.bench || []).slice(0, 2).map(uid => {
+    if (!uid) return null;
+    const oc = getOwnedCard(uid);
+    const c = getChar(oc.charId);
+    const eff = getEffectiveStatsForOwned(oc, c);
+    return {
+      charId: c.id,
+      name: c.name,
+      roles: c.roles,
+      elem: c.elem,
+      pt: eff.pt,
+      maxPt: eff.pt,
+      par: eff.par,
+      tiro: eff.tiro,
+      atk: eff.atk,
+      def: eff.def,
+      tech: c.tech,
+      extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
+      ownedPassiveId: oc.ownedPassiveId || null,
+      frameId: oc.frameId || null
+    };
+  }).filter(Boolean);
+
+  return {
+    email: userData.email,
+    teamName: slot.name,
+    formation: slot.formation,
+    starters,
+    bench
+  };
+}
+
+function sendOnlineMsg(msg) {
+  if (onlineState.conn && onlineState.conn.open) {
+    onlineState.conn.send(msg);
+  }
+}
+
+function createOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('Libreria PeerJS non caricata. Controlla la connessione internet e riprova.');
+    return;
+  }
+  cleanupOnlinePeer();
+  const codeStr = generateRoomCode();
+  onlineState.role = 'host';
+  onlineState.roomCode = codeStr;
+  onlineState.myReady = false;
+  onlineState.oppReady = false;
+  onlineState.oppEmail = null;
+  onlineState.oppRosterPayload = null;
+
+  document.getElementById('onlineConnBadge').innerHTML = '🟡 Creazione stanza...';
+  document.getElementById('onlineConnBadge').style.color = '#fbbf24';
+
+  const peer = new Peer(PEER_PREFIX + codeStr);
+  onlineState.peer = peer;
+
+  peer.on('open', () => {
+    document.getElementById('onlineConnBadge').innerHTML = '🟢 Stanza Attiva (In attesa)';
+    document.getElementById('onlineConnBadge').style.color = '#4ade80';
+    document.getElementById('onlineEntryGrid').classList.add('hidden');
+    document.getElementById('onlineRoomLobbyBox').classList.remove('hidden');
+    document.getElementById('displayRoomCode').textContent = codeStr;
+    renderOnlineLobby();
+  });
+
+  peer.on('connection', (conn) => {
+    if (onlineState.conn && onlineState.conn.open) {
+      conn.close();
+      return;
+    }
+    onlineState.conn = conn;
+    setupOnlineConnection(conn);
+  });
+
+  peer.on('error', (err) => {
+    alert('Errore connessione stanza online: ' + (err.type || err.message));
+    leaveOnlineRoom();
+  });
+}
+
+function joinOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('Libreria PeerJS non caricata. Controlla la connessione internet e riprova.');
+    return;
+  }
+  const rawCode = (document.getElementById('joinRoomCodeInput').value || '').trim().toUpperCase();
+  if (!rawCode) {
+    alert('Inserisci il codice della stanza!');
+    return;
+  }
+  const codeStr = rawCode.startsWith('IE-') ? rawCode : ('IE-' + rawCode);
+  cleanupOnlinePeer();
+  onlineState.role = 'guest';
+  onlineState.roomCode = codeStr;
+  onlineState.myReady = false;
+  onlineState.oppReady = false;
+  onlineState.oppEmail = null;
+  onlineState.oppRosterPayload = null;
+
+  document.getElementById('onlineConnBadge').innerHTML = '🟡 Connessione alla stanza...';
+  document.getElementById('onlineConnBadge').style.color = '#fbbf24';
+
+  const peer = new Peer();
+  onlineState.peer = peer;
+
+  peer.on('open', () => {
+    const conn = peer.connect(PEER_PREFIX + codeStr, { reliable: true });
+    onlineState.conn = conn;
+    setupOnlineConnection(conn);
+  });
+
+  peer.on('error', (err) => {
+    alert('Impossibile trovare la stanza "' + codeStr + '". Verifica il codice e riprova.');
+    leaveOnlineRoom();
+  });
+}
+
+function setupOnlineConnection(conn) {
+  conn.on('open', () => {
+    onlineState.connected = true;
+    document.getElementById('onlineConnBadge').innerHTML = '🟢 Connesso in Stanza';
+    document.getElementById('onlineConnBadge').style.color = '#4ade80';
+    document.getElementById('onlineEntryGrid').classList.add('hidden');
+    document.getElementById('onlineRoomLobbyBox').classList.remove('hidden');
+    document.getElementById('displayRoomCode').textContent = onlineState.roomCode;
+    AudioEngine.sfxGoal();
+    sendOnlineMsg({
+      type: 'HELLO_LOBBY',
+      email: userData.email,
+      ready: onlineState.myReady,
+      roster: buildMyOnlineRosterPayload()
+    });
+    renderOnlineLobby();
+  });
+
+  conn.on('data', (data) => {
+    handleOnlineMessage(data);
+  });
+
+  conn.on('close', () => {
+    if (matchState && matchState.mode === 'online') {
+      alert('L’avversario si è disconnesso dalla partita online.');
+      matchState = null;
+      pendingClash = null;
+      document.getElementById('clashOverlay').classList.add('hidden');
+      document.getElementById('matchScreen').classList.add('hidden');
+      document.getElementById('arenaLobby').classList.remove('hidden');
+    }
+    onlineState.connected = false;
+    onlineState.oppReady = false;
+    onlineState.oppEmail = null;
+    onlineState.oppRosterPayload = null;
+    renderOnlineLobby();
+  });
+}
+
+function cleanupOnlinePeer() {
+  if (onlineState.conn) { try { onlineState.conn.close(); } catch(e){} onlineState.conn = null; }
+  if (onlineState.peer) { try { onlineState.peer.destroy(); } catch(e){} onlineState.peer = null; }
+  onlineState.connected = false;
+}
+
+function leaveOnlineRoom() {
+  cleanupOnlinePeer();
+  onlineState.role = null;
+  onlineState.roomCode = null;
+  onlineState.myReady = false;
+  onlineState.oppReady = false;
+  onlineState.oppEmail = null;
+  onlineState.oppRosterPayload = null;
+  document.getElementById('onlineConnBadge').innerHTML = '⚪ Non connesso';
+  document.getElementById('onlineConnBadge').style.color = '#94a3b8';
+  document.getElementById('onlineRoomLobbyBox').classList.add('hidden');
+  document.getElementById('onlineEntryGrid').classList.remove('hidden');
+}
+
+function copyOnlineRoomCode() {
+  if (!onlineState.roomCode) return;
+  navigator.clipboard?.writeText(onlineState.roomCode).then(() => {
+    alert('Codice stanza copiato: ' + onlineState.roomCode);
+  }).catch(() => {
+    alert('Codice stanza: ' + onlineState.roomCode);
+  });
+}
+
+function onOnlineSelectTeamSlot(idx) {
+  userData.activeSlot = parseInt(idx, 10);
+  onlineState.myReady = false;
+  saveUserData();
+  renderOnlineLobby();
+  if (onlineState.connected) {
+    sendOnlineMsg({
+      type: 'LOBBY_UPDATE',
+      email: userData.email,
+      ready: false,
+      roster: buildMyOnlineRosterPayload()
+    });
+  }
+}
+
+function toggleOnlineReady() {
+  const slot = userData.slots[userData.activeSlot];
+  if (slot.starters.filter(Boolean).length < 5) {
+    alert('Devi schierare 5 titolari nello slot selezionato prima di confermare!');
+    return;
+  }
+  onlineState.myReady = !onlineState.myReady;
+  AudioEngine.sfxClick();
+  renderOnlineLobby();
+  if (onlineState.connected) {
+    sendOnlineMsg({
+      type: 'LOBBY_UPDATE',
+      email: userData.email,
+      ready: onlineState.myReady,
+      roster: buildMyOnlineRosterPayload()
+    });
+  }
+}
+
+function renderOnlineLobby() {
+  if (!userData) return;
+  const mySel = document.getElementById('onlineMySlotSelect');
+  if (mySel) {
+    mySel.innerHTML = userData.slots.map((s, idx) =>
+      `<option value="${idx}" ${idx === userData.activeSlot ? 'selected' : ''}>Slot ${idx+1}: ${s.name} (${s.formation})</option>`
+    ).join('');
+  }
+  const curSlot = userData.slots[userData.activeSlot];
+  const myNameEl = document.getElementById('onlineMyName');
+  if (myNameEl) myNameEl.textContent = userData.email + (onlineState.role === 'host' ? ' (Host)' : onlineState.role === 'guest' ? ' (Ospite)' : '');
+  const mySumEl = document.getElementById('onlineMyTeamSummary');
+  if (mySumEl) {
+    mySumEl.innerHTML = `Squadra: <strong>${curSlot.name}</strong> · Modulo <strong>${curSlot.formation}</strong> · Titolari: <strong>${curSlot.starters.filter(Boolean).length}/5</strong>`;
+  }
+  const btnReady = document.getElementById('btnOnlineReady');
+  if (btnReady) {
+    btnReady.textContent = onlineState.myReady ? '✅ Pronto! (Clicca per annullare)' : '✅ Conferma Squadra & Pronto';
+    btnReady.className = onlineState.myReady ? 'btn-primary' : 'btn-green';
+  }
+
+  const oppNameEl = document.getElementById('onlineOppName');
+  const oppInfoEl = document.getElementById('onlineOppTeamInfo');
+  const oppBadgeEl = document.getElementById('onlineOppReadyBadge');
+  if (oppNameEl && oppInfoEl && oppBadgeEl) {
+    if (!onlineState.connected) {
+      oppNameEl.textContent = 'In attesa di un giocatore...';
+      oppNameEl.style.color = '#94a3b8';
+      oppInfoEl.textContent = 'Nessun avversario ancora nella stanza';
+      oppBadgeEl.textContent = '⏳ In attesa';
+      oppBadgeEl.style.color = '#94a3b8';
+    } else {
+      oppNameEl.textContent = onlineState.oppEmail || 'Avversario Connesso';
+      oppNameEl.style.color = '#f8fafc';
+      if (onlineState.oppRosterPayload) {
+        oppInfoEl.innerHTML = `Squadra: <strong>${onlineState.oppRosterPayload.teamName}</strong> · Modulo <strong>${onlineState.oppRosterPayload.formation}</strong>`;
+      }
+      oppBadgeEl.textContent = onlineState.oppReady ? '✅ PRONTO!' : '⏳ Sta scegliendo la squadra...';
+      oppBadgeEl.style.color = onlineState.oppReady ? '#4ade80' : '#fbbf24';
+    }
+  }
+
+  const btnStart = document.getElementById('btnStartOnlineMatch');
+  const statusMsg = document.getElementById('onlineLobbyStatusMsg');
+  if (btnStart && statusMsg) {
+    if (!onlineState.connected) {
+      btnStart.classList.add('hidden');
+      statusMsg.textContent = 'Condividi il codice stanza con l’altro giocatore per farlo unire.';
+    } else if (!onlineState.myReady || !onlineState.oppReady) {
+      btnStart.classList.add('hidden');
+      statusMsg.textContent = 'Entrambi i giocatori devono scegliere la squadra e premere "Conferma Squadra & Pronto".';
+    } else {
+      if (onlineState.role === 'host') {
+        btnStart.classList.remove('hidden');
+        statusMsg.textContent = '🎉 Entrambi i giocatori sono pronti! Puoi avviare la partita online.';
+      } else {
+        btnStart.classList.add('hidden');
+        statusMsg.textContent = '🎉 Entrambi pronti! In attesa che l’host avvii la partita...';
+      }
+    }
+  }
+}
+
+/* Perspective helpers for Online PvP:
+   Host's team is stored internally as 'usr' (rows 4..7), Guest's team is stored internally as 'cpu' (mirrored to rows 0..3).
+   When rendering or interacting on the Guest's screen, rows are mirrored (7 - r) so the Guest ALSO sees their own team at the bottom attacking upwards! */
+function isOnlineGuestPerspective() {
+  return matchState && matchState.mode === 'online' && onlineState.role === 'guest';
+}
+function getMyOnlineSide() {
+  if (!matchState || matchState.mode !== 'online') return 'usr';
+  return onlineState.role === 'guest' ? 'cpu' : 'usr';
+}
+function toDisplayRow(internalR) {
+  return isOnlineGuestPerspective() ? (7 - internalR) : internalR;
+}
+function toInternalRow(displayR) {
+  return isOnlineGuestPerspective() ? (7 - displayR) : displayR;
+}
+
+function hostStartOnlineMatch() {
+  if (onlineState.role !== 'host' || !onlineState.connected || !onlineState.myReady || !onlineState.oppReady) return;
+  const hostRoster = buildMyOnlineRosterPayload();
+  const guestRoster = onlineState.oppRosterPayload;
+  if (!hostRoster || !guestRoster) return;
+
+  const units = [];
+  hostRoster.starters.forEach((st, idx) => {
+    units.push({
+      uid: 'h_st_' + idx,
+      side: 'usr',
+      charId: st.charId,
+      name: st.name,
+      roles: st.roles,
+      elem: st.elem,
+      pt: st.pt,
+      maxPt: st.maxPt,
+      par: st.par,
+      tiro: st.tiro,
+      atk: st.atk,
+      def: st.def,
+      tech: st.tech,
+      extraTech: st.extraTech,
+      ownedPassiveId: st.ownedPassiveId,
+      frameId: st.frameId,
+      r: st.r,
+      c: st.c,
+      hasBall: idx === 4,
+      koTurns: 0,
+      onBench: false
+    });
+  });
+  hostRoster.bench.forEach((bn, bIdx) => {
+    units.push({
+      uid: 'h_bn_' + bIdx,
+      side: 'usr',
+      charId: bn.charId,
+      name: bn.name,
+      roles: bn.roles,
+      elem: bn.elem,
+      pt: bn.pt,
+      maxPt: bn.maxPt,
+      par: bn.par,
+      tiro: bn.tiro,
+      atk: bn.atk,
+      def: bn.def,
+      tech: bn.tech,
+      extraTech: bn.extraTech,
+      ownedPassiveId: bn.ownedPassiveId,
+      frameId: bn.frameId,
+      r: -1,
+      c: -1,
+      hasBall: false,
+      koTurns: 0,
+      benchIndex: bIdx,
+      onBench: true
+    });
+  });
+
+  guestRoster.starters.forEach((st, idx) => {
+    units.push({
+      uid: 'g_st_' + idx,
+      side: 'cpu',
+      charId: st.charId,
+      name: st.name,
+      roles: st.roles,
+      elem: st.elem,
+      pt: st.pt,
+      maxPt: st.maxPt,
+      par: st.par,
+      tiro: st.tiro,
+      atk: st.atk,
+      def: st.def,
+      tech: st.tech,
+      extraTech: st.extraTech,
+      ownedPassiveId: st.ownedPassiveId,
+      frameId: st.frameId,
+      r: 7 - st.r,
+      c: st.c,
+      hasBall: false,
+      koTurns: 0,
+      onBench: false
+    });
+  });
+  guestRoster.bench.forEach((bn, bIdx) => {
+    units.push({
+      uid: 'g_bn_' + bIdx,
+      side: 'cpu',
+      charId: bn.charId,
+      name: bn.name,
+      roles: bn.roles,
+      elem: bn.elem,
+      pt: bn.pt,
+      maxPt: bn.maxPt,
+      par: bn.par,
+      tiro: bn.tiro,
+      atk: bn.atk,
+      def: bn.def,
+      tech: bn.tech,
+      extraTech: bn.extraTech,
+      ownedPassiveId: bn.ownedPassiveId,
+      frameId: bn.frameId,
+      r: -1,
+      c: -1,
+      hasBall: false,
+      koTurns: 0,
+      benchIndex: bIdx,
+      onBench: true
+    });
+  });
+
+  matchState = {
+    mode: 'online',
+    title: `🌐 Online PvP (${onlineState.roomCode})`,
+    rewardCoins: 200,
+    rewardTickets: 2,
+    aiLevel: 0,
+    turn: 'usr',
+    moveCount: 1,
+    scoreUsr: 0,
+    scoreCpu: 0,
+    tutorialStep: 0,
+    units,
+    logs: [`🌐 Sfida Online avviata nella stanza ${onlineState.roomCode}! Ogni giocatore lancia il proprio dado negli scontri!`]
+  };
+
+  sendOnlineMsg({
+    type: 'START_ONLINE_MATCH',
+    matchState
+  });
+
+  enterOnlineMatchScreen();
+}
+
+function enterOnlineMatchScreen() {
+  const mySide = getMyOnlineSide();
+  const ballHolder = matchState.units.find(u => u.side === mySide && !u.onBench && u.hasBall && u.koTurns === 0)
+                  || matchState.units.find(u => u.side === mySide && !u.onBench && u.koTurns === 0);
+  selectedUnitUid = ballHolder ? ballHolder.uid : null;
+  matchActionMode = 'move';
+
+  // Switch active visual view to arena matchScreen
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'arena'));
+  ['arena','online','team','gacha','shop'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.toggle('hidden', t !== 'arena');
+  });
+  document.getElementById('arenaLobby').classList.add('hidden');
+  document.getElementById('matchScreen').classList.remove('hidden');
+  renderMatchPitch();
+}
+
+function syncOnlineStateToPeer() {
+  if (matchState && matchState.mode === 'online' && onlineState.connected) {
+    sendOnlineMsg({
+      type: 'SYNC_MATCH_STATE',
+      matchState
+    });
+  }
+}
+
+function handleOnlineMessage(data) {
+  if (!data || !data.type) return;
+
+  if (data.type === 'HELLO_LOBBY' || data.type === 'LOBBY_UPDATE') {
+    onlineState.oppEmail = data.email;
+    onlineState.oppReady = !!data.ready;
+    onlineState.oppRosterPayload = data.roster || null;
+    if (data.type === 'HELLO_LOBBY') {
+      sendOnlineMsg({
+        type: 'LOBBY_UPDATE',
+        email: userData.email,
+        ready: onlineState.myReady,
+        roster: buildMyOnlineRosterPayload()
+      });
+    }
+    renderOnlineLobby();
+  } else if (data.type === 'START_ONLINE_MATCH') {
+    matchState = data.matchState;
+    AudioEngine.sfxGoal();
+    enterOnlineMatchScreen();
+  } else if (data.type === 'SYNC_MATCH_STATE') {
+    matchState = data.matchState;
+    const mySide = getMyOnlineSide();
+    if (matchState.turn === mySide) {
+      const holder = matchState.units.find(u => u.side === mySide && !u.onBench && u.hasBall && u.koTurns === 0)
+                  || matchState.units.find(u => u.side === mySide && !u.onBench && u.koTurns === 0);
+      if (holder) selectedUnitUid = holder.uid;
+    }
+    renderMatchPitch();
+  } else if (data.type === 'ONLINE_BLOCK_PROMPT') {
+    // Defender receives prompt to choose whether to block with their defender
+    const shooter = matchState.units.find(u => u.uid === data.shooterUid);
+    const blocker = matchState.units.find(u => u.uid === data.blockerUid);
+    const oppGk = matchState.units.find(u => u.uid === data.gkUid);
+    if (shooter && blocker && oppGk) {
+      openBlockChoicePopup(shooter, blocker, oppGk);
+    }
+  } else if (data.type === 'ONLINE_START_CLASH') {
+    startClash(data.cfg, true);
+  } else if (data.type === 'ONLINE_CLASH_CHOICE') {
+    if (!pendingClash) return;
+    pendingClash.oppChoiceReceived = true;
+    pendingClash.oppTechChosen = data.techChosen || null;
+    checkOnlineBothClashChoicesReady();
+  } else if (data.type === 'ONLINE_DICE_ROLLED') {
+    if (!pendingClash) return;
+    pendingClash.oppDieReceived = true;
+    pendingClash.oppDieValue = data.dieValue;
+    document.getElementById('cpuDiceBox').textContent = data.dieValue;
+    checkOnlineBothDiceReady();
+  } else if (data.type === 'ONLINE_GOAL_ENDED') {
+    matchState = data.matchState;
+    document.getElementById('clashOverlay').classList.add('hidden');
+    pendingClash = null;
+    endMatchVictory(data.winnerSide === getMyOnlineSide());
+  } else if (data.type === 'ONLINE_TURN_LIMIT_ENDED') {
+    matchState = data.matchState;
+    document.getElementById('clashOverlay').classList.add('hidden');
+    pendingClash = null;
+    endMatchByTurnLimit();
+  } else if (data.type === 'ONLINE_FORFEIT') {
+    alert('L’avversario si è ritirato! Hai vinto la partita online!');
+    if (matchState) {
+      endMatchVictory(true);
+    }
+  }
+}
+
 let currentEmail = null;
 let userData = null;
 let selectedBannerIdx = 0;
@@ -1210,8 +1874,9 @@ function updateTopBar() {
 function switchTab(tab) {
   AudioEngine.sfxClick();
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ['arena','team','gacha','shop'].forEach(t => {
-    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  ['arena','online','team','gacha','shop'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.toggle('hidden', t !== tab);
   });
   refreshAllUI();
 }
@@ -1223,6 +1888,7 @@ function refreshAllUI() {
   renderTeamAndCollection();
   renderGachaBanner();
   renderShop();
+  renderOnlineLobby();
 }
 
 /* Long-press & 2-Tap Swap helper for cards */
@@ -2191,12 +2857,14 @@ function setShopPhaseFilter(phase, btn) {
   btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderShop();
+  renderOnlineLobby();
 }
 function setShopBonusFilter(bonus, btn) {
   shopBonusFilter = bonus;
   btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderShop();
+  renderOnlineLobby();
 }
 
 function renderShop() {
@@ -2289,6 +2957,7 @@ function buyShopTech(tid) {
   saveUserData();
   AudioEngine.sfxClick();
   renderShop();
+  renderOnlineLobby();
 }
 
 function getShopInabikari(ibid) {
@@ -2325,6 +2994,7 @@ function buyShopInabikari(ibid) {
   saveUserData();
   AudioEngine.sfxGoal();
   renderShop();
+  renderOnlineLobby();
 }
 
 function equipInabikariToCard(uid) {
@@ -2395,6 +3065,7 @@ function buyShopPassive(pid) {
   saveUserData();
   AudioEngine.sfxClick();
   renderShop();
+  renderOnlineLobby();
 }
 
 function buyShopFrame(fid) {
@@ -2408,6 +3079,7 @@ function buyShopFrame(fid) {
   saveUserData();
   AudioEngine.sfxClick();
   renderShop();
+  renderOnlineLobby();
 }
 
 function openSettingsModal() {
@@ -2809,6 +3481,9 @@ function saveMatchAndExit() {
 
 function forfeitMatch() {
   if (!confirm('Vuoi davvero ritirarti dalla partita?')) return;
+  if (matchState && matchState.mode === 'online') {
+    sendOnlineMsg({ type: 'ONLINE_FORFEIT' });
+  }
   matchState = null;
   userData.savedMatch = null;
   saveUserData();
@@ -2880,10 +3555,24 @@ function renderMatchPitch() {
   document.getElementById('scoreUsr').textContent = matchState.scoreUsr;
   document.getElementById('scoreCpu').textContent = matchState.scoreCpu;
 
-  const isPlayerTurn = matchState.turn === 'usr' || matchState.mode === 'local';
-  const turnLbl = matchState.turn === 'usr'
-    ? `🟢 TOCCHETTI A TE (Turno ${matchState.moveCount}/65)`
-    : (matchState.mode === 'local' ? `🔴 TURNO GIOCATORE 2 (Turno ${matchState.moveCount}/65)` : `⏳ TURNO AVVERSARIO... (Turno ${matchState.moveCount}/65)`);
+  const mySide = getMyOnlineSide();
+  const isOnline = matchState.mode === 'online';
+  if (isOnline) {
+    const myScore = mySide === 'usr' ? matchState.scoreUsr : matchState.scoreCpu;
+    const oppScore = mySide === 'usr' ? matchState.scoreCpu : matchState.scoreUsr;
+    document.getElementById('scoreUsr').textContent = myScore;
+    document.getElementById('scoreCpu').textContent = oppScore;
+  }
+  const isPlayerTurn = isOnline
+    ? (matchState.turn === mySide)
+    : (matchState.turn === 'usr' || matchState.mode === 'local');
+  const turnLbl = isOnline
+    ? (matchState.turn === mySide
+        ? `🟢 TOCCA A TE (Turno ${matchState.moveCount}/65)`
+        : `⏳ TURNO AVVERSARIO ONLINE... (Turno ${matchState.moveCount}/65)`)
+    : (matchState.turn === 'usr'
+        ? `🟢 TOCCA A TE (Turno ${matchState.moveCount}/65)`
+        : (matchState.mode === 'local' ? `🔴 TURNO GIOCATORE 2 (Turno ${matchState.moveCount}/65)` : `⏳ TURNO AVVERSARIO... (Turno ${matchState.moveCount}/65)`));
   document.getElementById('turnIndicator').textContent = turnLbl;
 
   const tutBox = document.getElementById('tutorialBanner');
@@ -2925,20 +3614,21 @@ function renderMatchPitch() {
 
   const grid = document.getElementById('pitchGrid');
   let cellsHTML = '';
-  for (let r = 0; r < 8; r++) {
+  for (let dispR = 0; dispR < 8; dispR++) {
+    const r = toInternalRow(dispR);
     for (let c = 0; c < 3; c++) {
       if (isRemovedGkWingCell(r, c)) {
         cellsHTML += `<div style="visibility:hidden; pointer-events:none;"></div>`;
         continue;
       }
-      const isGoalCpu = (r === 0 && c === 1);
-      const isGoalUsr = (r === 7 && c === 1);
+      const isGoalOpp = (dispR === 0 && c === 1);
+      const isGoalMine = (dispR === 7 && c === 1);
       const mv = validMoves.find(m => m.r === r && m.c === c);
       const ps = validPasses.find(u => u.r === r && u.c === c);
 
       let cls = 'pitch-cell';
-      if (isGoalCpu) cls += ' goal-cpu';
-      if (isGoalUsr) cls += ' goal-usr';
+      if (isGoalOpp) cls += ' goal-cpu';
+      if (isGoalMine) cls += ' goal-usr';
       if (mv) cls += mv.isClash ? ' valid-clash' : ' valid-move';
       if (ps) cls += ' valid-pass';
 
@@ -2953,8 +3643,9 @@ function renderMatchPitch() {
           const frameCls = u.frameId || '';
           const selCls = u.uid === selectedUnitUid ? 'selected' : '';
           const koCls = u.koTurns > 0 ? 'ko' : '';
+          const isOppUnit = isOnline ? (u.side !== mySide) : (u.side === 'cpu');
           return `
-            <div class="pitch-token ${u.side==='cpu'?'cpu':''} ${frameCls} ${selCls} ${koCls}" style="${isMulti ? 'margin-bottom:2px; padding:2px 3px;' : ''}" onclick="event.stopPropagation(); handleUnitClick('${u.uid}', ${r}, ${c})">
+            <div class="pitch-token ${isOppUnit?'cpu':''} ${frameCls} ${selCls} ${koCls}" style="${isMulti ? 'margin-bottom:2px; padding:2px 3px;' : ''}" onclick="event.stopPropagation(); handleUnitClick('${u.uid}', ${r}, ${c})">
               <div class="token-top">
                 <span>${u.roles[0]}</span>
                 <span>${elemIcon(u.elem)} ${u.pt}</span>
@@ -2970,7 +3661,7 @@ function renderMatchPitch() {
 
       cellsHTML += `
         <div class="${cls}" onclick="handleCellClick(${r}, ${c})">
-          <span class="cell-coord">${isGoalCpu ? 'PORTA AVV' : isGoalUsr ? 'TUA PORTA' : `${r+1},${c+1}`}</span>
+          <span class="cell-coord">${isGoalOpp ? 'PORTA AVV' : isGoalMine ? 'TUA PORTA' : `${dispR+1},${c+1}`}</span>
           ${tokenHTML}
         </div>
       `;
@@ -3061,13 +3752,17 @@ function executePass(fromUnit, toUnit) {
   );
   if (activeOppOnTile) {
     logMatch(`⚔️ ${activeOppOnTile.name} era già nella casella di ${toUnit.name}: parte subito lo scontro Dribbling vs Difesa!`);
-    startClash({
+    const clashCfg = {
       type: 'dribble',
       attacker: toUnit,
       defender: activeOppOnTile,
       targetR: toUnit.r,
       targetC: toUnit.c
-    });
+    };
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+    }
+    startClash(clashCfg);
     return;
   }
 
@@ -3094,22 +3789,30 @@ function executeMoveOrClash(mover, targetR, targetC) {
 
   if (mover.hasBall) {
     logMatch(`⚔️ Scontro in Dribbling! ${mover.name} (con palla) sfida ${activeOpp.name} in (${targetR+1},${targetC+1})!`);
-    startClash({
+    const clashCfg = {
       type: 'dribble',
       attacker: mover,
       defender: activeOpp,
       targetR,
       targetC
-    });
+    };
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+    }
+    startClash(clashCfg);
   } else if (activeOpp.hasBall) {
     logMatch(`⚔️ Scontro sulla palla! ${mover.name} affronta ${activeOpp.name} (con palla) in (${targetR+1},${targetC+1})!`);
-    startClash({
+    const clashCfg = {
       type: 'tackle',
       attacker: activeOpp,
       defender: mover,
       targetR,
       targetC
-    });
+    };
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+    }
+    startClash(clashCfg);
   } else {
     mover.r = targetR;
     mover.c = targetC;
@@ -3144,13 +3847,28 @@ function attemptShoot() {
   );
 
   if (blockerWithTech) {
-    openBlockChoicePopup(shooter, blockerWithTech, oppGk);
+    if (matchState.mode === 'online' && blockerWithTech.side !== getMyOnlineSide()) {
+      logMatch(`⏳ In attesa della decisione di blocco di ${blockerWithTech.name}...`);
+      renderMatchPitch();
+      sendOnlineMsg({
+        type: 'ONLINE_BLOCK_PROMPT',
+        shooterUid: shooter.uid,
+        blockerUid: blockerWithTech.uid,
+        gkUid: oppGk.uid
+      });
+    } else {
+      openBlockChoicePopup(shooter, blockerWithTech, oppGk);
+    }
   } else {
-    startClash({
+    const clashCfg = {
       type: 'shot',
       attacker: shooter,
       defender: oppGk
-    });
+    };
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+    }
+    startClash(clashCfg);
   }
 }
 
@@ -3185,19 +3903,27 @@ function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
 
   if (useBlock && blocker) {
     logMatch(`🧱 ${blocker.name} interviene in Blocco sul tiro di ${shooter.name}!`);
-    startClash({
+    const clashCfg = {
       type: 'block',
       attacker: shooter,
       defender: blocker,
       gk: oppGk
-    });
+    };
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+    }
+    startClash(clashCfg);
   } else {
     logMatch(`⚡ Il tiro di ${shooter.name} prosegue direttamente contro ${oppGk.name}!`);
-    startClash({
+    const clashCfg = {
       type: 'shot',
       attacker: shooter,
       defender: oppGk
-    });
+    };
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
+    }
+    startClash(clashCfg);
   }
 }
 
@@ -3213,40 +3939,62 @@ function getElementAdvantage(atkElem, defElem) {
   return 0;
 }
 
-function startClash(cfg) {
-  const usrUnit = cfg.attacker.side === 'usr' ? cfg.attacker : cfg.defender;
-  const cpuUnit = cfg.attacker.side === 'cpu' ? cfg.attacker : cfg.defender;
+function startClash(cfg, fromNetwork = false) {
+  const isOnline = matchState && matchState.mode === 'online';
+  const mySide = getMyOnlineSide();
+  // Resolve live unit references from matchState.units so network payloads never go stale
+  const liveAttacker = matchState.units.find(u => u.uid === cfg.attacker.uid) || cfg.attacker;
+  const liveDefender = matchState.units.find(u => u.uid === cfg.defender.uid) || cfg.defender;
+  const liveGk = cfg.gk ? (matchState.units.find(u => u.uid === cfg.gk.uid) || cfg.gk) : null;
+
+  const usrUnit = isOnline
+    ? (liveAttacker.side === mySide ? liveAttacker : liveDefender)
+    : (liveAttacker.side === 'usr' ? liveAttacker : liveDefender);
+  const cpuUnit = isOnline
+    ? (liveAttacker.side !== mySide ? liveAttacker : liveDefender)
+    : (liveAttacker.side === 'cpu' ? liveAttacker : liveDefender);
 
   let usrPhase = '';
   let cpuPhase = '';
   if (cfg.type === 'shot') {
-    usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Parata';
-    cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Parata';
+    usrPhase = liveAttacker.side === usrUnit.side ? 'Tiro' : 'Parata';
+    cpuPhase = liveAttacker.side === cpuUnit.side ? 'Tiro' : 'Parata';
   } else if (cfg.type === 'block') {
-    usrPhase = cfg.attacker.side === 'usr' ? 'Tiro' : 'Difesa';
-    cpuPhase = cfg.attacker.side === 'cpu' ? 'Tiro' : 'Difesa';
+    usrPhase = liveAttacker.side === usrUnit.side ? 'Tiro' : 'Difesa';
+    cpuPhase = liveAttacker.side === cpuUnit.side ? 'Tiro' : 'Difesa';
   } else if (cfg.type === 'dribble') {
-    usrPhase = cfg.attacker.side === 'usr' ? 'Dribbling' : 'Difesa';
-    cpuPhase = cfg.attacker.side === 'cpu' ? 'Dribbling' : 'Difesa';
+    usrPhase = liveAttacker.side === usrUnit.side ? 'Dribbling' : 'Difesa';
+    cpuPhase = liveAttacker.side === cpuUnit.side ? 'Dribbling' : 'Difesa';
   } else if (cfg.type === 'tackle') {
-    usrPhase = cfg.defender.side === 'usr' ? 'Difesa' : 'Dribbling';
-    cpuPhase = cfg.defender.side === 'cpu' ? 'Difesa' : 'Dribbling';
+    usrPhase = liveDefender.side === usrUnit.side ? 'Difesa' : 'Dribbling';
+    cpuPhase = liveDefender.side === cpuUnit.side ? 'Difesa' : 'Dribbling';
   }
 
   pendingClash = {
     ...cfg,
+    attacker: liveAttacker,
+    defender: liveDefender,
+    gk: liveGk,
     usrUnit,
     cpuUnit,
     usrPhase,
     cpuPhase,
     usrTechChosen: null,
     cpuTechChosen: null,
-    diceRolled: false
+    diceRolled: false,
+    myChoiceDone: false,
+    oppChoiceReceived: false,
+    oppTechChosen: null,
+    myDieValue: null,
+    oppDieReceived: false,
+    oppDieValue: null
   };
 
-  const cpuTechs = [cpuUnit.tech, cpuUnit.extraTech].filter(t => t && t.phase === cpuPhase && cpuUnit.pt >= t.pt);
-  if (cpuTechs.length && (Math.random() < 0.65 || cfg.type === 'shot')) {
-    pendingClash.cpuTechChosen = cpuTechs[0];
+  if (!isOnline) {
+    const cpuTechs = [cpuUnit.tech, cpuUnit.extraTech].filter(t => t && t.phase === cpuPhase && cpuUnit.pt >= t.pt);
+    if (cpuTechs.length && (Math.random() < 0.65 || cfg.type === 'shot')) {
+      pendingClash.cpuTechChosen = cpuTechs[0];
+    }
   }
 
   document.getElementById('clashTitle').textContent =
@@ -3263,7 +4011,7 @@ function startClash(cfg) {
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
 
-  const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== cfg.attacker.side);
+  const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== liveAttacker.side);
   const matchingUsrTechs = [usrUnit.tech, usrUnit.extraTech].filter(t =>
     t && t.phase === usrPhase && (!isUsrBlockingShot || t.canBlock) && canUseTechWithRequirements(usrUnit, t)
   );
@@ -3292,10 +4040,40 @@ function startClash(cfg) {
     `;
   } else {
     document.getElementById('clashTechStep').classList.add('hidden');
-    prepareDiceStep();
+    if (isOnline) {
+      pendingClash.myChoiceDone = true;
+      sendOnlineMsg({ type: 'ONLINE_CLASH_CHOICE', techChosen: null });
+      checkOnlineBothClashChoicesReady();
+    } else {
+      prepareDiceStep();
+    }
   }
 
   document.getElementById('clashOverlay').classList.remove('hidden');
+}
+
+function checkOnlineBothClashChoicesReady() {
+  if (!pendingClash) return;
+  if (pendingClash.myChoiceDone && pendingClash.oppChoiceReceived) {
+    pendingClash.cpuTechChosen = pendingClash.oppTechChosen;
+    document.getElementById('clashTechStep').classList.add('hidden');
+    prepareDiceStep();
+  } else if (pendingClash.myChoiceDone) {
+    const stepBox = document.getElementById('clashTechStep');
+    stepBox.classList.remove('hidden');
+    document.getElementById('clashTechPrompt').textContent = '⏳ In attesa che l’avversario scelga la sua Super Tecnica...';
+    document.getElementById('clashTechButtons').innerHTML = '';
+  }
+}
+
+function checkOnlineBothDiceReady() {
+  if (!pendingClash) return;
+  if (pendingClash.myDieValue !== null && pendingClash.oppDieReceived) {
+    resolveClashCalculation(pendingClash.myDieValue, pendingClash.oppDieValue);
+  } else if (pendingClash.myDieValue !== null) {
+    document.getElementById('usrTotalCalc').textContent = `Hai lanciato: 🎲 ${pendingClash.myDieValue} · In attesa del dado dell'avversario...`;
+    document.getElementById('cpuDiceBox').classList.add('dice-rolling');
+  }
 }
 
 function getComboPartnersForTech(unit, tech) {
@@ -3342,6 +4120,15 @@ function selectClashTechnique(idx) {
   if (idx >= 0 && matchingUsrTechs[idx]) {
     pendingClash.usrTechChosen = matchingUsrTechs[idx];
   }
+  if (matchState && matchState.mode === 'online') {
+    pendingClash.myChoiceDone = true;
+    sendOnlineMsg({
+      type: 'ONLINE_CLASH_CHOICE',
+      techChosen: pendingClash.usrTechChosen
+    });
+    checkOnlineBothClashChoicesReady();
+    return;
+  }
   document.getElementById('clashTechStep').classList.add('hidden');
   prepareDiceStep();
 }
@@ -3375,7 +4162,7 @@ function rollDie() {
 
 function getEquippedPassiveBonus(unit, phase) {
   const oc = getOwnedCard(unit.uid);
-  const pid = oc && oc.ownedPassiveId;
+  const pid = (oc && oc.ownedPassiveId) || unit.ownedPassiveId;
   if (!pid) return 0;
   const sp = getShopPassive(pid);
   if (!sp) return 0;
@@ -3414,6 +4201,7 @@ function playerTriggerDiceRoll() {
   if (!pendingClash || pendingClash.diceRolled) return;
   pendingClash.diceRolled = true;
 
+  const isOnline = matchState && matchState.mode === 'online';
   const usrBox = document.getElementById('usrDiceBox');
   const cpuBox = document.getElementById('cpuDiceBox');
   const btnRoll = document.getElementById('btnRollPlayerDice');
@@ -3421,26 +4209,38 @@ function playerTriggerDiceRoll() {
   btnRoll.classList.add('hidden');
   usrBox.classList.remove('dice-clickable');
   usrBox.classList.add('dice-rolling');
-  cpuBox.classList.add('dice-rolling');
+  if (!isOnline) cpuBox.classList.add('dice-rolling');
 
   let ticks = 0;
   const maxTicks = Math.max(5, Math.round(10 / userData.settings.speed));
   diceAnimTimer = setInterval(() => {
     usrBox.textContent = 1 + Math.floor(Math.random() * 6);
-    cpuBox.textContent = 1 + Math.floor(Math.random() * 6);
+    if (!isOnline) cpuBox.textContent = 1 + Math.floor(Math.random() * 6);
     AudioEngine.sfxDice();
     ticks++;
     if (ticks >= maxTicks) {
       clearInterval(diceAnimTimer);
       usrBox.classList.remove('dice-rolling');
-      cpuBox.classList.remove('dice-rolling');
-      resolveClashCalculation();
+      if (!isOnline) {
+        cpuBox.classList.remove('dice-rolling');
+        resolveClashCalculation();
+      } else {
+        const myRoll = rollDie();
+        usrBox.textContent = myRoll;
+        pendingClash.myDieValue = myRoll;
+        sendOnlineMsg({
+          type: 'ONLINE_DICE_ROLLED',
+          dieValue: myRoll
+        });
+        checkOnlineBothDiceReady();
+      }
     }
   }, 65);
 }
 
-function resolveClashCalculation() {
+function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
   const pc = pendingClash;
+  document.getElementById('cpuDiceBox').classList.remove('dice-rolling');
   const adv = getElementAdvantage(pc.usrUnit.elem, pc.cpuUnit.elem);
 
   let usrTechBonus = 0;
@@ -3472,8 +4272,8 @@ function resolveClashCalculation() {
     logMatch(`⚡ ${pc.cpuUnit.name} attiva ${pc.cpuTechChosen.name} (-${pc.cpuTechChosen.pt} PT, +${cpuTechBonus})!`);
   }
 
-  let usrDie = rollDie();
-  let cpuDie = rollDie();
+  let usrDie = forcedUsrDie !== null ? forcedUsrDie : rollDie();
+  let cpuDie = forcedCpuDie !== null ? forcedCpuDie : rollDie();
   if (matchState.mode === 'tutorial' && matchState.tutorialStep <= 2 && pc.attacker.side === 'usr') {
     usrDie = 6;
     cpuDie = 1;
@@ -3503,7 +4303,11 @@ function resolveClashCalculation() {
   resBanner.classList.remove('hidden');
   document.getElementById('btnClashContinue').classList.remove('hidden');
 
-  const atkWins = (pc.attacker.side === 'usr') ? (usrTotal >= cpuTotal) : (cpuTotal > usrTotal);
+  const isOnline = matchState && matchState.mode === 'online';
+  const mySide = getMyOnlineSide();
+  const atkWins = isOnline
+    ? (pc.attacker.side === mySide ? (usrTotal >= cpuTotal) : (cpuTotal >= usrTotal))
+    : ((pc.attacker.side === 'usr') ? (usrTotal >= cpuTotal) : (cpuTotal > usrTotal));
   pc.atkWins = atkWins;
 
   if (pc.type === 'shot') {
@@ -3544,6 +4348,14 @@ function finishClashModal() {
   const pc = pendingClash;
   document.getElementById('clashOverlay').classList.add('hidden');
   pendingClash = null;
+
+  if (matchState && matchState.mode === 'online') {
+    // Only the active turn player commits the clash outcome to avoid duplicate turn advances
+    if (matchState.turn !== getMyOnlineSide()) {
+      renderMatchPitch();
+      return;
+    }
+  }
 
   if (pc.type === 'shot') {
     if (pc.atkWins) {
@@ -3608,10 +4420,19 @@ function handleGoalScored(scoringSide, scorerName) {
   if (matchState.mode === 'tutorial' && matchState.tutorialStep === 2) matchState.tutorialStep = 3;
 
   if (matchState.scoreUsr >= 3 || matchState.scoreCpu >= 3) {
+    if (matchState.mode === 'online') {
+      const winnerSide = matchState.scoreUsr >= 3 ? 'usr' : 'cpu';
+      sendOnlineMsg({ type: 'ONLINE_GOAL_ENDED', matchState, winnerSide });
+      endMatchVictory(winnerSide === getMyOnlineSide());
+      return;
+    }
     endMatchVictory(matchState.scoreUsr >= 3);
     return;
   }
   if (matchState.moveCount >= 65) {
+    if (matchState.mode === 'online') {
+      sendOnlineMsg({ type: 'ONLINE_TURN_LIMIT_ENDED', matchState });
+    }
     endMatchByTurnLimit();
     return;
   }
@@ -3640,6 +4461,13 @@ function handleGoalScored(scoringSide, scorerName) {
   matchState.turn = concedingSide;
   matchState.moveCount++;
   if (concedingSide === 'usr' && kickoffUnit) selectedUnitUid = kickoffUnit.uid;
+  if (matchState.mode === 'online') {
+    if (concedingSide === getMyOnlineSide() && kickoffUnit) selectedUnitUid = kickoffUnit.uid;
+    syncOnlineStateToPeer();
+    renderMatchPitch();
+    return;
+  }
+
   userData.savedMatch = matchState;
   saveUserData();
   renderMatchPitch();
@@ -3737,6 +4565,12 @@ function advanceTurn() {
   const holder = matchState.units.find(u => u.side === nextSide && !u.onBench && u.hasBall && u.koTurns === 0)
               || matchState.units.find(u => u.side === nextSide && !u.onBench && u.koTurns === 0);
   if (holder) selectedUnitUid = holder.uid;
+
+  if (matchState.mode === 'online') {
+    syncOnlineStateToPeer();
+    renderMatchPitch();
+    return;
+  }
 
   userData.savedMatch = matchState;
   saveUserData();
