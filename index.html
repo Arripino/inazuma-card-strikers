@@ -303,7 +303,7 @@
 
       <div class="grid-2">
         <div class="panel">
-          <div class="section-title"><span>🎓 Tutorial Guidato</span><span class="pill">+5 🎫</span></div>
+          <div class="section-title"><span>🎓 Tutorial Guidato</span><span id="tutorialRewardPill" class="pill">+5 🎫</span></div>
           <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">
             Partita dimostrativa passo-passo con vittoria e gol guidati per imparare movimento 8×3, passaggi, sostituzioni, scontri a dadi e Super Tecniche.
           </p>
@@ -895,7 +895,7 @@ const CHARACTERS = [
   { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
   { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Difesa Tagliente', phase:'Difesa', bonus:2, pt:15} },
   { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Colpo del Gigante', phase:'Difesa', canBlock:true, bonus:2, pt:20} },
-  { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR','ATT'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:3, atk:2, def:1, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
+  { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:1, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:15} },
   { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:15} },
   { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:15} },
   { id:'b21', banner:1, name:'Claude Beacons "Torch"', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Colpo Solare', phase:'Tiro', bonus:2, pt:15} },
@@ -1790,6 +1790,7 @@ function createNewProfile(email) {
     customPhotos: {},
     activeSlot: 0,
     slots,
+    tutorialClaimed: false,
     savedMatch: null,
     settings: {
       autoDice: false,
@@ -1828,6 +1829,7 @@ function handleLogin() {
     if (!userData.customPhotos) userData.customPhotos = {};
     if (!userData.ownedPassives) userData.ownedPassives = [];
   if (!userData.ownedInabikari) userData.ownedInabikari = [];
+    if (typeof userData.tutorialClaimed !== 'boolean') userData.tutorialClaimed = false;
     if (!userData.settings) userData.settings = { autoDice:false, bgmTrack:'inazuma', bgmVol:35, sfxVol:65, speed:1, packAnim:true, lang:'IT' };
   } else {
     isNew = true;
@@ -2305,6 +2307,17 @@ function renderArenaLobby() {
       `${sm.title} · Punteggio: TU ${sm.scoreUsr} - ${sm.scoreCpu} AVV · Mossa #${sm.moveCount}`;
   } else {
     banner.classList.add('hidden');
+  }
+
+  const tutPill = document.getElementById('tutorialRewardPill');
+  if (tutPill) {
+    if (userData.tutorialClaimed) {
+      tutPill.textContent = '✓ Premio già riscattato';
+      tutPill.style.color = '#94a3b8';
+    } else {
+      tutPill.textContent = '+5 🎫 · +150 🪙 (1ª Volta)';
+      tutPill.style.color = '#4ade80';
+    }
   }
 
   const sel = document.getElementById('activeSlotSelect');
@@ -3280,8 +3293,8 @@ function startMatch(mode, index) {
 
   if (mode === 'tutorial') {
     title = '🎓 Tutorial Guidato';
-    rewardCoins = 150;
-    rewardTickets = 5;
+    rewardCoins = userData.tutorialClaimed ? 0 : 150;
+    rewardTickets = userData.tutorialClaimed ? 0 : 5;
     oppIds = ['c15','c25','c10','c19','c09'];
     aiLevel = 1;
   } else if (mode === 'ladder') {
@@ -3371,19 +3384,24 @@ function startMatch(mode, index) {
   renderMatchPitch();
 }
 
+function isUnitInGoalTile(u) {
+  if (!u || u.onBench) return false;
+  return (u.side === 'usr' && u.r === 7 && u.c === 1) || (u.side === 'cpu' && u.r === 0 && u.c === 1);
+}
+
 function openMatchSubModal() {
   if (!matchState) return;
   const activeSide = matchState.turn;
-  const isPlayerTurn = activeSide === 'usr' || matchState.mode === 'local';
+  const isPlayerTurn = matchState.mode === 'online'
+    ? (activeSide === getMyOnlineSide())
+    : (activeSide === 'usr' || matchState.mode === 'local');
   if (!isPlayerTurn) return;
 
   const benchPlayers = matchState.units.filter(u => u.side === activeSide && u.onBench);
   const fieldPlayers = matchState.units.filter(u =>
     u.side === activeSide &&
     !u.onBench &&
-    !u.hasBall &&
-    !(u.r === 7 && u.c === 1) &&
-    !(u.r === 0 && u.c === 1)
+    !u.hasBall
   );
 
   if (!benchPlayers.length) {
@@ -3391,30 +3409,58 @@ function openMatchSubModal() {
     return;
   }
   if (!fieldPlayers.length) {
-    alert('Nessun giocatore sostituibile disponibile (chi ha il pallone o è in porta non può essere sostituito).');
+    alert('Nessun giocatore sostituibile disponibile (chi ha il pallone non può essere sostituito).');
     return;
   }
 
   const html = `
     <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">🔄 SOSTITUZIONE IN CAMPO (Consuma 1 Mossa)</h3>
     <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:10px;">
-      Scegli un panchinaro e un giocatore in campo senza palla da sostituire (eredita posizione e PT pieni):
+      Scegli un panchinaro e un giocatore in campo senza palla da sostituire (il Portiere può essere sostituito solo con un altro Portiere):
     </p>
     <div style="margin-bottom:10px;">
       <div style="font-size:0.78rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">1. Seleziona Panchinaro:</div>
-      <select id="subBenchSelect">
+      <select id="subBenchSelect" onchange="filterValidFieldTargetsForSub()">
         ${benchPlayers.map(bp => `<option value="${bp.uid}">${bp.name} (${bp.roles.join('/')} · ${bp.elem} · ${bp.pt} PT)</option>`).join('')}
       </select>
     </div>
     <div style="margin-bottom:14px;">
       <div style="font-size:0.78rem; font-weight:800; color:#fde047; margin-bottom:4px;">2. Seleziona Giocatore in Campo da far uscire (Senza Palla):</div>
       <select id="subFieldSelect">
-        ${fieldPlayers.map(fp => `<option value="${fp.uid}">${fp.name} (${fp.roles.join('/')} · Pos (${fp.r+1},${fp.c+1}))</option>`).join('')}
+        ${fieldPlayers.map(fp => {
+          const inGoal = isUnitInGoalTile(fp);
+          return `<option value="${fp.uid}">${fp.name} (${inGoal ? '🧤 IN PORTA · ' : ''}${fp.roles.join('/')} · Pos (${toDisplayRow(fp.r)+1},${fp.c+1}))</option>`;
+        }).join('')}
       </select>
     </div>
     <button class="btn-purple" style="width:100%; padding:12px;" onclick="executeMatchSubstitution()">🔄 CONFERMA SOSTITUZIONE</button>
   `;
   openGenericModal(html);
+  filterValidFieldTargetsForSub();
+}
+
+function filterValidFieldTargetsForSub() {
+  const benchUid = document.getElementById('subBenchSelect')?.value;
+  const fieldSel = document.getElementById('subFieldSelect');
+  if (!benchUid || !fieldSel || !matchState) return;
+  const benchUnit = matchState.units.find(u => u.uid === benchUid);
+  if (!benchUnit) return;
+
+  const benchIsPor = benchUnit.roles.includes('POR');
+  const benchCanOutfield = benchUnit.roles.some(r => r !== 'POR');
+
+  let firstValidVal = null;
+  Array.from(fieldSel.options).forEach(opt => {
+    const fu = matchState.units.find(u => u.uid === opt.value);
+    if (!fu) return;
+    const targetIsGk = isUnitInGoalTile(fu);
+    const valid = targetIsGk ? benchIsPor : benchCanOutfield;
+    opt.disabled = !valid;
+    if (valid && firstValidVal === null) firstValidVal = opt.value;
+  });
+  if (firstValidVal !== null && fieldSel.options[fieldSel.selectedIndex]?.disabled) {
+    fieldSel.value = firstValidVal;
+  }
 }
 
 function executeMatchSubstitution() {
@@ -3425,6 +3471,19 @@ function executeMatchSubstitution() {
   if (!benchUnit || !fieldUnit) return;
   if (fieldUnit.hasBall) {
     alert('Non puoi sostituire un giocatore che in questo momento ha il pallone!');
+    return;
+  }
+
+  const targetIsGk = isUnitInGoalTile(fieldUnit);
+  const benchIsPor = benchUnit.roles.includes('POR');
+  const benchCanOutfield = benchUnit.roles.some(r => r !== 'POR');
+
+  if (targetIsGk && !benchIsPor) {
+    alert(`Puoi sostituire il Portiere (${fieldUnit.name}) solo con un altro Portiere (POR)!`);
+    return;
+  }
+  if (!targetIsGk && !benchCanOutfield) {
+    alert(`Un Portiere puro (${benchUnit.name}) non può sostituire un giocatore di movimento (${fieldUnit.name})!`);
     return;
   }
 
@@ -4017,7 +4076,7 @@ function resolveChainPopupChoice(chainPartnerUid, techIdx) {
 
 function executeChainShotRoll(partner, cTech) {
   partner.pt = Math.max(0, partner.pt - cTech.pt);
-  const chainDie = rollDie();
+  const chainDie = (matchState && matchState.mode === 'tutorial') ? (partner.side === 'usr' ? 6 : 1) : rollDie();
   const baseTiro = getUnitPhaseBaseStat(partner, 'Tiro');
   const addedPower = baseTiro + cTech.bonus + chainDie;
 
@@ -4488,7 +4547,7 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
 
   let usrDie = forcedUsrDie !== null ? forcedUsrDie : rollDie();
   let cpuDie = forcedCpuDie !== null ? forcedCpuDie : rollDie();
-  if (matchState.mode === 'tutorial' && matchState.tutorialStep <= 2 && pc.attacker.side === 'usr') {
+  if (matchState.mode === 'tutorial') {
     usrDie = 6;
     cpuDie = 1;
   }
@@ -4710,6 +4769,9 @@ function handleGoalScored(scoringSide, scorerName) {
 function endMatchVictory(playerWon) {
   const coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
   const tickets = playerWon ? matchState.rewardTickets : 0;
+  if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
+    userData.tutorialClaimed = true;
+  }
   userData.coins += coins;
   userData.tickets += tickets;
   userData.savedMatch = null;
