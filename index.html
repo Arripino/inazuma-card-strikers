@@ -260,6 +260,7 @@
 <header class="topbar">
   <div class="brand">⚡ INAZUMA CARD STRIKERS</div>
   <div class="resources">
+    <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
     <span class="pill" title="Monete Negozio">🪙 <span id="resCoins">0</span></span>
     <span class="pill" style="font-size:0.75rem; color:#94a3b8;">👤 <span id="resEmail">-</span></span>
@@ -336,6 +337,17 @@
       <div class="panel">
         <div class="section-title"><span>👑 Boss & Leggende (6 Sfide SR / R)</span></div>
         <div id="bossList" class="grid-2"></div>
+      </div>
+
+      <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
+        <div class="section-title">
+          <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Partite in Ordine · Svantaggio Elementale)</span>
+          <span id="elementalProgressPill" class="pill" style="color:#38bdf8;">0/4 Completate</span>
+        </div>
+        <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
+          Affronta in ordine 4 squadre monoelemento (Vento → Montagna → Fuoco → Albero). Per partecipare devi schierare <strong>tutti i 5 titolari (e gli eventuali panchinari)</strong> dell'elemento in <strong>Svantaggio</strong> rispetto alla squadra avversaria!
+        </p>
+        <div id="elementalList" class="grid-2"></div>
       </div>
 
       <div class="grid-2">
@@ -1089,6 +1101,41 @@ const BOSS_TEAMS = [
   { name:'BOSS: Shawn Froste (Doppia Anima)', rewardCoins:420, rewardTickets:3, ids:['b09','b02','b08','b20','b07'] },
   { name:'BOSS: Axel Blaze (Fiamma Suprema)', rewardCoins:460, rewardTickets:4, ids:['c01','c22','c07','b24','b01'] },
   { name:'BOSS FINALE: Dream Team SR', rewardCoins:650, rewardTickets:6, ids:['g08','g06','c02','g03','b01'] }
+];
+
+const ELEMENTAL_CHALLENGES = [
+  {
+    name: '1. Tempesta Vento (Full Vento)',
+    oppElem: 'Vento',
+    reqPlayerElem: 'Montagna',
+    rewardCoins: 240,
+    rewardTickets: 1,
+    ids: ['g28', 'c06', 'b03', 'b28', 'b20']
+  },
+  {
+    name: '2. Fortezza Montagna (Full Montagna)',
+    oppElem: 'Montagna',
+    reqPlayerElem: 'Fuoco',
+    rewardCoins: 280,
+    rewardTickets: 1,
+    ids: ['c01', 'c22', 'b17', 'g07', 'c20']
+  },
+  {
+    name: '3. Fiamma Ardente (Full Fuoco)',
+    oppElem: 'Fuoco',
+    reqPlayerElem: 'Albero',
+    rewardCoins: 320,
+    rewardTickets: 2,
+    ids: ['b05', 'c04', 'b06', 'c14', 'b21']
+  },
+  {
+    name: '4. Foresta Millenaria (Full Albero)',
+    oppElem: 'Albero',
+    reqPlayerElem: 'Vento',
+    rewardCoins: 380,
+    rewardTickets: 3,
+    ids: ['g19', 'c21', 'b19', 'c05', 'g09']
+  }
 ];
 
 
@@ -1906,6 +1953,11 @@ function createNewProfile(email) {
     activeSlot: 0,
     slots,
     tutorialClaimed: false,
+    elementalUnlocked: 0,
+    dailyReward: {
+      weekKey: '',
+      claimedDays: []
+    },
     savedMatch: null,
     settings: {
       autoDice: false,
@@ -1945,6 +1997,10 @@ function handleLogin() {
     if (!userData.ownedPassives) userData.ownedPassives = [];
   if (!userData.ownedInabikari) userData.ownedInabikari = [];
     if (typeof userData.tutorialClaimed !== 'boolean') userData.tutorialClaimed = false;
+    if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
+    if (!userData.dailyReward || !Array.isArray(userData.dailyReward.claimedDays)) {
+      userData.dailyReward = { weekKey: '', claimedDays: [] };
+    }
     if (!userData.settings) userData.settings = { autoDice:false, bgmTrack:'inazuma', bgmVol:35, sfxVol:65, speed:1, packAnim:true, lang:'IT' };
   } else {
     isNew = true;
@@ -2000,11 +2056,132 @@ function getShopTech(techId) {
   return SHOP_TECHNIQUES.find(t => t.id === techId);
 }
 
+
+/* ==================== RICOMPENSA GIORNALIERA SETTIMANALE ==================== */
+function getCurrentWeekInfo() {
+  const now = new Date();
+  // Day of week: Monday = 0 ... Sunday = 6
+  const jsDay = now.getDay(); // 0=Sun, 1=Mon...
+  const weekDayIdx = (jsDay + 6) % 7;
+
+  // Compute Monday date of the current week as unique weekKey (YYYY-MM-DD of Monday)
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - weekDayIdx);
+  const y = monday.getFullYear();
+  const m = String(monday.getMonth() + 1).padStart(2, '0');
+  const d = String(monday.getDate()).padStart(2, '0');
+  const weekKey = `${y}-${m}-${d}`;
+  return { weekKey, weekDayIdx };
+}
+
+function ensureDailyRewardWeekSync() {
+  if (!userData) return { weekKey: '', weekDayIdx: 0 };
+  const info = getCurrentWeekInfo();
+  if (!userData.dailyReward || userData.dailyReward.weekKey !== info.weekKey) {
+    userData.dailyReward = {
+      weekKey: info.weekKey,
+      claimedDays: []
+    };
+    saveUserData();
+  }
+  return info;
+}
+
+function updateDailyRewardBadge() {
+  const btn = document.getElementById('btnDailyRewardTop');
+  if (!btn || !userData) return;
+  const { weekDayIdx } = ensureDailyRewardWeekSync();
+  const claimedToday = userData.dailyReward.claimedDays.includes(weekDayIdx);
+  if (claimedToday) {
+    btn.className = 'btn-dark';
+    btn.innerHTML = `✅ Giorno ${weekDayIdx + 1}/7`;
+  } else {
+    btn.className = 'btn-gold';
+    btn.innerHTML = `🎁 Ricompensa Giornaliera!`;
+  }
+}
+
+function openDailyRewardModal() {
+  if (!userData) return;
+  const { weekDayIdx } = ensureDailyRewardWeekSync();
+  const dayNames = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+  const claimedDays = userData.dailyReward.claimedDays || [];
+  const canClaimToday = !claimedDays.includes(weekDayIdx);
+
+  const cardsHTML = dayNames.map((dName, idx) => {
+    const isSeventh = idx === 6;
+    const rewardLabel = isSeventh ? '1 🎫 Ticket' : '100 🪙 Monete';
+    const isClaimed = claimedDays.includes(idx);
+    const isToday = idx === weekDayIdx;
+    const isMissed = idx < weekDayIdx && !isClaimed;
+
+    let borderStyle = 'border:1px solid rgba(255,255,255,0.14); background:#0f172a;';
+    let statusTxt = '🔒 Futuro';
+    let statusColor = '#94a3b8';
+
+    if (isClaimed) {
+      borderStyle = 'border:2px solid #10b981; background:rgba(16,185,129,0.14);';
+      statusTxt = '✅ Riscattata';
+      statusColor = '#4ade80';
+    } else if (isToday) {
+      borderStyle = 'border:2px solid #fbbf24; background:rgba(245,158,11,0.18); box-shadow:0 0 12px rgba(245,158,11,0.35);';
+      statusTxt = '⭐ Oggi!';
+      statusColor = '#fbbf24';
+    } else if (isMissed) {
+      borderStyle = 'border:1px solid rgba(239,68,68,0.35); background:rgba(239,68,68,0.08); opacity:0.65;';
+      statusTxt = '❌ Non riscattata';
+      statusColor = '#f87171';
+    }
+
+    return `
+      <div style="${borderStyle} border-radius:12px; padding:10px; text-align:center;">
+        <div style="font-size:0.72rem; font-weight:800; color:#94a3b8;">Giorno ${idx + 1} · ${dName}</div>
+        <div style="font-size:1.3rem; margin:4px 0;">${isSeventh ? '🎫' : '🪙'}</div>
+        <div style="font-weight:900; font-size:0.86rem; color:${isSeventh ? '#38bdf8' : '#fde047'};">${rewardLabel}</div>
+        <div style="font-size:0.72rem; font-weight:800; color:${statusColor}; margin-top:4px;">${statusTxt}</div>
+      </div>
+    `;
+  }).join('');
+
+  const html = `
+    <div style="text-align:center;">
+      <h2 style="color:#fbbf24; font-weight:900; margin-bottom:4px;">🎁 RICOMPENSA GIORNALIERA SETTIMANALE</h2>
+      <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:12px;">
+        Si riavvia ogni settimana (ogni Lunedì). Puoi riscattare solo la ricompensa del giorno attuale: <strong>100 🪙</strong> dal Giorno 1 al 6 e <strong>1 🎫</strong> il 7° giorno!
+      </p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; margin-bottom:14px;">
+        ${cardsHTML}
+      </div>
+      ${canClaimToday
+        ? `<button class="btn-gold" style="width:100%; font-size:1rem; padding:12px;" onclick="claimTodayDailyReward()">🎁 RISCATTA RICOMPENSA DI OGGI (${weekDayIdx === 6 ? '+1 🎫' : '+100 🪙'})</button>`
+        : `<button class="btn-dark" style="width:100%; padding:11px;" disabled>✅ Ricompensa di oggi già riscattata — Torna domani!</button>`}
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function claimTodayDailyReward() {
+  if (!userData) return;
+  const { weekDayIdx } = ensureDailyRewardWeekSync();
+  if (userData.dailyReward.claimedDays.includes(weekDayIdx)) return;
+
+  userData.dailyReward.claimedDays.push(weekDayIdx);
+  if (weekDayIdx === 6) {
+    userData.tickets += 1;
+  } else {
+    userData.coins += 100;
+  }
+  saveUserData();
+  AudioEngine.sfxGoal();
+  updateDailyRewardBadge();
+  openDailyRewardModal();
+}
+
 function updateTopBar() {
   if (!userData) return;
   document.getElementById('resTickets').textContent = userData.tickets;
   document.getElementById('resCoins').textContent = userData.coins;
   document.getElementById('resEmail').textContent = userData.email;
+  updateDailyRewardBadge();
 }
 
 function switchTab(tab) {
@@ -2494,6 +2671,36 @@ function renderArenaLobby() {
       <button class="btn-danger" onclick="startMatch('boss', ${i})">Affronta</button>
     </div>
   `).join('');
+
+  const unlockedCount = Math.min(4, userData.elementalUnlocked || 0);
+  const progPill = document.getElementById('elementalProgressPill');
+  if (progPill) progPill.textContent = `${unlockedCount}/4 Completate`;
+
+  const elemListEl = document.getElementById('elementalList');
+  if (elemListEl) {
+    elemListEl.innerHTML = ELEMENTAL_CHALLENGES.map((ec, i) => {
+      const isUnlocked = i <= unlockedCount;
+      const isCompleted = i < unlockedCount;
+      return `
+        <div style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+          <div>
+            <div style="font-weight:900; font-size:0.88rem; color:#f8fafc;">
+              ${elemIcon(ec.oppElem)} ${ec.name} ${isCompleted ? '✅' : ''}
+            </div>
+            <div style="font-size:0.74rem; color:#38bdf8; margin-top:2px;">
+              Squadra richiesta: <strong>Full ${elemIcon(ec.reqPlayerElem)} ${ec.reqPlayerElem}</strong> (Svantaggio)
+            </div>
+            <div style="font-size:0.73rem; color:#fde047; margin-top:2px;">
+              Premio: +${ec.rewardCoins} 🪙 · +${ec.rewardTickets} 🎫
+            </div>
+          </div>
+          ${isUnlocked
+            ? `<button class="btn-primary" onclick="startMatch('elemental', ${i})">${isCompleted ? 'Rigioca' : 'Sfida'}</button>`
+            : `<button class="btn-dark" disabled>🔒 Bloccata</button>`}
+        </div>
+      `;
+    }).join('');
+  }
 }
 
 function selectActiveSlot(idx) {
@@ -3392,6 +3599,27 @@ function startMatch(mode, index) {
     return;
   }
 
+  if (mode === 'elemental') {
+    const unlocked = userData.elementalUnlocked || 0;
+    if (index > unlocked) {
+      alert('Devi prima vincere la sfida elementale precedente per sbloccare questa partita!');
+      return;
+    }
+    const ec = ELEMENTAL_CHALLENGES[index];
+    const reqElem = ec.reqPlayerElem;
+    const starterChars = slot.starters.filter(Boolean).map(uid => getChar(getOwnedCard(uid).charId));
+    const benchChars = (slot.bench || []).filter(Boolean).map(uid => getChar(getOwnedCard(uid).charId));
+    const allTeamChars = [...starterChars, ...benchChars];
+    const nonMatching = allTeamChars.filter(c => c && c.elem !== reqElem);
+
+    if (starterChars.length < 5 || nonMatching.length > 0) {
+      alert(
+        `Per affrontare "${ec.name}" (squadra avversaria Full ${ec.oppElem}) devi schierare la tua squadra al completo (minimo 5 personaggi, senza giocatori di altri elementi) di elemento ${elemIcon(reqElem)} ${reqElem} (in Svantaggio elementale)!`
+      );
+      return;
+    }
+  }
+
   const posDefs = defaultFormationPositions(slot.formation);
   const units = [];
 
@@ -3452,6 +3680,9 @@ function startMatch(mode, index) {
   } else if (mode === 'boss') {
     const t = BOSS_TEAMS[index];
     title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = 3;
+  } else if (mode === 'elemental') {
+    const ec = ELEMENTAL_CHALLENGES[index];
+    title = ec.name; rewardCoins = ec.rewardCoins; rewardTickets = ec.rewardTickets; oppIds = ec.ids; aiLevel = 2;
   } else if (mode === 'local') {
     title = '👥 1v1 Locale (Giocatore 1 vs Giocatore 2)';
     rewardCoins = 80; rewardTickets = 0;
@@ -3505,6 +3736,7 @@ function startMatch(mode, index) {
 
   matchState = {
     mode,
+    challengeIndex: index,
     title,
     rewardCoins,
     rewardTickets,
@@ -4942,6 +5174,12 @@ function endMatchVictory(playerWon) {
   const tickets = playerWon ? matchState.rewardTickets : 0;
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
+  }
+  if (matchState.mode === 'elemental' && playerWon) {
+    const curUnlocked = userData.elementalUnlocked || 0;
+    if (matchState.challengeIndex === curUnlocked && curUnlocked < ELEMENTAL_CHALLENGES.length) {
+      userData.elementalUnlocked = curUnlocked + 1;
+    }
   }
   userData.coins += coins;
   userData.tickets += tickets;
