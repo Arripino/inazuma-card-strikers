@@ -325,29 +325,58 @@
       </div>
 
       <div class="panel">
-        <div class="section-title"><span>🏆 Scala Sfida CPU (8 Squadre Progressive)</span></div>
-        <div id="ladderList" class="grid-2"></div>
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('ladder')">
+          <span>🏆 Scala Sfida CPU (8 Squadre Progressive)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="ladderProgressPill" class="pill" style="color:#fbbf24;">0/8</span>
+            <span id="ladderAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="ladderAccordionBody" class="hidden" style="margin-top:12px;">
+          <div id="ladderList" class="grid-2"></div>
+        </div>
       </div>
 
       <div class="panel">
-        <div class="section-title"><span>🔥 Coppa Futsal Frontier (6 Squadre Miste)</span></div>
-        <div id="cupList" class="grid-2"></div>
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('cup')">
+          <span>🔥 Coppa Futsal Frontier (6 Squadre Miste)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="cupProgressPill" class="pill" style="color:#38bdf8;">0/6</span>
+            <span id="cupAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="cupAccordionBody" class="hidden" style="margin-top:12px;">
+          <div id="cupList" class="grid-2"></div>
+        </div>
       </div>
 
       <div class="panel">
-        <div class="section-title"><span>👑 Boss & Leggende (6 Sfide SR / R)</span></div>
-        <div id="bossList" class="grid-2"></div>
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('boss')">
+          <span>👑 Boss & Leggende (6 Sfide SR / R)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="bossProgressPill" class="pill" style="color:#fda4af;">0/6</span>
+            <span id="bossAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="bossAccordionBody" class="hidden" style="margin-top:12px;">
+          <div id="bossList" class="grid-2"></div>
+        </div>
       </div>
 
       <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
-        <div class="section-title">
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('elemental')">
           <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Partite in Ordine · Svantaggio Elementale)</span>
-          <span id="elementalProgressPill" class="pill" style="color:#38bdf8;">0/4 Completate</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="elementalProgressPill" class="pill" style="color:#38bdf8;">0/4 Completate</span>
+            <span id="elementalAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
         </div>
-        <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
-          Affronta in ordine 4 squadre monoelemento (Vento → Montagna → Fuoco → Albero). Per partecipare devi schierare <strong>tutti i 5 titolari (e gli eventuali panchinari)</strong> dell'elemento in <strong>Svantaggio</strong> rispetto alla squadra avversaria!
-        </p>
-        <div id="elementalList" class="grid-2"></div>
+        <div id="elementalAccordionBody" class="hidden" style="margin-top:12px;">
+          <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
+            Affronta in ordine 4 squadre monoelemento (Vento → Montagna → Fuoco → Albero). Per partecipare devi schierare <strong>tutti i 5 titolari (e gli eventuali panchinari)</strong> dell'elemento in <strong>Svantaggio</strong> rispetto alla squadra avversaria!
+          </p>
+          <div id="elementalList" class="grid-2"></div>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -1078,7 +1107,7 @@ const LADDER_TEAMS = [
   { name:'1. Occult Junior High', rewardCoins:100, rewardTickets:1, ids:['c11','c21','c13','c18','c23'] },
   { name:'2. Wild Junior High', rewardCoins:130, rewardTickets:1, ids:['c15','c17','c10','c13','c09'] },
   { name:'3. Otaku / Inakuni Mix', rewardCoins:160, rewardTickets:1, ids:['c01','c25','c10','c14','b12'] },
-  { name:'4. Raimon Classica', rewardCoins:200, rewardTickets:2, ids:['c01','c22','c06','c07','c05'] },
+  { name:'4. Raimon Classica', rewardCoins:200, rewardTickets:2, ids:['c01','c22','c06','c07','c09'] },
   { name:'5. Royal Academy', rewardCoins:250, rewardTickets:2, ids:['b05','c04','c02','c05','b06'] },
   { name:'6. Alius Academy', rewardCoins:300, rewardTickets:2, ids:['b18','c17','b19','b20','b21'] },
   { name:'7. Zeus & Campioni', rewardCoins:380, rewardTickets:3, ids:['b05','b26','b03','b04','b01'] },
@@ -1953,6 +1982,9 @@ function createNewProfile(email) {
     activeSlot: 0,
     slots,
     tutorialClaimed: false,
+    ladderUnlocked: 0,
+    cupUnlocked: 0,
+    bossUnlocked: 0,
     elementalUnlocked: 0,
     dailyReward: {
       weekKey: '',
@@ -1997,6 +2029,9 @@ function handleLogin() {
     if (!userData.ownedPassives) userData.ownedPassives = [];
   if (!userData.ownedInabikari) userData.ownedInabikari = [];
     if (typeof userData.tutorialClaimed !== 'boolean') userData.tutorialClaimed = false;
+    if (typeof userData.ladderUnlocked !== 'number') userData.ladderUnlocked = 0;
+    if (typeof userData.cupUnlocked !== 'number') userData.cupUnlocked = 0;
+    if (typeof userData.bossUnlocked !== 'number') userData.bossUnlocked = 0;
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
     if (!userData.dailyReward || !Array.isArray(userData.dailyReward.claimedDays)) {
       userData.dailyReward = { weekKey: '', claimedDays: [] };
@@ -2610,6 +2645,18 @@ function showInitialPackModal(cards) {
   openGenericModal(html);
 }
 
+
+const arenaOpenModes = { ladder: false, cup: false, boss: false, elemental: false };
+
+function toggleArenaModeAccordion(modeKey) {
+  AudioEngine.sfxClick();
+  arenaOpenModes[modeKey] = !arenaOpenModes[modeKey];
+  const body = document.getElementById(modeKey + 'AccordionBody');
+  const arrow = document.getElementById(modeKey + 'AccArrow');
+  if (body) body.classList.toggle('hidden', !arenaOpenModes[modeKey]);
+  if (arrow) arrow.textContent = arenaOpenModes[modeKey] ? '▲ Chiudi' : '▼ Apri';
+}
+
 function renderArenaLobby() {
   const banner = document.getElementById('savedMatchBanner');
   if (userData.savedMatch) {
@@ -2642,35 +2689,62 @@ function renderArenaLobby() {
   document.getElementById('activeSlotSummary').innerHTML =
     `Modulo: <strong>${curSlot.formation}</strong> · Titolari schierati: <strong>${validStarters}/5</strong> · Panchinari: <strong>${curSlot.bench.filter(Boolean).length}/2</strong>`;
 
-  document.getElementById('ladderList').innerHTML = LADDER_TEAMS.map((t, i) => `
-    <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div>
-        <div style="font-weight:800; font-size:0.88rem;">${t.name}</div>
-        <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+  const ladderUnl = Math.min(LADDER_TEAMS.length, userData.ladderUnlocked || 0);
+  const ladderPill = document.getElementById('ladderProgressPill');
+  if (ladderPill) ladderPill.textContent = `${ladderUnl}/${LADDER_TEAMS.length}`;
+  document.getElementById('ladderList').innerHTML = LADDER_TEAMS.map((t, i) => {
+    const isUnlocked = i <= ladderUnl;
+    const isDone = i < ladderUnl;
+    return `
+      <div style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+        <div>
+          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''}</div>
+          <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+        </div>
+        ${isUnlocked
+          ? `<button class="btn-primary" onclick="startMatch('ladder', ${i})">${isDone ? 'Rigioca' : 'Sfida'}</button>`
+          : `<button class="btn-dark" disabled>🔒 Bloccata</button>`}
       </div>
-      <button class="btn-primary" onclick="startMatch('ladder', ${i})">Sfida</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
-  document.getElementById('cupList').innerHTML = CUP_TEAMS.map((t, i) => `
-    <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div>
-        <div style="font-weight:800; font-size:0.88rem;">${t.name}</div>
-        <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+  const cupUnl = Math.min(CUP_TEAMS.length, userData.cupUnlocked || 0);
+  const cupPill = document.getElementById('cupProgressPill');
+  if (cupPill) cupPill.textContent = `${cupUnl}/${CUP_TEAMS.length}`;
+  document.getElementById('cupList').innerHTML = CUP_TEAMS.map((t, i) => {
+    const isUnlocked = i <= cupUnl;
+    const isDone = i < cupUnl;
+    return `
+      <div style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+        <div>
+          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''}</div>
+          <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+        </div>
+        ${isUnlocked
+          ? `<button class="btn-green" onclick="startMatch('cup', ${i})">${isDone ? 'Rigioca' : 'Gioca'}</button>`
+          : `<button class="btn-dark" disabled>🔒 Bloccata</button>`}
       </div>
-      <button class="btn-green" onclick="startMatch('cup', ${i})">Gioca</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
-  document.getElementById('bossList').innerHTML = BOSS_TEAMS.map((t, i) => `
-    <div style="background:#1c1218; border:1px solid rgba(244,63,94,0.35); border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div>
-        <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name}</div>
-        <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+  const bossUnl = Math.min(BOSS_TEAMS.length, userData.bossUnlocked || 0);
+  const bossPill = document.getElementById('bossProgressPill');
+  if (bossPill) bossPill.textContent = `${bossUnl}/${BOSS_TEAMS.length}`;
+  document.getElementById('bossList').innerHTML = BOSS_TEAMS.map((t, i) => {
+    const isUnlocked = i <= bossUnl;
+    const isDone = i < bossUnl;
+    return `
+      <div style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+        <div>
+          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${isDone ? '✅' : ''}</div>
+          <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+        </div>
+        ${isUnlocked
+          ? `<button class="btn-danger" onclick="startMatch('boss', ${i})">${isDone ? 'Rigioca' : 'Affronta'}</button>`
+          : `<button class="btn-dark" disabled>🔒 Bloccata</button>`}
       </div>
-      <button class="btn-danger" onclick="startMatch('boss', ${i})">Affronta</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   const unlockedCount = Math.min(4, userData.elementalUnlocked || 0);
   const progPill = document.getElementById('elementalProgressPill');
@@ -3599,7 +3673,25 @@ function startMatch(mode, index) {
     return;
   }
 
-  if (mode === 'elemental') {
+  if (mode === 'ladder') {
+    const unlocked = userData.ladderUnlocked || 0;
+    if (index > unlocked) {
+      alert('Devi prima vincere la sfida precedente della Scala per sbloccare questa partita!');
+      return;
+    }
+  } else if (mode === 'cup') {
+    const unlocked = userData.cupUnlocked || 0;
+    if (index > unlocked) {
+      alert('Devi prima vincere la partita precedente della Coppa per sbloccare questa sfida!');
+      return;
+    }
+  } else if (mode === 'boss') {
+    const unlocked = userData.bossUnlocked || 0;
+    if (index > unlocked) {
+      alert('Devi prima sconfiggere il Boss precedente per sbloccare questa sfida!');
+      return;
+    }
+  } else if (mode === 'elemental') {
     const unlocked = userData.elementalUnlocked || 0;
     if (index > unlocked) {
       alert('Devi prima vincere la sfida elementale precedente per sbloccare questa partita!');
@@ -5175,10 +5267,27 @@ function endMatchVictory(playerWon) {
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
   }
-  if (matchState.mode === 'elemental' && playerWon) {
-    const curUnlocked = userData.elementalUnlocked || 0;
-    if (matchState.challengeIndex === curUnlocked && curUnlocked < ELEMENTAL_CHALLENGES.length) {
-      userData.elementalUnlocked = curUnlocked + 1;
+  if (playerWon) {
+    if (matchState.mode === 'ladder') {
+      const cur = userData.ladderUnlocked || 0;
+      if (matchState.challengeIndex === cur && cur < LADDER_TEAMS.length) {
+        userData.ladderUnlocked = cur + 1;
+      }
+    } else if (matchState.mode === 'cup') {
+      const cur = userData.cupUnlocked || 0;
+      if (matchState.challengeIndex === cur && cur < CUP_TEAMS.length) {
+        userData.cupUnlocked = cur + 1;
+      }
+    } else if (matchState.mode === 'boss') {
+      const cur = userData.bossUnlocked || 0;
+      if (matchState.challengeIndex === cur && cur < BOSS_TEAMS.length) {
+        userData.bossUnlocked = cur + 1;
+      }
+    } else if (matchState.mode === 'elemental') {
+      const cur = userData.elementalUnlocked || 0;
+      if (matchState.challengeIndex === cur && cur < ELEMENTAL_CHALLENGES.length) {
+        userData.elementalUnlocked = cur + 1;
+      }
     }
   }
   userData.coins += coins;
