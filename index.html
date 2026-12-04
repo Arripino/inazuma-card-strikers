@@ -5087,45 +5087,52 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
   btnCont.classList.remove('hidden');
   btnCont.style.display = 'block';
 
-  const isOnline = matchState && matchState.mode === 'online';
-  const mySide = getMyOnlineSide();
   // In ogni scontro a dadi, in caso di PAREGGIO vince sempre chi difende (chi cerca di rubare palla, bloccare o parare il tiro):
   // chi ha il possesso palla e attacca vince SOLO se il suo totale è strettamente maggiore (>).
-  const atkPower = (pc.attacker.side === usrUnit.side) ? usrTotal : cpuTotal;
-  const defPower = (pc.attacker.side === usrUnit.side) ? cpuTotal : usrTotal;
+  const atkPower = (pc.attacker.side === pc.usrUnit.side) ? usrTotal : cpuTotal;
+  const defPower = (pc.attacker.side === pc.usrUnit.side) ? cpuTotal : usrTotal;
   const atkWins = atkPower > defPower;
   pc.atkWins = atkWins;
 
+  const isTie = (atkPower === defPower);
+  const tieTag = isTie ? ' · Pareggio: vince chi difende!' : '';
+
   if (pc.type === 'shot') {
     if (atkWins) {
-      resBanner.style.background = 'rgba(16,185,129,0.22)';
+      resBanner.style.background = 'rgba(16,185,129,0.24)';
+      resBanner.style.border = '1px solid #10b981';
       resBanner.style.color = '#4ade80';
       resBanner.textContent = `⚽ GOOOOOL DI ${pc.attacker.name.toUpperCase()}! (${usrTotal} vs ${cpuTotal})`;
       AudioEngine.sfxGoal();
     } else {
-      resBanner.style.background = 'rgba(239,68,68,0.22)';
+      resBanner.style.background = 'rgba(239,68,68,0.24)';
+      resBanner.style.border = '1px solid #ef4444';
       resBanner.style.color = '#fca5a5';
-      resBanner.textContent = `🧤 PARATA DI ${pc.defender.name.toUpperCase()}! ${pc.attacker.name} K.O. 2 turni (${usrTotal} vs ${cpuTotal})`;
+      resBanner.textContent = `🧤 PARATA DI ${pc.defender.name.toUpperCase()}! ${pc.attacker.name} K.O. 2 turni (${usrTotal} vs ${cpuTotal}${tieTag})`;
     }
   } else if (pc.type === 'block') {
     if (atkWins) {
-      resBanner.style.background = 'rgba(245,158,11,0.22)';
+      resBanner.style.background = 'rgba(245,158,11,0.24)';
+      resBanner.style.border = '1px solid #f59e0b';
       resBanner.style.color = '#fde047';
-      resBanner.textContent = `💥 ${pc.attacker.name} sfonda il blocco di ${pc.defender.name} (K.O. 2 turni) e va al tiro contro il portiere!`;
+      resBanner.textContent = `💥 ${pc.attacker.name} sfonda il blocco di ${pc.defender.name} (K.O. 2 turni) e va al tiro contro il portiere! (${usrTotal} vs ${cpuTotal})`;
     } else {
-      resBanner.style.background = 'rgba(56,189,248,0.22)';
+      resBanner.style.background = 'rgba(56,189,248,0.24)';
+      resBanner.style.border = '1px solid #38bdf8';
       resBanner.style.color = '#bae6fd';
-      resBanner.textContent = `🧱 ${pc.defender.name} MURATO E RECUPERA PALLA! (${usrTotal} vs ${cpuTotal})`;
+      resBanner.textContent = `🧱 ${pc.defender.name} MURA IL TIRO DI ${pc.attacker.name} E RECUPERA PALLA! (${usrTotal} vs ${cpuTotal}${tieTag})`;
     }
   } else {
     if (atkWins) {
-      resBanner.style.background = 'rgba(16,185,129,0.22)';
+      resBanner.style.background = 'rgba(16,185,129,0.24)';
+      resBanner.style.border = '1px solid #10b981';
       resBanner.style.color = '#4ade80';
-      resBanner.textContent = `⚡ ${pc.attacker.name} supera ${pc.defender.name} (K.O. per 2 turni)!`;
+      resBanner.textContent = `⚡ ${pc.attacker.name} scarta e supera ${pc.defender.name} (K.O. per 2 turni)! (${usrTotal} vs ${cpuTotal})`;
     } else {
-      resBanner.style.background = 'rgba(239,68,68,0.22)';
+      resBanner.style.background = 'rgba(239,68,68,0.24)';
+      resBanner.style.border = '1px solid #ef4444';
       resBanner.style.color = '#fca5a5';
-      resBanner.textContent = `🛡️ ${pc.defender.name} ruba palla e manda ${pc.attacker.name} K.O. per 2 turni!`;
+      resBanner.textContent = `🛡️ ${pc.defender.name} ferma ${pc.attacker.name}, ruba palla e lo manda K.O. per 2 turni! (${usrTotal} vs ${cpuTotal}${tieTag})`;
     }
   }
 }
