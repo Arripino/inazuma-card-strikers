@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.6</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.7</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -5354,6 +5354,10 @@ function endMatchByTurnLimit() {
     : (playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25));
   const tickets = playerWon ? matchState.rewardTickets : 0;
 
+  if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
+    userData.tutorialClaimed = true;
+  }
+  unlockNextChallengeStageIfWon(playerWon);
   userData.coins += coins;
   userData.tickets += tickets;
   userData.savedMatch = null;
