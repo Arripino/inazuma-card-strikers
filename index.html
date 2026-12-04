@@ -4765,8 +4765,12 @@ function startClash(cfg, fromNetwork = false) {
       );
 
   document.getElementById('clashDiceStep').classList.add('hidden');
-  document.getElementById('clashResultBanner').classList.add('hidden');
-  document.getElementById('btnClashContinue').classList.add('hidden');
+  const rbInit = document.getElementById('clashResultBanner');
+  rbInit.classList.add('hidden');
+  rbInit.style.display = 'none';
+  const bcInit = document.getElementById('btnClashContinue');
+  bcInit.classList.add('hidden');
+  bcInit.style.display = 'none';
 
   if (matchingUsrTechs.length > 0) {
     const stepBox = document.getElementById('clashTechStep');
@@ -5078,7 +5082,10 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
 
   const resBanner = document.getElementById('clashResultBanner');
   resBanner.classList.remove('hidden');
-  document.getElementById('btnClashContinue').classList.remove('hidden');
+  resBanner.style.display = 'block';
+  const btnCont = document.getElementById('btnClashContinue');
+  btnCont.classList.remove('hidden');
+  btnCont.style.display = 'block';
 
   const isOnline = matchState && matchState.mode === 'online';
   const mySide = getMyOnlineSide();
