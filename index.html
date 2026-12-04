@@ -659,6 +659,11 @@
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
+if (typeof Peer === 'undefined') {
+  document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>');
+}
+</script>
+<script>
 const AudioEngine = {
   ctx: null,
   bgmInterval: null,
@@ -1089,6 +1094,21 @@ const BOSS_TEAMS = [
 
 /* ==================== ONLINE PvP ROOM & DUAL-DICE ENGINE ==================== */
 const PEER_PREFIX = 'ie-cs-room-2026-';
+const PEER_CONFIG = {
+  debug: 1,
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun3.l.google.com:19302' },
+      { urls: 'stun:stun4.l.google.com:19302' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
+    ],
+    iceCandidatePoolSize: 10
+  }
+};
+
 let onlineState = {
   peer: null,
   conn: null,
@@ -1098,7 +1118,9 @@ let onlineState = {
   myReady: false,
   oppReady: false,
   oppEmail: null,
-  oppRosterPayload: null
+  oppRosterPayload: null,
+  connectTimer: null,
+  heartbeatTimer: null
 };
 
 function generateRoomCode() {
@@ -1175,12 +1197,21 @@ function sendOnlineMsg(msg) {
   }
 }
 
+function setOnlineButtonsDisabled(disabled) {
+  const b1 = document.getElementById('btnCreateOnlineRoom');
+  const b2 = document.getElementById('btnJoinOnlineRoom');
+  if (b1) b1.disabled = disabled;
+  if (b2) b2.disabled = disabled;
+}
+
 function createOnlineRoom() {
   if (typeof Peer === 'undefined') {
-    alert('Libreria PeerJS non caricata. Controlla la connessione internet e riprova.');
+    alert('Libreria di rete non caricata. Controlla la connessione internet e ricarica la pagina.');
     return;
   }
   cleanupOnlinePeer();
+  setOnlineButtonsDisabled(true);
+
   const codeStr = generateRoomCode();
   onlineState.role = 'host';
   onlineState.roomCode = codeStr;
@@ -1192,10 +1223,19 @@ function createOnlineRoom() {
   document.getElementById('onlineConnBadge').innerHTML = '🟡 Creazione stanza...';
   document.getElementById('onlineConnBadge').style.color = '#fbbf24';
 
-  const peer = new Peer(PEER_PREFIX + codeStr);
+  const peer = new Peer(PEER_PREFIX + codeStr, PEER_CONFIG);
   onlineState.peer = peer;
 
+  onlineState.connectTimer = setTimeout(() => {
+    if (!onlineState.peer || !onlineState.peer.open) {
+      alert('Timeout nella creazione della stanza. Controlla la connessione e riprova.');
+      leaveOnlineRoom();
+    }
+  }, 12000);
+
   peer.on('open', () => {
+    clearTimeout(onlineState.connectTimer);
+    setOnlineButtonsDisabled(false);
     document.getElementById('onlineConnBadge').innerHTML = '🟢 Stanza Attiva (In attesa)';
     document.getElementById('onlineConnBadge').style.color = '#4ade80';
     document.getElementById('onlineEntryGrid').classList.add('hidden');
@@ -1206,14 +1246,27 @@ function createOnlineRoom() {
 
   peer.on('connection', (conn) => {
     if (onlineState.conn && onlineState.conn.open) {
-      conn.close();
+      try { conn.close(); } catch(e){}
       return;
     }
     onlineState.conn = conn;
     setupOnlineConnection(conn);
   });
 
+  peer.on('disconnected', () => {
+    if (onlineState.peer && !onlineState.peer.destroyed) {
+      try { onlineState.peer.reconnect(); } catch(e){}
+    }
+  });
+
   peer.on('error', (err) => {
+    clearTimeout(onlineState.connectTimer);
+    setOnlineButtonsDisabled(false);
+    if (err && err.type === 'unavailable-id') {
+      // Room ID collision: retry automatically with a fresh code
+      createOnlineRoom();
+      return;
+    }
     alert('Errore connessione stanza online: ' + (err.type || err.message));
     leaveOnlineRoom();
   });
@@ -1221,7 +1274,7 @@ function createOnlineRoom() {
 
 function joinOnlineRoom() {
   if (typeof Peer === 'undefined') {
-    alert('Libreria PeerJS non caricata. Controlla la connessione internet e riprova.');
+    alert('Libreria di rete non caricata. Controlla la connessione internet e ricarica la pagina.');
     return;
   }
   const rawCode = (document.getElementById('joinRoomCodeInput').value || '').trim().toUpperCase();
@@ -1231,6 +1284,8 @@ function joinOnlineRoom() {
   }
   const codeStr = rawCode.startsWith('IE-') ? rawCode : ('IE-' + rawCode);
   cleanupOnlinePeer();
+  setOnlineButtonsDisabled(true);
+
   onlineState.role = 'guest';
   onlineState.roomCode = codeStr;
   onlineState.myReady = false;
@@ -1241,23 +1296,42 @@ function joinOnlineRoom() {
   document.getElementById('onlineConnBadge').innerHTML = '🟡 Connessione alla stanza...';
   document.getElementById('onlineConnBadge').style.color = '#fbbf24';
 
-  const peer = new Peer();
+  const peer = new Peer(PEER_CONFIG);
   onlineState.peer = peer;
 
+  onlineState.connectTimer = setTimeout(() => {
+    if (!onlineState.connected) {
+      alert('Connessione scaduta: stanza "' + codeStr + '" non raggiungibile o host non in linea. Verifica il codice e riprova.');
+      leaveOnlineRoom();
+    }
+  }, 14000);
+
   peer.on('open', () => {
-    const conn = peer.connect(PEER_PREFIX + codeStr, { reliable: true });
+    document.getElementById('onlineConnBadge').innerHTML = '🟡 Ricerca stanza ' + codeStr + '...';
+    const conn = peer.connect(PEER_PREFIX + codeStr, {
+      serialization: 'json',
+      reliable: false
+    });
     onlineState.conn = conn;
     setupOnlineConnection(conn);
   });
 
   peer.on('error', (err) => {
-    alert('Impossibile trovare la stanza "' + codeStr + '". Verifica il codice e riprova.');
+    clearTimeout(onlineState.connectTimer);
+    setOnlineButtonsDisabled(false);
+    const msg = (err && err.type === 'peer-unavailable')
+      ? 'Stanza "' + codeStr + '" non trovata! Assicurati che l’host abbia creato la stanza e sia nella lobby.'
+      : ('Errore connessione: ' + (err.type || err.message));
+    alert(msg);
     leaveOnlineRoom();
   });
 }
 
 function setupOnlineConnection(conn) {
-  conn.on('open', () => {
+  const onConnectedSuccess = () => {
+    if (onlineState.connected) return;
+    clearTimeout(onlineState.connectTimer);
+    setOnlineButtonsDisabled(false);
     onlineState.connected = true;
     document.getElementById('onlineConnBadge').innerHTML = '🟢 Connesso in Stanza';
     document.getElementById('onlineConnBadge').style.color = '#4ade80';
@@ -1272,13 +1346,45 @@ function setupOnlineConnection(conn) {
       roster: buildMyOnlineRosterPayload()
     });
     renderOnlineLobby();
-  });
+
+    clearInterval(onlineState.heartbeatTimer);
+    onlineState.heartbeatTimer = setInterval(() => {
+      if (onlineState.connected) {
+        sendOnlineMsg({ type: 'PING' });
+      }
+    }, 5000);
+  };
+
+  conn.on('open', onConnectedSuccess);
+
+  // Fallback check for mobile browsers where ICE reaches 'connected'/'completed' slightly before 'open' fires
+  const icePoll = setInterval(() => {
+    if (!onlineState.conn || onlineState.connected) {
+      clearInterval(icePoll);
+      return;
+    }
+    if (conn.open || (conn.dataChannel && conn.dataChannel.readyState === 'open')) {
+      clearInterval(icePoll);
+      onConnectedSuccess();
+    }
+  }, 300);
 
   conn.on('data', (data) => {
+    if (!onlineState.connected) onConnectedSuccess();
+    if (data && data.type === 'PING') return;
     handleOnlineMessage(data);
   });
 
+  conn.on('error', (err) => {
+    clearInterval(icePoll);
+    clearTimeout(onlineState.connectTimer);
+    setOnlineButtonsDisabled(false);
+    alert('Errore canale dati stanza: ' + (err.type || err.message));
+  });
+
   conn.on('close', () => {
+    clearInterval(icePoll);
+    clearInterval(onlineState.heartbeatTimer);
     if (matchState && matchState.mode === 'online') {
       alert('L’avversario si è disconnesso dalla partita online.');
       matchState = null;
@@ -1296,6 +1402,9 @@ function setupOnlineConnection(conn) {
 }
 
 function cleanupOnlinePeer() {
+  clearTimeout(onlineState.connectTimer);
+  clearInterval(onlineState.heartbeatTimer);
+  setOnlineButtonsDisabled(false);
   if (onlineState.conn) { try { onlineState.conn.close(); } catch(e){} onlineState.conn = null; }
   if (onlineState.peer) { try { onlineState.peer.destroy(); } catch(e){} onlineState.peer = null; }
   onlineState.connected = false;
