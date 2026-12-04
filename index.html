@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.4</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.5</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -5277,35 +5277,48 @@ function handleGoalScored(scoringSide, scorerName) {
   }
 }
 
+function unlockNextChallengeStageIfWon(playerWon) {
+  if (!playerWon || !matchState || !userData) return;
+  let idx = typeof matchState.challengeIndex === 'number' ? matchState.challengeIndex : -1;
+
+  if (matchState.mode === 'ladder') {
+    if (idx < 0) idx = LADDER_TEAMS.findIndex(t => t.name === matchState.title);
+    const cur = userData.ladderUnlocked || 0;
+    if (idx >= 0 && idx >= cur && idx + 1 <= LADDER_TEAMS.length) {
+      userData.ladderUnlocked = idx + 1;
+    }
+  } else if (matchState.mode === 'cup') {
+    if (idx < 0) idx = CUP_TEAMS.findIndex(t => t.name === matchState.title);
+    const cur = userData.cupUnlocked || 0;
+    if (idx >= 0 && idx >= cur && idx + 1 <= CUP_TEAMS.length) {
+      userData.cupUnlocked = idx + 1;
+    }
+  } else if (matchState.mode === 'boss') {
+    if (idx < 0) idx = BOSS_TEAMS.findIndex(t => t.name === matchState.title);
+    const cur = userData.bossUnlocked || 0;
+    if (idx >= 0 && idx >= cur && idx + 1 <= BOSS_TEAMS.length) {
+      userData.bossUnlocked = idx + 1;
+    }
+  } else if (matchState.mode === 'elemental') {
+    if (idx < 0) idx = ELEMENTAL_CHALLENGES.findIndex(t => t.name === matchState.title);
+    const cur = userData.elementalUnlocked || 0;
+    if (idx >= 0 && idx >= cur && idx + 1 <= ELEMENTAL_CHALLENGES.length) {
+      userData.elementalUnlocked = idx + 1;
+    }
+  }
+}
+
 function endMatchVictory(playerWon) {
   const coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
   const tickets = playerWon ? matchState.rewardTickets : 0;
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
   }
-  if (playerWon) {
-    if (matchState.mode === 'ladder') {
-      const cur = userData.ladderUnlocked || 0;
-      if (matchState.challengeIndex === cur && cur < LADDER_TEAMS.length) {
-        userData.ladderUnlocked = cur + 1;
-      }
-    } else if (matchState.mode === 'cup') {
-      const cur = userData.cupUnlocked || 0;
-      if (matchState.challengeIndex === cur && cur < CUP_TEAMS.length) {
-        userData.cupUnlocked = cur + 1;
-      }
-    } else if (matchState.mode === 'boss') {
-      const cur = userData.bossUnlocked || 0;
-      if (matchState.challengeIndex === cur && cur < BOSS_TEAMS.length) {
-        userData.bossUnlocked = cur + 1;
-      }
-    } else if (matchState.mode === 'elemental') {
-      const cur = userData.elementalUnlocked || 0;
-      if (matchState.challengeIndex === cur && cur < ELEMENTAL_CHALLENGES.length) {
-        userData.elementalUnlocked = cur + 1;
-      }
-    }
+  unlockNextChallengeStageIfWon(playerWon);
+  if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
+    userData.tutorialClaimed = true;
   }
+  unlockNextChallengeStageIfWon(playerWon);
   userData.coins += coins;
   userData.tickets += tickets;
   userData.savedMatch = null;
