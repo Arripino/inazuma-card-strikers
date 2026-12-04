@@ -5082,9 +5082,11 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
 
   const isOnline = matchState && matchState.mode === 'online';
   const mySide = getMyOnlineSide();
-  const atkWins = isOnline
-    ? (pc.attacker.side === mySide ? (usrTotal >= cpuTotal) : (cpuTotal >= usrTotal))
-    : ((pc.attacker.side === 'usr') ? (usrTotal >= cpuTotal) : (cpuTotal > usrTotal));
+  // In ogni scontro a dadi, in caso di PAREGGIO vince sempre chi difende (chi cerca di rubare palla, bloccare o parare il tiro):
+  // chi ha il possesso palla e attacca vince SOLO se il suo totale è strettamente maggiore (>).
+  const atkPower = (pc.attacker.side === usrUnit.side) ? usrTotal : cpuTotal;
+  const defPower = (pc.attacker.side === usrUnit.side) ? cpuTotal : usrTotal;
+  const atkWins = atkPower > defPower;
   pc.atkWins = atkWins;
 
   if (pc.type === 'shot') {
