@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.7</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.8</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -4493,7 +4493,11 @@ function proceedAfterShooterTechChoice() {
   );
 
   if (blockerWithTech) {
-    if (matchState.mode === 'online' && blockerWithTech.side !== getMyOnlineSide()) {
+    const isOnline = matchState.mode === 'online';
+    const mySide = isOnline ? getMyOnlineSide() : 'usr';
+    const isBlockerControlledByMe = blockerWithTech.side === mySide;
+
+    if (isOnline && !isBlockerControlledByMe) {
       logMatch(`⏳ In attesa della decisione di blocco di ${blockerWithTech.name}...`);
       renderMatchPitch();
       sendOnlineMsg({
@@ -4503,6 +4507,16 @@ function proceedAfterShooterTechChoice() {
         gkUid: oppGk.uid,
         shotContext: activeShotContext
       });
+    } else if (!isOnline && !isBlockerControlledByMe) {
+      // In single-player / local 1v1 when the defender belongs to CPU (or to the non-active side in local 1v1):
+      // CPU AI decides automatically whether to attempt a block; in 1v1 local, the defending player decides.
+      if (matchState.mode !== 'local') {
+        const bTech = getUnitAllTechs(blockerWithTech).find(t => t && t.phase === 'Difesa' && t.canBlock && canUseTechWithRequirements(blockerWithTech, t));
+        const shouldCpuBlock = !!bTech && (blockerWithTech.pt >= bTech.pt) && (Math.random() < 0.7);
+        resolveBlockPopupChoice(shooter.uid, blockerWithTech.uid, oppGk.uid, shouldCpuBlock);
+      } else {
+        openBlockChoicePopup(shooter, blockerWithTech, oppGk);
+      }
     } else {
       openBlockChoicePopup(shooter, blockerWithTech, oppGk);
     }
