@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.10</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.12</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -1076,18 +1076,18 @@ const SHOP_INABIKARI_BOOSTS = [
 ];
 
 const SHOP_PASSIVES = [
-  { id:'p01', name:'Guardiano', desc:'+1 alle fasi di Difesa o Parata.', price:750, applyDefBlockPar:1 },
-  { id:'p02', name:'Sete di Goal', desc:'+1 alla fase di Tiro.', price:750, applyShot:1 },
-  { id:'p03', name:'Maestro delle Tecniche', desc:'+1 al tiro di dado quando attivi una Super Tecnica.', price:900, applyTechRoll:1 },
-  { id:'p04', name:'Fulmine sul Fascia', desc:'+1 alla fase di Dribbling.', price:750, applyDribble:1 },
-  { id:'p05', name:'Muro Incrollabile', desc:'+2 in Difesa quando usi una tecnica (Blocco).', price:850, applyBlock:2 },
-  { id:'p06', name:'Riflessi del Drago', desc:'+2 alla fase di Parata.', price:850, applyParata:2 },
-  { id:'p07', name:'Cannoniere Instancabile', desc:'+2 alla fase di Tiro quando sei in svantaggio o pareggio.', price:950, applyShotWhenBehindOrEven:2 },
-  { id:'p08', name:'Piede Leggero', desc:'+1 al dado in Dribbling e Difesa.', price:850, applyDribbleDef:1 },
-  { id:'p09', name:'Cuore di Capitan', desc:'+1 al dado totale quando i tuoi PT sono sotto il 50%.', price:900, applyLowPtBonus:1 },
-  { id:'p10', name:'Occhio del Regista', desc:'+1 alla fase di Dribbling e Tiro.', price:900, applyDribbleShot:1 },
-  { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa.', price:800, applyDefBlock:1 },
-  { id:'p12', name:'Impatto Totale', desc:'+1 a Tiro, Dribbling, Difesa e Parata.', price:6000, applyAllPhases:1 }
+  { id:'p01', name:'Guardiano', desc:'+1 alla fase di Parata.', price:2000, applyParata:1 },
+  { id:'p02', name:'Sete di Goal', desc:'+1 alla fase di Tiro.', price:2000, applyShot:1 },
+  { id:'p04', name:'Fulmine sul Fascia', desc:'+1 alla fase di Dribbling.', price:2000, applyDribble:1 },
+  { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa.', price:2000, applyDefBlock:1 },
+  { id:'p08', name:'Risorsa Extra', desc:'+5 ai PT massimi della carta.', price:2600, applyMaxPt:5 },
+  { id:'p03', name:'Maestro delle Tecniche', desc:'+1 al tiro di dado quando attivi una Super Tecnica.', price:3200, applyTechRoll:1 },
+  { id:'p05', name:'Muro Incrollabile', desc:'+2 in Difesa quando usi una tecnica (Blocco).', price:3500, applyBlock:2 },
+  { id:'p06', name:'Riflessi del Drago', desc:'+2 alla fase di Parata.', price:3500, applyParata:2 },
+  { id:'p09', name:'Non mollare mai!', desc:'+1 al dado totale quando i tuoi PT sono sotto il 50%.', price:3800, applyLowPtBonus:1 },
+  { id:'p07', name:'Cannoniere Instancabile', desc:'+2 alla fase di Tiro quando sei in svantaggio o pareggio.', price:4200, applyShotWhenBehindOrEven:2 },
+  { id:'p10', name:'Occhio del Regista', desc:'+1 alla fase di Dribbling e Tiro.', price:4500, applyDribbleShot:1 },
+  { id:'p12', name:'Impatto Totale', desc:'Dimezza (per difetto) il costo in PT di tutte le tue Super Tecniche.', price:8500, applyHalfTechPt:true }
 ];
 
 const SHOP_FRAMES = [
@@ -2573,6 +2573,10 @@ function getEffectiveStatsForOwned(ownedCard, baseChar) {
         res.boostedStat = ib.stat;
       }
     }
+  }
+  if (ownedCard && ownedCard.ownedPassiveId === 'p08') {
+    res.pt += 5;
+    res.boostedStat = 'pt';
   }
   return res;
 }
@@ -4361,7 +4365,7 @@ function getUnitAllTechs(unit) {
 
 function hasBlockTechnique(unit) {
   if (!unit) return false;
-  return getUnitAllTechs(unit).some(t => t && t.phase === 'Difesa' && t.canBlock);
+  return getUnitAllTechs(unit).some(t => t && t.phase === 'Difesa' && t.canBlock && canUseTechWithRequirements(unit, t));
 }
 
 function getAvailableChainTechniques(unit) {
@@ -4566,7 +4570,8 @@ function resolveChainPopupChoice(chainPartnerUid, techIdx) {
 function computeInitialShooterSnapshot(shooter, oppGk, ctx) {
   if (!shooter) return 0;
   if (ctx.shooterTech && !ctx.shooterTechPaid) {
-    shooter.pt = Math.max(0, shooter.pt - ctx.shooterTech.pt);
+    const costPt = getEffectiveTechPtCost(shooter, ctx.shooterTech);
+    shooter.pt = Math.max(0, shooter.pt - costPt);
     ctx.shooterTechPaid = true;
   }
   const baseTiro = getUnitPhaseBaseStat(shooter, 'Tiro');
@@ -4595,7 +4600,7 @@ function executeChainShotRoll(partner, cTech) {
     activeShotContext.initialShotLocked = true;
   }
 
-  partner.pt = Math.max(0, partner.pt - cTech.pt);
+  partner.pt = Math.max(0, partner.pt - getEffectiveTechPtCost(partner, cTech));
   const chainDie = (matchState && matchState.mode === 'tutorial') ? (partner.side === 'usr' ? 6 : 1) : rollDie();
   const baseTiro = getUnitPhaseBaseStat(partner, 'Tiro');
   const addedPower = baseTiro + cTech.bonus + chainDie;
@@ -4903,14 +4908,11 @@ function getComboPartnersForTech(unit, tech) {
     ? tech.combo.roles
     : (tech.phase === 'Tiro' ? ['ATT', 'CEN'] : []);
   const side = unit.side;
-  return matchState.units.filter(u =>
-    u.uid !== unit.uid &&
-    u.side === side &&
-    !u.onBench &&
-    u.koTurns === 0 &&
-    (!allowedRoles.length || u.roles.some(r => allowedRoles.includes(r))) &&
-    u.pt >= tech.pt
-  ).slice(0, reqCount);
+  return matchState.units.filter(u => {
+    if (u.uid === unit.uid || u.side !== side || u.onBench || u.koTurns !== 0) return false;
+    if (allowedRoles.length && !u.roles.some(r => allowedRoles.includes(r))) return false;
+    return u.pt >= getEffectiveTechPtCost(u, tech);
+  }).slice(0, reqCount);
 }
 
 function getRequiredDefendersForTech(unit, tech) {
@@ -4924,12 +4926,13 @@ function getRequiredDefendersForTech(unit, tech) {
     !u.onBench &&
     u.koTurns === 0 &&
     u.roles.includes('DIF') &&
-    u.pt >= tech.pt
+    u.pt >= getEffectiveTechPtCost(u, tech)
   ).slice(0, reqCount);
 }
 
 function canUseTechWithRequirements(unit, tech) {
-  if (!tech || unit.pt < tech.pt) return false;
+  const costPt = getEffectiveTechPtCost(unit, tech);
+  if (!tech || unit.pt < costPt) return false;
   if (tech.combo) {
     const partners = getComboPartnersForTech(unit, tech);
     if (partners.length < (tech.combo.count || 0)) return false;
@@ -5003,6 +5006,18 @@ function rollDie() {
   return 1 + Math.floor(Math.random() * 6);
 }
 
+function getEffectiveTechPtCost(unit, tech) {
+  if (!tech) return 0;
+  const rawPt = tech.pt || 0;
+  let hasHalfTech = false;
+  if (unit) {
+    const oc = getOwnedCard ? getOwnedCard(unit.uid) : null;
+    const pid = (oc && oc.ownedPassiveId) || unit.ownedPassiveId;
+    if (pid === 'p12') hasHalfTech = true;
+  }
+  return hasHalfTech ? Math.floor(rawPt / 2) : rawPt;
+}
+
 function getEquippedPassiveBonus(unit, phase) {
   const oc = getOwnedCard(unit.uid);
   const pid = (oc && oc.ownedPassiveId) || unit.ownedPassiveId;
@@ -5010,13 +5025,11 @@ function getEquippedPassiveBonus(unit, phase) {
   const sp = getShopPassive(pid);
   if (!sp) return 0;
   let b = 0;
-  if (sp.applyAllPhases) b += sp.applyAllPhases;
   if ((phase === 'Difesa' || phase === 'Parata') && sp.applyDefBlockPar) b += sp.applyDefBlockPar;
   if (phase === 'Difesa' && sp.applyDefBlock) b += sp.applyDefBlock;
   if (phase === 'Tiro' && sp.applyShot) b += sp.applyShot;
   if (phase === 'Tiro' && sp.applyShotWhenBehindOrEven && matchState.scoreUsr <= matchState.scoreCpu) b += sp.applyShotWhenBehindOrEven;
   if (phase === 'Dribbling' && sp.applyDribble) b += sp.applyDribble;
-  if ((phase === 'Dribbling' || phase === 'Difesa') && sp.applyDribbleDef) b += sp.applyDribbleDef;
   if ((phase === 'Dribbling' || phase === 'Tiro') && sp.applyDribbleShot) b += sp.applyDribbleShot;
   if (phase === 'Difesa' && sp.applyBlock && pendingClash && pendingClash.type === 'block') b += sp.applyBlock;
   if (phase === 'Parata' && sp.applyParata) b += sp.applyParata;
@@ -5092,36 +5105,38 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
 
   let usrTechBonus = 0;
   if (pc.usrTechChosen) {
-    pc.usrUnit.pt = Math.max(0, pc.usrUnit.pt - pc.usrTechChosen.pt);
+    const costPt = getEffectiveTechPtCost(pc.usrUnit, pc.usrTechChosen);
+    pc.usrUnit.pt = Math.max(0, pc.usrUnit.pt - costPt);
     const usrOc = getOwnedCard(pc.usrUnit.uid);
     const maestroBonus = (usrOc && usrOc.ownedPassiveId === 'p03') ? 1 : 0;
     usrTechBonus = pc.usrTechChosen.bonus + maestroBonus;
     if (pc.usrTechChosen.combo) {
       const cPartners = getComboPartnersForTech(pc.usrUnit, pc.usrTechChosen);
-      cPartners.forEach(cp => { cp.pt = Math.max(0, cp.pt - pc.usrTechChosen.pt); });
-      logMatch(`🤝 Tecnica combinata ${pc.usrTechChosen.name}: -${pc.usrTechChosen.pt} PT anche per ${cPartners.map(cp => cp.name).join(' e ')}!`);
+      cPartners.forEach(cp => { cp.pt = Math.max(0, cp.pt - getEffectiveTechPtCost(cp, pc.usrTechChosen)); });
+      logMatch(`🤝 Tecnica combinata ${pc.usrTechChosen.name}: -${costPt} PT anche per ${cPartners.map(cp => cp.name).join(' e ')}!`);
     }
     if ((pc.usrTechChosen.reqDefRow || pc.usrTechChosen.reqDefenders)) {
       const defs = getRequiredDefendersForTech(pc.usrUnit, pc.usrTechChosen);
-      defs.forEach(d => { d.pt = Math.max(0, d.pt - pc.usrTechChosen.pt); });
-      logMatch(`⚡ ${pc.usrUnit.name} attiva ${pc.usrTechChosen.name} (-${pc.usrTechChosen.pt} PT a testa con i difensori ${defs.map(d => d.name).join(' e ')}, +${usrTechBonus})!`);
+      defs.forEach(d => { d.pt = Math.max(0, d.pt - getEffectiveTechPtCost(d, pc.usrTechChosen)); });
+      logMatch(`⚡ ${pc.usrUnit.name} attiva ${pc.usrTechChosen.name} (-${costPt} PT a testa con i difensori ${defs.map(d => d.name).join(' e ')}, +${usrTechBonus})!`);
     } else {
-      logMatch(`⚡ ${pc.usrUnit.name} attiva ${pc.usrTechChosen.name} (-${pc.usrTechChosen.pt} PT, +${usrTechBonus})!`);
+      logMatch(`⚡ ${pc.usrUnit.name} attiva ${pc.usrTechChosen.name} (-${costPt} PT, +${usrTechBonus})!`);
     }
   }
   let cpuTechBonus = 0;
   if (pc.cpuTechChosen) {
-    pc.cpuUnit.pt = Math.max(0, pc.cpuUnit.pt - pc.cpuTechChosen.pt);
+    const costPtCpu = getEffectiveTechPtCost(pc.cpuUnit, pc.cpuTechChosen);
+    pc.cpuUnit.pt = Math.max(0, pc.cpuUnit.pt - costPtCpu);
     cpuTechBonus = pc.cpuTechChosen.bonus;
     if (pc.cpuTechChosen.combo) {
       const cPartners = getComboPartnersForTech(pc.cpuUnit, pc.cpuTechChosen);
-      cPartners.forEach(cp => { cp.pt = Math.max(0, cp.pt - pc.cpuTechChosen.pt); });
+      cPartners.forEach(cp => { cp.pt = Math.max(0, cp.pt - getEffectiveTechPtCost(cp, pc.cpuTechChosen)); });
     }
     if ((pc.cpuTechChosen.reqDefRow || pc.cpuTechChosen.reqDefenders)) {
       const defs = getRequiredDefendersForTech(pc.cpuUnit, pc.cpuTechChosen);
-      defs.forEach(d => { d.pt = Math.max(0, d.pt - pc.cpuTechChosen.pt); });
+      defs.forEach(d => { d.pt = Math.max(0, d.pt - getEffectiveTechPtCost(d, pc.cpuTechChosen)); });
     }
-    logMatch(`⚡ ${pc.cpuUnit.name} attiva ${pc.cpuTechChosen.name} (-${pc.cpuTechChosen.pt} PT, +${cpuTechBonus})!`);
+    logMatch(`⚡ ${pc.cpuUnit.name} attiva ${pc.cpuTechChosen.name} (-${costPtCpu} PT, +${cpuTechBonus})!`);
   }
 
   let usrDie = forcedUsrDie !== null ? forcedUsrDie : rollDie();
