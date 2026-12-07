@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.8</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.10</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -4563,33 +4563,75 @@ function resolveChainPopupChoice(chainPartnerUid, techIdx) {
   proceedAfterShooterTechChoice();
 }
 
+function computeInitialShooterSnapshot(shooter, oppGk, ctx) {
+  if (!shooter) return 0;
+  if (ctx.shooterTech && !ctx.shooterTechPaid) {
+    shooter.pt = Math.max(0, shooter.pt - ctx.shooterTech.pt);
+    ctx.shooterTechPaid = true;
+  }
+  const baseTiro = getUnitPhaseBaseStat(shooter, 'Tiro');
+  const dieVal = (matchState && matchState.mode === 'tutorial') ? (shooter.side === 'usr' ? 6 : 1) : rollDie();
+  const techBon = ctx.shooterTech ? ctx.shooterTech.bonus : 0;
+  const distPen = ctx.ignoreDistanceMalus ? 0 : getShotRowPenalty(shooter);
+  const gkElem = oppGk ? oppGk.elem : null;
+  const elemAdv = gkElem ? getElementAdvantage(shooter.elem, gkElem) : 0;
+  const elemBon = elemAdv === 1 ? 1 : 0;
+  const total = Math.max(0, baseTiro + dieVal + techBon + elemBon - distPen);
+  return {
+    total,
+    breakdown: `${shooter.name} TIRO ${baseTiro} + 🎲${dieVal}${techBon ? ` + ⚡${techBon}` : ''}${elemBon ? ` + ${elemIcon(shooter.elem)}${elemBon}` : ''}${distPen ? ` - 📏${distPen}` : ''} = ${total}`
+  };
+}
+
 function executeChainShotRoll(partner, cTech) {
+  if (!activeShotContext) return;
+  const shooter = matchState.units.find(u => u.uid === activeShotContext.shooterUid);
+  const oppGk = matchState.units.find(u => u.uid === activeShotContext.gkUid);
+
+  if (!activeShotContext.initialShotLocked) {
+    const snap = computeInitialShooterSnapshot(shooter, oppGk, activeShotContext);
+    activeShotContext.initialShotTotal = snap.total;
+    activeShotContext.initialShotBreakdown = snap.breakdown;
+    activeShotContext.initialShotLocked = true;
+  }
+
   partner.pt = Math.max(0, partner.pt - cTech.pt);
   const chainDie = (matchState && matchState.mode === 'tutorial') ? (partner.side === 'usr' ? 6 : 1) : rollDie();
   const baseTiro = getUnitPhaseBaseStat(partner, 'Tiro');
   const addedPower = baseTiro + cTech.bonus + chainDie;
+  const combinedTotal = activeShotContext.initialShotTotal + addedPower;
 
   activeShotContext.chainUsed = true;
   activeShotContext.chainUnitUid = partner.uid;
   activeShotContext.chainTech = cTech;
   activeShotContext.chainBonusTotal = addedPower;
+  activeShotContext.lockedShotPower = combinedTotal;
+  activeShotContext.lockedShotBreakdown =
+    `[${activeShotContext.initialShotBreakdown}] + [${partner.name} TIRO ${baseTiro} + ⚡${cTech.bonus} + 🎲${chainDie} = +${addedPower}] = ${combinedTotal}`;
 
   AudioEngine.sfxGoal();
-  logMatch(`🔗 TIRO A CATENA! ${partner.name} devia il tiro con ${cTech.name} (-${cTech.pt} PT): TIRO ${baseTiro} + ⚡${cTech.bonus} + 🎲${chainDie} = +${addedPower} di potenza aggiunta!`);
+  logMatch(`🔗 TIRO A CATENA! ${partner.name} rilancia i dadi con ${cTech.name} (-${cTech.pt} PT): +${addedPower} sommati a ${activeShotContext.initialShotTotal} → Potenza totale tiro: ${combinedTotal}!`);
   proceedAfterShooterTechChoice();
 }
 
 function launchFinalShotClash(shooter, oppGk) {
   const ctx = activeShotContext || {};
+  const isChainFinal = !!(ctx.chainUsed && typeof ctx.lockedShotPower === 'number');
+  if (isChainFinal && ctx.shooterTech && !ctx.shooterTechPaid) {
+    shooter.pt = Math.max(0, shooter.pt - ctx.shooterTech.pt);
+    ctx.shooterTechPaid = true;
+  }
   const clashCfg = {
     type: 'shot',
     attacker: shooter,
     defender: oppGk,
-    preselectedAttackerTech: ctx.shooterTech || null,
+    preselectedAttackerTech: isChainFinal ? null : (ctx.shooterTech || null),
     ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
     chainBonusTotal: ctx.chainBonusTotal || 0,
     chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
-    shotPowerPenalty: ctx.shotPowerPenalty || 0
+    shotPowerPenalty: ctx.shotPowerPenalty || 0,
+    lockedShotPower: isChainFinal ? ctx.lockedShotPower : undefined,
+    lockedShotBreakdown: isChainFinal ? ctx.lockedShotBreakdown : undefined
   };
   activeShotContext = null;
   if (matchState.mode === 'online') {
@@ -4767,10 +4809,22 @@ function startClash(cfg, fromNetwork = false) {
     (adv === 1 ? ' · <span style="color:#4ade80;">Vantaggio Elementale (+1 al tuo risultato!)</span>' :
      adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (+1 al risultato avversario!)</span>' : '');
 
+  const isLockedShotFromBlock = (cfg.type === 'shot' && typeof cfg.lockedShotPower === 'number');
+  if (isLockedShotFromBlock) {
+    document.getElementById('clashTitle').textContent = '🧱🔥 TIRO DEPOTENZIATO IN PORTA!';
+    const atkIsUsr = liveAttacker.side === usrUnit.side;
+    const lockedTag = `<span style="color:#fde047;"> · Tiro bloccato: ${cfg.lockedShotBreakdown || cfg.lockedShotPower} = <strong>${cfg.lockedShotPower}</strong> (senza rilancio)</span>`;
+    document.getElementById('clashSubtitle').innerHTML =
+      `Fase Tua: <strong>${usrPhase}</strong> (PT: <strong>${usrUnit.pt}/${usrUnit.maxPt}</strong>) vs Avversario: <strong>${cpuPhase}</strong>` +
+      lockedTag +
+      (adv === 1 ? ' · <span style="color:#4ade80;">Vantaggio Elementale (+1 al tuo risultato!)</span>' :
+       adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (+1 al risultato avversario!)</span>' : '');
+  }
+
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
 
-  const isUsrPreselectedShooter = (hasPreselectedAtkTech && liveAttacker.side === usrUnit.side);
+  const isUsrPreselectedShooter = (hasPreselectedAtkTech && liveAttacker.side === usrUnit.side) || (isLockedShotFromBlock && liveAttacker.side === usrUnit.side);
   const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== liveAttacker.side);
   const matchingUsrTechs = isUsrPreselectedShooter
     ? []
@@ -4922,10 +4976,18 @@ function prepareDiceStep() {
   const cpuBox = document.getElementById('cpuDiceBox');
   const btnRoll = document.getElementById('btnRollPlayerDice');
 
-  usrBox.textContent = '🎲';
-  cpuBox.textContent = '🎲';
-  document.getElementById('usrTotalCalc').textContent = '';
-  document.getElementById('cpuTotalCalc').textContent = '';
+  const isLockedShot = pendingClash && pendingClash.type === 'shot' && typeof pendingClash.lockedShotPower === 'number';
+  const usrIsLockedShooter = isLockedShot && pendingClash.attacker.side === pendingClash.usrUnit.side;
+  const cpuIsLockedShooter = isLockedShot && pendingClash.attacker.side === pendingClash.cpuUnit.side;
+
+  usrBox.textContent = usrIsLockedShooter ? pendingClash.lockedShotPower : '🎲';
+  cpuBox.textContent = cpuIsLockedShooter ? pendingClash.lockedShotPower : '🎲';
+  document.getElementById('usrTotalCalc').textContent = usrIsLockedShooter
+    ? `Tiro bloccato (${pendingClash.lockedShotBreakdown}) = ${pendingClash.lockedShotPower}`
+    : '';
+  document.getElementById('cpuTotalCalc').textContent = cpuIsLockedShooter
+    ? `Tiro bloccato (${pendingClash.lockedShotBreakdown}) = ${pendingClash.lockedShotPower}`
+    : '';
 
   if (userData.settings.autoDice) {
     btnRoll.classList.add('hidden');
@@ -4987,16 +5049,20 @@ function playerTriggerDiceRoll() {
   const cpuBox = document.getElementById('cpuDiceBox');
   const btnRoll = document.getElementById('btnRollPlayerDice');
 
+  const isLockedShot = pendingClash && pendingClash.type === 'shot' && typeof pendingClash.lockedShotPower === 'number';
+  const usrIsLockedShooter = isLockedShot && pendingClash.attacker.side === pendingClash.usrUnit.side;
+  const cpuIsLockedShooter = isLockedShot && pendingClash.attacker.side === pendingClash.cpuUnit.side;
+
   btnRoll.classList.add('hidden');
   usrBox.classList.remove('dice-clickable');
-  usrBox.classList.add('dice-rolling');
-  if (!isOnline) cpuBox.classList.add('dice-rolling');
+  if (!usrIsLockedShooter) usrBox.classList.add('dice-rolling');
+  if (!isOnline && !cpuIsLockedShooter) cpuBox.classList.add('dice-rolling');
 
   let ticks = 0;
   const maxTicks = Math.max(5, Math.round(10 / userData.settings.speed));
   diceAnimTimer = setInterval(() => {
-    usrBox.textContent = 1 + Math.floor(Math.random() * 6);
-    if (!isOnline) cpuBox.textContent = 1 + Math.floor(Math.random() * 6);
+    if (!usrIsLockedShooter) usrBox.textContent = 1 + Math.floor(Math.random() * 6);
+    if (!isOnline && !cpuIsLockedShooter) cpuBox.textContent = 1 + Math.floor(Math.random() * 6);
     AudioEngine.sfxDice();
     ticks++;
     if (ticks >= maxTicks) {
@@ -5081,18 +5147,28 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
   const usrChainBonus = (pc.usrPhase === 'Tiro' && pc.chainBonusTotal) ? pc.chainBonusTotal : 0;
   const cpuChainBonus = (pc.cpuPhase === 'Tiro' && pc.chainBonusTotal) ? pc.chainBonusTotal : 0;
 
+  const isLockedShot = pc.type === 'shot' && typeof pc.lockedShotPower === 'number';
+  const usrIsLockedShooter = isLockedShot && pc.attacker.side === pc.usrUnit.side;
+  const cpuIsLockedShooter = isLockedShot && pc.attacker.side === pc.cpuUnit.side;
+
   const usrBase = getUnitPhaseBaseStat(pc.usrUnit, pc.usrPhase);
   const cpuBase = getUnitPhaseBaseStat(pc.cpuUnit, pc.cpuPhase);
 
-  const usrTotal = usrBase + usrDie + usrElemBonus + usrTechBonus + usrChainBonus - usrShotRowPen;
-  const cpuTotal = cpuBase + cpuDie + cpuElemBonus + cpuTechBonus + cpuChainBonus - cpuShotRowPen;
+  const usrTotal = usrIsLockedShooter
+    ? pc.lockedShotPower
+    : (usrBase + usrDie + usrElemBonus + usrTechBonus + usrChainBonus - usrShotRowPen);
+  const cpuTotal = cpuIsLockedShooter
+    ? pc.lockedShotPower
+    : (cpuBase + cpuDie + cpuElemBonus + cpuTechBonus + cpuChainBonus - cpuShotRowPen);
 
-  document.getElementById('usrDiceBox').textContent = usrDie;
-  document.getElementById('cpuDiceBox').textContent = cpuDie;
-  document.getElementById('usrTotalCalc').textContent =
-    `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrElemBonus ? ` + ${elemIcon(pc.usrUnit.elem)}${usrElemBonus}` : ''}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrChainBonus ? ` + 🔗${usrChainBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
-  document.getElementById('cpuTotalCalc').textContent =
-    `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuElemBonus ? ` + ${elemIcon(pc.cpuUnit.elem)}${cpuElemBonus}` : ''}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuChainBonus ? ` + 🔗${cpuChainBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
+  document.getElementById('usrDiceBox').textContent = usrIsLockedShooter ? pc.lockedShotPower : usrDie;
+  document.getElementById('cpuDiceBox').textContent = cpuIsLockedShooter ? pc.lockedShotPower : cpuDie;
+  document.getElementById('usrTotalCalc').textContent = usrIsLockedShooter
+    ? `Tiro bloccato (${pc.lockedShotBreakdown}) = ${usrTotal}`
+    : `${pc.usrPhase} ${usrBase} + 🎲${usrDie}${usrElemBonus ? ` + ${elemIcon(pc.usrUnit.elem)}${usrElemBonus}` : ''}${usrTechBonus ? ` + ⚡${usrTechBonus}` : ''}${usrChainBonus ? ` + 🔗${usrChainBonus}` : ''}${usrShotRowPen ? ` - 📏${usrShotRowPen}` : ''} = ${usrTotal} (PT: ${pc.usrUnit.pt})`;
+  document.getElementById('cpuTotalCalc').textContent = cpuIsLockedShooter
+    ? `Tiro bloccato (${pc.lockedShotBreakdown}) = ${cpuTotal}`
+    : `${pc.cpuPhase} ${cpuBase} + 🎲${cpuDie}${cpuElemBonus ? ` + ${elemIcon(pc.cpuUnit.elem)}${cpuElemBonus}` : ''}${cpuTechBonus ? ` + ⚡${cpuTechBonus}` : ''}${cpuChainBonus ? ` + 🔗${cpuChainBonus}` : ''}${cpuShotRowPen ? ` - 📏${cpuShotRowPen}` : ''} = ${cpuTotal} (PT: ${pc.cpuUnit.pt})`;
 
   const resBanner = document.getElementById('clashResultBanner');
   resBanner.classList.remove('hidden');
@@ -5107,6 +5183,8 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
   const defPower = (pc.attacker.side === pc.usrUnit.side) ? cpuTotal : usrTotal;
   const atkWins = atkPower > defPower;
   pc.atkWins = atkWins;
+  pc.lastAtkPower = atkPower;
+  pc.lastDefPower = defPower;
 
   const isTie = (atkPower === defPower);
   const tieTag = isTie ? ' · Pareggio: vince chi difende!' : '';
@@ -5181,8 +5259,11 @@ function finishClashModal() {
   if (pc.type === 'block') {
     if (pc.atkWins) {
       pc.defender.koTurns = 2;
-      pc.shotPowerPenalty = (pc.shotPowerPenalty || 0) + 1;
-      logMatch(`💥 ${pc.defender.name} viene superato (K.O. 2 turni) ma depotenziando il tiro (-1), che prosegue verso ${pc.gk.name}!`);
+      const rawAtk = typeof pc.lastAtkPower === 'number' ? pc.lastAtkPower : 0;
+      const rawDef = typeof pc.lastDefPower === 'number' ? pc.lastDefPower : 0;
+      const remainingPower = Math.max(0, rawAtk - rawDef);
+      const breakdownTxt = `${pc.attacker.name} ${rawAtk} - ${pc.defender.name} ${rawDef} = ${remainingPower}`;
+      logMatch(`💥 ${pc.defender.name} va K.O. (2 turni) ma depotenzia il tiro: ${breakdownTxt}! Il tiro arriva così a ${pc.gk.name} senza rilancio dell'attaccante.`);
       const nextShotCfg = {
         type: 'shot',
         attacker: pc.attacker,
@@ -5190,7 +5271,9 @@ function finishClashModal() {
         preselectedAttackerTech: null,
         ignoreDistanceMalus: !!pc.ignoreDistanceMalus || !!(pc.usrTechChosen && pc.usrTechChosen.shotType === 'long') || !!(pc.cpuTechChosen && pc.cpuTechChosen.shotType === 'long'),
         chainBonusTotal: pc.chainBonusTotal || 0,
-        shotPowerPenalty: pc.shotPowerPenalty
+        shotPowerPenalty: pc.shotPowerPenalty || 0,
+        lockedShotPower: remainingPower,
+        lockedShotBreakdown: breakdownTxt
       };
       if (matchState && matchState.mode === 'online') {
         sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: nextShotCfg });
