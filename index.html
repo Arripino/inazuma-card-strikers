@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.14</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.15</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -718,20 +718,58 @@ const AudioEngine = {
     }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
   },
-  playNote(freq, dur = 0.16, type = 'triangle', vol = 0.06, delay = 0) {
+  playNote(freq, dur = 0.16, type = 'triangle', vol = 0.06, delay = 0, cutoff = 2800) {
     if (!freq || !this.ctx) return;
     const now = this.ctx.currentTime + delay;
     const osc = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter();
     const gain = this.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(cutoff, now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(gain);
+    osc.connect(filter);
+    filter.connect(gain);
     gain.connect(this.ctx.destination);
     osc.start(now);
-    osc.stop(now + dur + 0.02);
+    osc.stop(now + dur + 0.025);
+  },
+  playPerc(kind, vol = 0.05) {
+    if (!this.ctx || vol <= 0) return;
+    const now = this.ctx.currentTime;
+    if (kind === 'kick') {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+      gain.gain.setValueAtTime(vol * 1.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.11);
+      return;
+    }
+    const len = Math.floor(this.ctx.sampleRate * (kind === 'snare' ? 0.09 : 0.035));
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = kind === 'snare' ? 'bandpass' : 'highpass';
+    filter.frequency.setValueAtTime(kind === 'snare' ? 1400 : 6800, now);
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(kind === 'snare' ? vol * 0.75 : vol * 0.42, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + (kind === 'snare' ? 0.09 : 0.035));
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+    src.start(now);
   },
   playTone(freq, dur = 0.14, type = 'triangle', vol = 0.08) {
     if (!userData || userData.settings.sfxVol <= 0) return;
@@ -775,43 +813,59 @@ const AudioEngine = {
 
     const presets = {
       soccer_battle: {
-        tempo: 220,
-        lead: [440, 523.25, 659.25, 587.33, 523.25, 659.25, 783.99, 659.25, 587.33, 493.88, 523.25, 587.33, 659.25, 523.25, 440, 392],
-        bass: [110, 110, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81, 146.83, 146.83, 130.81, 130.81, 110, 110, 98, 98],
+        tempo: 155,
         leadType: 'sawtooth',
-        bassType: 'triangle'
+        bassType: 'sawtooth',
+        arpType: 'triangle',
+        drums: ['kick','hat','snare','hat','kick','kick','snare','hat','kick','hat','snare','hat','kick','snare','kick','hat'],
+        lead: [587.33, 0, 783.99, 880, 987.77, 0, 880, 783.99, 659.25, 0, 783.99, 880, 1046.5, 987.77, 880, 783.99],
+        arp:  [293.66, 392.00, 440.00, 392.00, 329.63, 440.00, 587.33, 440.00, 261.63, 392.00, 523.25, 392.00, 293.66, 440.00, 587.33, 659.25],
+        bass: [146.83, 146.83, 0, 146.83, 164.81, 164.81, 0, 164.81, 130.81, 130.81, 0, 130.81, 146.83, 196.00, 146.83, 110.00]
       },
       official_matches: {
-        tempo: 235,
-        lead: [392, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25, 493.88],
-        bass: [130.81, 130.81, 196, 130.81, 146.83, 146.83, 220, 146.83, 164.81, 164.81, 196, 164.81, 146.83, 130.81, 123.47, 146.83],
-        leadType: 'triangle',
-        bassType: 'square'
+        tempo: 162,
+        leadType: 'square',
+        bassType: 'triangle',
+        arpType: 'sawtooth',
+        drums: ['kick','hat','snare','hat','kick','hat','snare','kick','kick','hat','snare','hat','kick','snare','hat','kick'],
+        lead: [523.25, 659.25, 783.99, 0, 1046.5, 987.77, 783.99, 659.25, 587.33, 739.99, 880, 0, 1174.66, 1046.5, 880, 783.99],
+        arp:  [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 261.63, 392.00, 293.66, 369.99, 440.00, 587.33, 440.00, 369.99, 293.66, 392.00],
+        bass: [130.81, 0, 130.81, 196.00, 130.81, 0, 164.81, 196.00, 146.83, 0, 146.83, 220.00, 146.83, 0, 196.00, 146.83]
       },
       burning_phase: {
-        tempo: 185,
-        lead: [523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 783.99, 587.33, 739.99, 880, 987.77, 880, 783.99, 659.25, 587.33],
-        bass: [130.81, 261.63, 130.81, 261.63, 146.83, 293.66, 146.83, 293.66, 146.83, 293.66, 196, 392, 164.81, 329.63, 146.83, 293.66],
+        tempo: 142,
         leadType: 'sawtooth',
-        bassType: 'triangle'
+        bassType: 'sawtooth',
+        arpType: 'square',
+        drums: ['kick','snare','kick','kick','snare','kick','snare','kick','kick','snare','kick','kick','snare','snare','kick','snare'],
+        lead: [659.25, 783.99, 987.77, 1174.66, 1318.51, 1174.66, 987.77, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1318.51, 1174.66, 987.77],
+        arp:  [329.63, 493.88, 659.25, 493.88, 329.63, 493.88, 659.25, 783.99, 440.00, 659.25, 880.00, 659.25, 493.88, 739.99, 987.77, 739.99],
+        bass: [164.81, 164.81, 164.81, 196.00, 164.81, 164.81, 146.83, 196.00, 220.00, 220.00, 220.00, 246.94, 220.00, 196.00, 164.81, 146.83]
       },
       raimon_power: {
-        tempo: 250,
-        lead: [523.25, 0, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 493.88, 523.25],
-        bass: [130.81, 130.81, 164.81, 196, 174.61, 174.61, 146.83, 146.83, 130.81, 164.81, 196, 164.81, 146.83, 130.81, 123.47, 130.81],
+        tempo: 168,
         leadType: 'triangle',
-        bassType: 'sine'
+        bassType: 'triangle',
+        arpType: 'sine',
+        drums: ['kick','hat','snare','hat','kick','hat','snare','hat','kick','hat','snare','hat','kick','hat','snare','kick'],
+        lead: [440, 554.37, 659.25, 880, 783.99, 659.25, 554.37, 659.25, 587.33, 739.99, 880, 1174.66, 1046.5, 880, 739.99, 659.25],
+        arp:  [220.00, 277.18, 329.63, 440.00, 329.63, 277.18, 220.00, 329.63, 293.66, 369.99, 440.00, 587.33, 440.00, 369.99, 293.66, 329.63],
+        bass: [110.00, 110.00, 220.00, 110.00, 110.00, 110.00, 164.81, 110.00, 146.83, 146.83, 293.66, 146.83, 146.83, 146.83, 196.00, 146.83]
       },
       imperial_royal: {
-        tempo: 230,
-        lead: [220, 261.63, 311.13, 329.63, 311.13, 261.63, 220, 207.65, 220, 293.66, 349.23, 329.63, 293.66, 261.63, 246.94, 220],
-        bass: [55, 55, 73.42, 73.42, 65.41, 65.41, 55, 51.91, 55, 73.42, 87.31, 82.41, 73.42, 65.41, 61.74, 55],
+        tempo: 150,
         leadType: 'sawtooth',
-        bassType: 'triangle'
+        bassType: 'sawtooth',
+        arpType: 'triangle',
+        drums: ['kick','hat','snare','kick','kick','hat','snare','snare','kick','hat','snare','kick','kick','snare','kick','snare'],
+        lead: [440, 0, 523.25, 622.25, 659.25, 0, 622.25, 523.25, 493.88, 0, 587.33, 698.46, 659.25, 587.33, 523.25, 440],
+        arp:  [220.00, 261.63, 311.13, 440.00, 311.13, 261.63, 220.00, 311.13, 246.94, 293.66, 349.23, 493.88, 329.63, 293.66, 261.63, 220.00],
+        bass: [110.00, 110.00, 0, 110.00, 103.83, 103.83, 0, 98.00, 123.47, 123.47, 0, 123.47, 110.00, 98.00, 87.31, 82.41]
       }
     };
 
     const p = presets[userData.settings.bgmTrack] || presets.soccer_battle;
+    const stepSec = p.tempo / 1000;
     this.step = 0;
     this.bgmInterval = setInterval(() => {
       if (!userData || userData.settings.bgmTrack === 'none' || userData.settings.bgmVol <= 0) return;
@@ -819,9 +873,14 @@ const AudioEngine = {
       if (!this.ctx) return;
       const idx = this.step % p.lead.length;
       const nLead = p.lead[idx];
+      const nArp = p.arp && p.arp[idx];
       const nBass = p.bass[idx];
-      if (nLead) this.playNote(nLead, (p.tempo / 1000) * 0.92, p.leadType, 0.036 * volScale, 0);
-      if (nBass) this.playNote(nBass, (p.tempo / 1000) * 1.15, p.bassType, 0.045 * volScale, 0);
+      const dKind = p.drums && p.drums[idx];
+
+      if (dKind) this.playPerc(dKind, 0.055 * volScale);
+      if (nLead) this.playNote(nLead, stepSec * 0.95, p.leadType, 0.032 * volScale, 0, 3400);
+      if (nArp) this.playNote(nArp, stepSec * 0.55, p.arpType, 0.022 * volScale, 0, 2400);
+      if (nBass) this.playNote(nBass, stepSec * 1.05, p.bassType, 0.042 * volScale, 0, 950);
       this.step++;
     }, p.tempo);
   },
@@ -830,7 +889,6 @@ const AudioEngine = {
     if (this.customAudioEl) { this.customAudioEl.pause(); }
   }
 };
-
 function getCustomPhoto(charId) {
   if (!userData || !userData.customPhotos) return null;
   return userData.customPhotos[charId] || null;
@@ -1210,20 +1268,10 @@ const PEER_CONFIG = {
 };
 
 function getActivePeerConfig() {
-  let servers = [...DEFAULT_ICE_SERVERS];
-  try {
-    const raw = userData && userData.settings && userData.settings.customIceServersJson;
-    if (raw && typeof raw === 'string' && raw.trim()) {
-      const parsed = JSON.parse(raw.trim());
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        servers = [...parsed, ...DEFAULT_ICE_SERVERS];
-      }
-    }
-  } catch (e) {}
   return {
     debug: 1,
     config: {
-      iceServers: servers,
+      iceServers: [...DEFAULT_ICE_SERVERS],
       iceCandidatePoolSize: 10
     }
   };
@@ -3626,15 +3674,6 @@ function openSettingsModal() {
         </div>
       </div>
 
-      <div style="background:#0f172a; padding:10px; border-radius:10px;">
-        <div style="font-weight:800; margin-bottom:4px;">🌐 Server TURN / ICE Personalizzato (Opzionale)</div>
-        <div style="font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">
-          Incolla qui un array JSON di <code>iceServers</code> (es. da Metered.ca) se vuoi forzare un ponte TURN su reti mobili restrittive, poi salva.
-        </div>
-        <input type="text" id="customTurnIceInput" value="${(s.customIceServersJson || '').replace(/"/g, '&quot;')}" placeholder='[{"urls":"turn:...","username":"...","credential":"..."}]' style="margin-bottom:6px;" />
-        <button class="btn-dark" style="padding:6px 10px; font-size:0.78rem;" onclick="saveCustomTurnIce()">💾 Salva Server TURN</button>
-      </div>
-
       <div style="background:#0f172a; padding:10px; border-radius:10px; display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-green" style="flex:1;" onclick="saveMatchInPlace(); alert('Dati di gioco e partita salvati!');">💾 Salva Dati Partita</button>
         <button class="btn-dark" style="flex:1;" onclick="exportBackupJSON()">📤 Esporta JSON</button>
@@ -3643,27 +3682,6 @@ function openSettingsModal() {
     </div>
   `;
   openGenericModal(html);
-}
-
-function saveCustomTurnIce() {
-  if (!userData || !userData.settings) return;
-  const val = (document.getElementById('customTurnIceInput')?.value || '').trim();
-  if (val) {
-    try {
-      const parsed = JSON.parse(val);
-      if (!Array.isArray(parsed)) {
-        alert('Inserisci un array JSON valido [...] oppure lascia vuoto.');
-        return;
-      }
-    } catch (e) {
-      alert('JSON non valido. Controlla le virgolette e le parentesi quadre [...].');
-      return;
-    }
-  }
-  userData.settings.customIceServersJson = val;
-  saveUserData();
-  AudioEngine.sfxClick();
-  alert('Impostazione server TURN salvata!');
 }
 
 function toggleSetting(key) {
