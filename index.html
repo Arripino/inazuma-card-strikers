@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.13</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.14</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -1170,20 +1170,64 @@ const ELEMENTAL_CHALLENGES = [
 
 /* ==================== ONLINE PvP ROOM & DUAL-DICE ENGINE ==================== */
 const PEER_PREFIX = 'ie-cs-room-2026-';
+const DEFAULT_ICE_SERVERS = [
+  {
+    urls: "stun:stun.relay.metered.ca:80"
+  },
+  {
+    urls: "turn:global.relay.metered.ca:80",
+    username: "8d2a1a65490ab33a42234963",
+    credential: "z9PwX5j4awi7yRyP"
+  },
+  {
+    urls: "turn:global.relay.metered.ca:80?transport=tcp",
+    username: "8d2a1a65490ab33a42234963",
+    credential: "z9PwX5j4awi7yRyP"
+  },
+  {
+    urls: "turn:global.relay.metered.ca:443",
+    username: "8d2a1a65490ab33a42234963",
+    credential: "z9PwX5j4awi7yRyP"
+  },
+  {
+    urls: "turns:global.relay.metered.ca:443?transport=tcp",
+    username: "8d2a1a65490ab33a42234963",
+    credential: "z9PwX5j4awi7yRyP"
+  },
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+  { urls: 'stun:stun2.l.google.com:19302' },
+  { urls: 'stun:stun3.l.google.com:19302' },
+  { urls: 'stun:stun4.l.google.com:19302' },
+  { urls: 'stun:global.stun.twilio.com:3478' }
+];
 const PEER_CONFIG = {
   debug: 1,
   config: {
-    iceServers: [
-      { urls: 'stun:stun.l.google.com:19302' },
-      { urls: 'stun:stun1.l.google.com:19302' },
-      { urls: 'stun:stun2.l.google.com:19302' },
-      { urls: 'stun:stun3.l.google.com:19302' },
-      { urls: 'stun:stun4.l.google.com:19302' },
-      { urls: 'stun:global.stun.twilio.com:3478' }
-    ],
+    iceServers: DEFAULT_ICE_SERVERS,
     iceCandidatePoolSize: 10
   }
 };
+
+function getActivePeerConfig() {
+  let servers = [...DEFAULT_ICE_SERVERS];
+  try {
+    const raw = userData && userData.settings && userData.settings.customIceServersJson;
+    if (raw && typeof raw === 'string' && raw.trim()) {
+      const parsed = JSON.parse(raw.trim());
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        servers = [...parsed, ...DEFAULT_ICE_SERVERS];
+      }
+    }
+  } catch (e) {}
+  return {
+    debug: 1,
+    config: {
+      iceServers: servers,
+      iceCandidatePoolSize: 10
+    }
+  };
+}
 
 let onlineState = {
   peer: null,
@@ -1301,7 +1345,7 @@ function createOnlineRoom() {
   document.getElementById('onlineConnBadge').innerHTML = '🟡 Creazione stanza...';
   document.getElementById('onlineConnBadge').style.color = '#fbbf24';
 
-  const peer = new Peer(PEER_PREFIX + codeStr, PEER_CONFIG);
+  const peer = new Peer(PEER_PREFIX + codeStr, getActivePeerConfig());
   onlineState.peer = peer;
 
   onlineState.connectTimer = setTimeout(() => {
@@ -1374,7 +1418,7 @@ function joinOnlineRoom() {
   document.getElementById('onlineConnBadge').innerHTML = '🟡 Connessione alla stanza...';
   document.getElementById('onlineConnBadge').style.color = '#fbbf24';
 
-  const peer = new Peer(PEER_CONFIG);
+  const peer = new Peer(getActivePeerConfig());
   onlineState.peer = peer;
 
   onlineState.connectTimer = setTimeout(() => {
@@ -1382,7 +1426,7 @@ function joinOnlineRoom() {
       alert('Connessione scaduta: stanza "' + codeStr + '" non raggiungibile o host non in linea. Verifica il codice e riprova.');
       leaveOnlineRoom();
     }
-  }, 14000);
+  }, 25000);
 
   peer.on('open', () => {
     document.getElementById('onlineConnBadge').innerHTML = '🟡 Ricerca stanza ' + codeStr + '...';
@@ -3582,6 +3626,15 @@ function openSettingsModal() {
         </div>
       </div>
 
+      <div style="background:#0f172a; padding:10px; border-radius:10px;">
+        <div style="font-weight:800; margin-bottom:4px;">🌐 Server TURN / ICE Personalizzato (Opzionale)</div>
+        <div style="font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">
+          Incolla qui un array JSON di <code>iceServers</code> (es. da Metered.ca) se vuoi forzare un ponte TURN su reti mobili restrittive, poi salva.
+        </div>
+        <input type="text" id="customTurnIceInput" value="${(s.customIceServersJson || '').replace(/"/g, '&quot;')}" placeholder='[{"urls":"turn:...","username":"...","credential":"..."}]' style="margin-bottom:6px;" />
+        <button class="btn-dark" style="padding:6px 10px; font-size:0.78rem;" onclick="saveCustomTurnIce()">💾 Salva Server TURN</button>
+      </div>
+
       <div style="background:#0f172a; padding:10px; border-radius:10px; display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-green" style="flex:1;" onclick="saveMatchInPlace(); alert('Dati di gioco e partita salvati!');">💾 Salva Dati Partita</button>
         <button class="btn-dark" style="flex:1;" onclick="exportBackupJSON()">📤 Esporta JSON</button>
@@ -3590,6 +3643,27 @@ function openSettingsModal() {
     </div>
   `;
   openGenericModal(html);
+}
+
+function saveCustomTurnIce() {
+  if (!userData || !userData.settings) return;
+  const val = (document.getElementById('customTurnIceInput')?.value || '').trim();
+  if (val) {
+    try {
+      const parsed = JSON.parse(val);
+      if (!Array.isArray(parsed)) {
+        alert('Inserisci un array JSON valido [...] oppure lascia vuoto.');
+        return;
+      }
+    } catch (e) {
+      alert('JSON non valido. Controlla le virgolette e le parentesi quadre [...].');
+      return;
+    }
+  }
+  userData.settings.customIceServersJson = val;
+  saveUserData();
+  AudioEngine.sfxClick();
+  alert('Impostazione server TURN salvata!');
 }
 
 function toggleSetting(key) {
