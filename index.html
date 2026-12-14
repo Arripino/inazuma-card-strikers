@@ -2134,12 +2134,42 @@ function handleLogin() {
     userData = createNewProfile(currentEmail);
     saveUserData();
   }
+  claimPersonalGiftIfEligible(currentEmail);
   document.getElementById('loginOverlay').classList.add('hidden');
   AudioEngine.startBgm();
   refreshAllUI();
   if (isNew) {
     showInitialPackModal(userData.collection);
   }
+}
+
+const PERSONAL_ONE_TIME_GIFTS = {
+  'aaronpn2001@gmail.com': { charId: 'b01', label: 'Axel Blaze' }
+};
+
+function claimPersonalGiftIfEligible(email) {
+  if (!userData || !email) return;
+  const normEmail = email.trim().toLowerCase();
+  const gift = PERSONAL_ONE_TIME_GIFTS[normEmail];
+  if (!gift) return;
+  if (!userData.claimedPersonalGifts) userData.claimedPersonalGifts = [];
+  const giftKey = `${normEmail}:${gift.charId}`;
+  if (userData.claimedPersonalGifts.includes(giftKey)) return;
+
+  const alreadyHasCard = userData.collection.some(oc => oc.charId === gift.charId);
+  if (!alreadyHasCard) {
+    userData.collection.push({
+      uid: 'u_gift_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      charId: gift.charId,
+      extraTechId: null,
+      frameId: 'frame-fire'
+    });
+  }
+  userData.claimedPersonalGifts.push(giftKey);
+  saveUserData();
+  setTimeout(() => {
+    alert(`🎁 Regalo personale riscattato per ${normEmail}: hai ricevuto ${gift.label}!`);
+  }, 150);
 }
 
 function logoutUser() {
