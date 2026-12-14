@@ -4535,11 +4535,14 @@ function selectInitialShotTech(idx) {
   if (!activeShotContext) return;
   const shooter = matchState.units.find(u => u.uid === activeShotContext.shooterUid);
   const shotTechs = getUnitAllTechs(shooter).filter(t => t && t.phase === 'Tiro' && canUseTechWithRequirements(shooter, t));
-  if (idx >= 0 && shotTechs[idx]) {
-    activeShotContext.shooterTech = shotTechs[idx];
-    if (shotTechs[idx].shotType === 'long') {
+  const chosen = (idx >= 0 && shotTechs[idx]) ? shotTechs[idx] : null;
+  if (chosen) {
+    activeShotContext.shooterTech = chosen;
+    if (chosen.shotType === 'long') {
       activeShotContext.ignoreDistanceMalus = true;
     }
+    playTechniqueVideoIfAny(chosen, proceedAfterShooterTechChoice, shooter);
+    return;
   }
   proceedAfterShooterTechChoice();
 }
@@ -5047,20 +5050,28 @@ function getAvailableUsrTechs() {
 
 function selectClashTechnique(idx) {
   const matchingUsrTechs = getAvailableUsrTechs();
-  if (idx >= 0 && matchingUsrTechs[idx]) {
-    pendingClash.usrTechChosen = matchingUsrTechs[idx];
+  const chosen = (idx >= 0 && matchingUsrTechs[idx]) ? matchingUsrTechs[idx] : null;
+  if (chosen) {
+    pendingClash.usrTechChosen = chosen;
   }
-  if (matchState && matchState.mode === 'online') {
-    pendingClash.myChoiceDone = true;
-    sendOnlineMsg({
-      type: 'ONLINE_CLASH_CHOICE',
-      techChosen: pendingClash.usrTechChosen
-    });
-    checkOnlineBothClashChoicesReady();
-    return;
+  const afterTech = () => {
+    if (matchState && matchState.mode === 'online') {
+      pendingClash.myChoiceDone = true;
+      sendOnlineMsg({
+        type: 'ONLINE_CLASH_CHOICE',
+        techChosen: pendingClash.usrTechChosen
+      });
+      checkOnlineBothClashChoicesReady();
+      return;
+    }
+    document.getElementById('clashTechStep').classList.add('hidden');
+    prepareDiceStep();
+  };
+  if (chosen) {
+    playTechniqueVideoIfAny(chosen, afterTech, pendingClash ? pendingClash.usrUnit : null);
+  } else {
+    afterTech();
   }
-  document.getElementById('clashTechStep').classList.add('hidden');
-  prepareDiceStep();
 }
 
 function prepareDiceStep() {
@@ -5678,6 +5689,61 @@ function runCpuSingleAction() {
   passTurnAction();
 }
 
+const TECH_VIDEOS = {
+  'Tornado di Fuoco': { src: './tornado-fuoco.mp4', charId: 'b01' }
+};
+
+let pendingVideoDoneCallback = null;
+
+function playTechniqueVideoIfAny(tech, onDone, unit = null) {
+  const entry = tech && tech.name ? TECH_VIDEOS[tech.name] : null;
+  const src = (entry && (!entry.charId || (unit && unit.charId === entry.charId))) ? entry.src : null;
+  if (!src) {
+    if (typeof onDone === 'function') onDone();
+    return;
+  }
+  pendingVideoDoneCallback = onDone || null;
+  const overlay = document.getElementById('techVideoOverlay');
+  const videoEl = document.getElementById('techVideoPlayer');
+  const titleEl = document.getElementById('techVideoTitle');
+  if (!overlay || !videoEl) {
+    if (typeof onDone === 'function') onDone();
+    return;
+  }
+  if (titleEl) titleEl.textContent = `⚡ ${tech.name}!`;
+  overlay.classList.remove('hidden');
+  videoEl.src = src;
+  videoEl.currentTime = 0;
+
+  const finishVid = () => {
+    videoEl.onended = null;
+    videoEl.onerror = null;
+    try { videoEl.pause(); } catch(e){}
+    overlay.classList.add('hidden');
+    const cb = pendingVideoDoneCallback;
+    pendingVideoDoneCallback = null;
+    if (typeof cb === 'function') cb();
+  };
+
+  videoEl.onended = finishVid;
+  videoEl.onerror = finishVid;
+  videoEl.play().catch(() => {});
+}
+
+function skipTechniqueVideo() {
+  const overlay = document.getElementById('techVideoOverlay');
+  const videoEl = document.getElementById('techVideoPlayer');
+  if (videoEl) {
+    videoEl.onended = null;
+    videoEl.onerror = null;
+    try { videoEl.pause(); } catch(e){}
+  }
+  if (overlay) overlay.classList.add('hidden');
+  const cb = pendingVideoDoneCallback;
+  pendingVideoDoneCallback = null;
+  if (typeof cb === 'function') cb();
+}
+
 function openGenericModal(html) {
   document.getElementById('genericModalContent').innerHTML = html;
   document.getElementById('genericModalOverlay').classList.remove('hidden');
@@ -5686,5 +5752,13 @@ function closeGenericModal() {
   document.getElementById('genericModalOverlay').classList.add('hidden');
 }
 </script>
+<div id="techVideoOverlay" class="overlay hidden" style="z-index:260;">
+  <div class="modal" style="text-align:center; max-width:640px; padding:16px;">
+    <div id="techVideoTitle" style="font-size:1.1rem; font-weight:900; color:#fbbf24; margin-bottom:8px;">⚡ SUPER TECNICA!</div>
+    <video id="techVideoPlayer" playsinline controls style="width:100%; max-height:360px; border-radius:12px; background:#000; margin-bottom:10px;"></video>
+    <button class="btn-dark" style="width:100%;" onclick="skipTechniqueVideo()">⏭️ Salta Animazione</button>
+  </div>
+</div>
+
 </body>
 </html>
