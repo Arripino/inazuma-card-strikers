@@ -258,7 +258,7 @@
 </div>
 
 <header class="topbar">
-  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.15</span></div>
+  <div class="brand">⚡ INAZUMA CARD STRIKERS <span style="font-size:0.68rem; color:#38bdf8; font-weight:700;">v5.16</span></div>
   <div class="resources">
     <button id="btnDailyRewardTop" class="btn-gold" style="padding:5px 11px; font-size:0.8rem; border-radius:999px;" onclick="openDailyRewardModal()" title="Ricompensa Giornaliera">🎁 Ricompensa Giornaliera</button>
     <span class="pill" title="Ticket Gacha">🎫 <span id="resTickets">0</span></span>
@@ -948,7 +948,7 @@ const CHARACTERS = [
   // Mark Evans -> Raro (R), stats alte/elevate (max 4-5)
   { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce (E1)', phase:'Parata', bonus:2, pt:20} },
   // Jude Sharp -> SR, stats pro (max 6)
-  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:5, atk:6, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore n°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
+  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:5, atk:6, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore N°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
   // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
   { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', shotType:'chain', bonus:1, pt:15} },
   // Malcolm Night -> Raro (R), stats alte/elevate (max 4-5)
@@ -970,8 +970,8 @@ const CHARACTERS = [
   { id:'c17', banner:0, name:'Peter Drent', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Terremoto', phase:'Difesa', bonus:2, pt:20} },
   { id:'c18', banner:0, name:'Mark Gambling "Artist"', roles:['ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:0, hair:'#9333ea', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c19', banner:0, name:'Light Nobel "Novel"', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:2, def:1, hair:'#ea580c', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tempesta di Polvere', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado Oscuro', phase:'Tiro', bonus:2, pt:20} },
-  { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Spirale Difensiva', phase:'Difesa', bonus:2, pt:20} },
+  { id:'c20', banner:0, name:'Shadow Cimmerian', roles:['ATT'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#090d16', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Dark Tornado', phase:'Tiro', shotType:'chain', bonus:2, pt:20} },
+  { id:'c21', banner:0, name:'Jim Wraith', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:1, def:3, hair:'#334155', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Difesa a Spirale', phase:'Difesa', bonus:1, pt:15} },
   { id:'c22', banner:0, name:'Jack Wallside', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muro di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   { id:'c23', banner:2, name:'Tamugan Jar', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Zanne d\'Avorio', phase:'Tiro', bonus:2, pt:20} },
   { id:'c24', banner:2, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
@@ -984,7 +984,7 @@ const CHARACTERS = [
   { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:60, tiro:5, atk:4, def:5, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:3, pt:30} },
   // R -> stats alte (<=4) ed elevate (<=5)
   { id:'b03', banner:1, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:5, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:30} },
-  { id:'b04', banner:1, name:'Xavier Foster "Xene"', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
+  { id:'b04', banner:1, name:'Xavier Foster', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:30} },
   { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scudo di Forza', phase:'Parata', bonus:3, pt:30} },
   // C -> misto basse (<=2) e medie (<=3)
   { id:'b06', banner:1, name:'Caleb Stonewall', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Finta Tagliente', phase:'Dribbling', bonus:2, pt:20} },
@@ -1003,11 +1003,11 @@ const CHARACTERS = [
   { id:'b19', banner:1, name:'Jordan Greenway "Janus"', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#15803d', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Astro-Dribbling', phase:'Dribbling', bonus:2, pt:20} },
   { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Impatto Nordico', phase:'Tiro', bonus:2, pt:20} },
   { id:'b21', banner:1, name:'Claude Beacons "Torch"', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Colpo Solare', phase:'Tiro', bonus:2, pt:20} },
-  { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:4, atk:4, def:2, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Spada di Odino', phase:'Tiro', bonus:2, pt:20} },
+  { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:4, atk:4, def:2, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Spada di Odino', phase:'Tiro', shotType:'chain', bonus:3, pt:30} },
   { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:20} },
   { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:20} },
-  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:5, atk:3, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', shotType:'long', bonus:2, pt:25} },
-  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'R', pt:50, tiro:0, atk:2, def:5, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Difesa d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
+  { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:5, atk:3, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', shotType:'long', bonus:3, pt:30} },
+  { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'R', pt:50, tiro:0, atk:2, def:5, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:"Difesa d'acciaio", phase:'Difesa', canBlock:true, bonus:4, pt:35} },
   { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'SR', pt:60, par:5, tiro:0, atk:3, def:4, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano di Luce X', phase:'Parata', bonus:4, pt:40} },
   { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Dribbling Zefiro', phase:'Dribbling', bonus:2, pt:20} },
   { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tocco Virtuoso', phase:'Dribbling', bonus:2, pt:20} },
@@ -2170,8 +2170,8 @@ function getTechPhaseDisplay(tech) {
 
   if (tech.combo) {
     const totalP = getComboTotalPlayers(tech);
-    const rolesTxt = (tech.combo.roles && tech.combo.roles.length) ? tech.combo.roles.join('/') : 'ATT/CEN';
-    label += ` · Combinata (${totalP}P: ${tech.combo.count || 1} ${rolesTxt})`;
+    const rolesTxt = (tech.combo.roles && tech.combo.roles.length) ? tech.combo.roles.join(' e/o ') : 'ATT e/o CEN';
+    label += ` · ${totalP}P: ${tech.combo.count || 1} ${rolesTxt}`;
   } else if (tech.reqDefRow || tech.reqDefenders) {
     const reqD = tech.reqDefRow || tech.reqDefenders;
     label += ` · 3P (${reqD} DIF in campo)`;
@@ -2235,8 +2235,8 @@ function openDailyRewardModal() {
   const canClaimToday = !claimedDays.includes(weekDayIdx);
 
   const cardsHTML = dayNames.map((dName, idx) => {
-    const isSeventh = idx === 6;
-    const rewardLabel = isSeventh ? '1 🎫 Ticket' : '100 🪙 Monete';
+    const isWeekendTicket = idx === 5 || idx === 6;
+    const rewardLabel = isWeekendTicket ? '1 🎫 Ticket' : '100 🪙 Monete';
     const isClaimed = claimedDays.includes(idx);
     const isToday = idx === weekDayIdx;
     const isMissed = idx < weekDayIdx && !isClaimed;
@@ -2262,8 +2262,8 @@ function openDailyRewardModal() {
     return `
       <div style="${borderStyle} border-radius:12px; padding:10px; text-align:center;">
         <div style="font-size:0.72rem; font-weight:800; color:#94a3b8;">Giorno ${idx + 1} · ${dName}</div>
-        <div style="font-size:1.3rem; margin:4px 0;">${isSeventh ? '🎫' : '🪙'}</div>
-        <div style="font-weight:900; font-size:0.86rem; color:${isSeventh ? '#38bdf8' : '#fde047'};">${rewardLabel}</div>
+        <div style="font-size:1.3rem; margin:4px 0;">${isWeekendTicket ? '🎫' : '🪙'}</div>
+        <div style="font-weight:900; font-size:0.86rem; color:${isWeekendTicket ? '#38bdf8' : '#fde047'};">${rewardLabel}</div>
         <div style="font-size:0.72rem; font-weight:800; color:${statusColor}; margin-top:4px;">${statusTxt}</div>
       </div>
     `;
@@ -2273,13 +2273,13 @@ function openDailyRewardModal() {
     <div style="text-align:center;">
       <h2 style="color:#fbbf24; font-weight:900; margin-bottom:4px;">🎁 RICOMPENSA GIORNALIERA SETTIMANALE</h2>
       <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:12px;">
-        Si riavvia ogni settimana (ogni Lunedì). Puoi riscattare solo la ricompensa del giorno attuale: <strong>100 🪙</strong> dal Giorno 1 al 6 e <strong>1 🎫</strong> il 7° giorno!
+        Si riavvia ogni settimana (ogni Lunedì). Puoi riscattare solo la ricompensa del giorno attuale: <strong>100 🪙</strong> dal Lunedì al Venerdì e <strong>1 🎫</strong> nel week-end (Sabato e Domenica)!
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; margin-bottom:14px;">
         ${cardsHTML}
       </div>
       ${canClaimToday
-        ? `<button class="btn-gold" style="width:100%; font-size:1rem; padding:12px;" onclick="claimTodayDailyReward()">🎁 RISCATTA RICOMPENSA DI OGGI (${weekDayIdx === 6 ? '+1 🎫' : '+100 🪙'})</button>`
+        ? `<button class="btn-gold" style="width:100%; font-size:1rem; padding:12px;" onclick="claimTodayDailyReward()">🎁 RISCATTA RICOMPENSA DI OGGI (${(weekDayIdx === 5 || weekDayIdx === 6) ? '+1 🎫' : '+100 🪙'})</button>`
         : `<button class="btn-dark" style="width:100%; padding:11px;" disabled>✅ Ricompensa di oggi già riscattata — Torna domani!</button>`}
     </div>
   `;
@@ -2292,7 +2292,7 @@ function claimTodayDailyReward() {
   if (userData.dailyReward.claimedDays.includes(weekDayIdx)) return;
 
   userData.dailyReward.claimedDays.push(weekDayIdx);
-  if (weekDayIdx === 6) {
+  if (weekDayIdx === 5 || weekDayIdx === 6) {
     userData.tickets += 1;
   } else {
     userData.coins += 100;
