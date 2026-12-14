@@ -2144,32 +2144,47 @@ function handleLogin() {
 }
 
 const PERSONAL_ONE_TIME_GIFTS = {
-  'aaronpn2001@gmail.com': { charId: 'b01', label: 'Axel Blaze' }
+  'aaronpn2001@gmail.com': [
+    { charId: 'b01', label: 'Axel Blaze', frameId: 'frame-fire' },
+    { charId: 'c02', label: 'Jude Sharp', frameId: 'frame-royal' },
+    { charId: 'b02', label: 'Shawn Froste', frameId: 'frame-ice' },
+    { charId: 'b27', label: 'Hector Helio', frameId: 'frame-crimson' }
+  ]
 };
 
 function claimPersonalGiftIfEligible(email) {
   if (!userData || !email) return;
   const normEmail = email.trim().toLowerCase();
-  const gift = PERSONAL_ONE_TIME_GIFTS[normEmail];
-  if (!gift) return;
+  const rawGifts = PERSONAL_ONE_TIME_GIFTS[normEmail];
+  if (!rawGifts) return;
+  const gifts = Array.isArray(rawGifts) ? rawGifts : [rawGifts];
   if (!userData.claimedPersonalGifts) userData.claimedPersonalGifts = [];
-  const giftKey = `${normEmail}:${gift.charId}`;
-  if (userData.claimedPersonalGifts.includes(giftKey)) return;
 
-  const alreadyHasCard = userData.collection.some(oc => oc.charId === gift.charId);
-  if (!alreadyHasCard) {
-    userData.collection.push({
-      uid: 'u_gift_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      charId: gift.charId,
-      extraTechId: null,
-      frameId: 'frame-fire'
-    });
+  const newlyClaimed = [];
+  gifts.forEach((gift, idx) => {
+    if (!gift || !gift.charId) return;
+    const giftKey = `${normEmail}:${gift.charId}`;
+    if (userData.claimedPersonalGifts.includes(giftKey)) return;
+
+    const alreadyHasCard = userData.collection.some(oc => oc.charId === gift.charId);
+    if (!alreadyHasCard) {
+      userData.collection.push({
+        uid: 'u_gift_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+        charId: gift.charId,
+        extraTechId: null,
+        frameId: gift.frameId || 'frame-gold'
+      });
+    }
+    userData.claimedPersonalGifts.push(giftKey);
+    newlyClaimed.push(gift.label || gift.charId);
+  });
+
+  if (newlyClaimed.length > 0) {
+    saveUserData();
+    setTimeout(() => {
+      alert(`🎁 Regalo personale riscattato per ${normEmail}: hai ricevuto ${newlyClaimed.join(', ')}!`);
+    }, 150);
   }
-  userData.claimedPersonalGifts.push(giftKey);
-  saveUserData();
-  setTimeout(() => {
-    alert(`🎁 Regalo personale riscattato per ${normEmail}: hai ricevuto ${gift.label}!`);
-  }, 150);
 }
 
 function logoutUser() {
