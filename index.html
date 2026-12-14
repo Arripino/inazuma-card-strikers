@@ -4524,6 +4524,8 @@ function attemptShoot() {
     if (shotTechs.length > 0 && Math.random() < 0.75) {
       activeShotContext.shooterTech = shotTechs[0];
       if (shotTechs[0].shotType === 'long') activeShotContext.ignoreDistanceMalus = true;
+      playTechniqueVideoIfAny(activeShotContext.shooterTech, proceedAfterShooterTechChoice, shooter);
+      return;
     }
     proceedAfterShooterTechChoice();
     return;
@@ -4741,7 +4743,7 @@ function executeChainShotRoll(partner, cTech) {
 
   AudioEngine.sfxGoal();
   logMatch(`🔗 TIRO A CATENA! ${partner.name} rilancia i dadi con ${cTech.name} (-${cTech.pt} PT): +${addedPower} sommati a ${activeShotContext.initialShotTotal} → Potenza totale tiro: ${combinedTotal}!`);
-  proceedAfterShooterTechChoice();
+  playTechniqueVideoIfAny(cTech, proceedAfterShooterTechChoice, partner);
 }
 
 function launchFinalShotClash(shooter, oppGk) {
@@ -4994,6 +4996,8 @@ function startClash(cfg, fromNetwork = false) {
       pendingClash.myChoiceDone = true;
       sendOnlineMsg({ type: 'ONLINE_CLASH_CHOICE', techChosen: pendingClash.usrTechChosen || null });
       checkOnlineBothClashChoicesReady();
+    } else if (pendingClash.cpuTechChosen) {
+      playTechniqueVideoIfAny(pendingClash.cpuTechChosen, prepareDiceStep, cpuUnit);
     } else {
       prepareDiceStep();
     }
@@ -5007,6 +5011,11 @@ function checkOnlineBothClashChoicesReady() {
   if (pendingClash.myChoiceDone && pendingClash.oppChoiceReceived) {
     pendingClash.cpuTechChosen = pendingClash.oppTechChosen;
     document.getElementById('clashTechStep').classList.add('hidden');
+    if (pendingClash.cpuTechChosen && !pendingClash._oppVidPlayed) {
+      pendingClash._oppVidPlayed = true;
+      playTechniqueVideoIfAny(pendingClash.cpuTechChosen, prepareDiceStep, pendingClash.cpuUnit);
+      return;
+    }
     prepareDiceStep();
   } else if (pendingClash.myChoiceDone) {
     const stepBox = document.getElementById('clashTechStep');
@@ -5095,6 +5104,11 @@ function selectClashTechnique(idx) {
       return;
     }
     document.getElementById('clashTechStep').classList.add('hidden');
+    if (pendingClash && pendingClash.cpuTechChosen && !pendingClash._cpuVidPlayed) {
+      pendingClash._cpuVidPlayed = true;
+      playTechniqueVideoIfAny(pendingClash.cpuTechChosen, prepareDiceStep, pendingClash.cpuUnit);
+      return;
+    }
     prepareDiceStep();
   };
   if (chosen) {
@@ -5732,6 +5746,15 @@ function playTechniqueVideoIfAny(tech, onDone, unit = null) {
   if (!src) {
     if (typeof onDone === 'function') onDone();
     return;
+  }
+  const vidKey = `${tech.name}:${unit ? unit.charId : 'any'}`;
+  if (pendingClash) {
+    if (!pendingClash._playedVideos) pendingClash._playedVideos = [];
+    if (pendingClash._playedVideos.includes(vidKey)) {
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+    pendingClash._playedVideos.push(vidKey);
   }
   pendingVideoDoneCallback = onDone || null;
   const overlay = document.getElementById('techVideoOverlay');
