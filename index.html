@@ -2156,9 +2156,107 @@ const PERSONAL_ONE_TIME_GIFTS = {
     { charId: 'c02', label: 'Jude Sharp', frameId: 'frame-royal' },
     { charId: 'b02', label: 'Shawn Froste', frameId: 'frame-ice' },
     { charId: 'b27', label: 'Hector Helio', frameId: 'frame-crimson' },
-    { coins: 1000000, label: '1.000.000 Monete (🪙)', giftId: 'coins_1000000' }
+    { coins: 1000000, label: '1.000.000 Monete (🪙)', giftId: 'coins_1000000' },
+    { friendshipGift: true, giftName: 'Regalo amicizia', coins: 7500, pickOneRare: true }
+  ],
+  'cleysaikou@gmail.com': [
+    { friendshipGift: true, giftName: 'Regalo amicizia', coins: 7500, pickOneRare: true }
   ]
 };
+
+let pendingFriendshipPicker = null;
+
+function openFriendshipRarePickerModal(normEmail, giftName, bonusCoins, giftKey) {
+  const rareChars = CHARACTERS.filter(c => c.realRarity === 'R');
+  pendingFriendshipPicker = { normEmail, giftName, bonusCoins, giftKey, chosenCharId: null };
+
+  const cardsHtml = rareChars.map(c => {
+    const owned = userData.collection.some(oc => oc.charId === c.id);
+    return `
+      <div id="rarePickCard_${c.id}" onclick="selectFriendshipRareChar('${c.id}')" style="border-radius:14px; cursor:pointer; transition:transform 0.12s ease;">
+        ${buildCardHTML(c, {
+          onclick: `selectFriendshipRareChar('${c.id}')`,
+          footer: `<div style="text-align:center; font-size:0.68rem; font-weight:800; color:${owned ? '#38bdf8' : '#4ade80'};">${owned ? '✓ Già in collezione' : '✨ Raro (R)'}</div>`
+        })}
+      </div>
+    `;
+  }).join('');
+
+  const html = `
+    <div style="text-align:center;">
+      <h2 style="color:#fbbf24; font-weight:900; margin-bottom:4px;">🎁 ${giftName}</h2>
+      <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">
+        Ricevi <strong>+${bonusCoins.toLocaleString('it-IT')} 🪙</strong> e scegli <strong>1 solo Personaggio Raro (R)</strong> tra tutti i Rari disponibili nel gioco:
+      </p>
+      <div class="card-grid" style="margin-bottom:14px;">
+        ${cardsHtml}
+      </div>
+      <button id="btnConfirmFriendshipRare" class="btn-gold" style="width:100%; padding:12px; font-size:1rem;" disabled onclick="confirmFriendshipRareSelection()">
+        ✅ CONFERMA SCELTA (1 RARO + ${bonusCoins.toLocaleString('it-IT')} 🪙)
+      </button>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function selectFriendshipRareChar(charId) {
+  if (!pendingFriendshipPicker) return;
+  pendingFriendshipPicker.chosenCharId = charId;
+  AudioEngine.sfxClick();
+  const rareChars = CHARACTERS.filter(c => c.realRarity === 'R');
+  rareChars.forEach(c => {
+    const el = document.getElementById('rarePickCard_' + c.id);
+    if (!el) return;
+    if (c.id === charId) {
+      el.style.outline = '3px solid #fde047';
+      el.style.transform = 'scale(1.03)';
+      el.style.borderRadius = '15px';
+    } else {
+      el.style.outline = 'none';
+      el.style.transform = 'none';
+    }
+  });
+  const btn = document.getElementById('btnConfirmFriendshipRare');
+  if (btn) btn.disabled = false;
+}
+
+function confirmFriendshipRareSelection() {
+  if (!pendingFriendshipPicker || !pendingFriendshipPicker.chosenCharId || !userData) return;
+  const { normEmail, giftName, bonusCoins, giftKey, chosenCharId } = pendingFriendshipPicker;
+  const ch = getChar(chosenCharId);
+  if (!ch) return;
+
+  if (!userData.claimedPersonalGifts) userData.claimedPersonalGifts = [];
+  if (userData.claimedPersonalGifts.includes(giftKey)) {
+    pendingFriendshipPicker = null;
+    closeGenericModal();
+    return;
+  }
+
+  userData.coins = (userData.coins || 0) + (bonusCoins || 0);
+  const alreadyOwned = userData.collection.some(oc => oc.charId === ch.id);
+  let dupNote = '';
+  if (!alreadyOwned) {
+    userData.collection.push({
+      uid: 'u_friend_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      charId: ch.id,
+      extraTechId: null,
+      frameId: null
+    });
+  } else {
+    const refund = 100;
+    userData.coins += refund;
+    dupNote = ` (già posseduto: +${refund} 🪙 doppione)`;
+  }
+
+  userData.claimedPersonalGifts.push(giftKey);
+  pendingFriendshipPicker = null;
+  saveUserData();
+  AudioEngine.sfxGoal();
+  closeGenericModal();
+  renderTeamAndCollection();
+  alert(`🎁 "${giftName}" riscattato per ${normEmail}: hai scelto ${ch.name} [R]${dupNote} e ricevuto +${(bonusCoins || 0).toLocaleString('it-IT')} 🪙!`);
+}
 
 function claimPersonalGiftIfEligible(email) {
   if (!userData || !email) return;
@@ -2169,8 +2267,17 @@ function claimPersonalGiftIfEligible(email) {
   if (!userData.claimedPersonalGifts) userData.claimedPersonalGifts = [];
 
   const newlyClaimed = [];
+  let deferredFriendshipGift = null;
+
   gifts.forEach((gift, idx) => {
     if (!gift) return;
+    if (gift.friendshipGift) {
+      const friendKey = `${normEmail}:friendship_gift_v1`;
+      if (!userData.claimedPersonalGifts.includes(friendKey)) {
+        deferredFriendshipGift = { gift, friendKey };
+      }
+      return;
+    }
     if (gift.coins) {
       const coinKey = `${normEmail}:${gift.giftId || ('coins_' + gift.coins)}`;
       if (userData.claimedPersonalGifts.includes(coinKey)) return;
@@ -2201,6 +2308,13 @@ function claimPersonalGiftIfEligible(email) {
     setTimeout(() => {
       alert(`🎁 Regalo personale riscattato per ${normEmail}: hai ricevuto ${newlyClaimed.join(', ')}!`);
     }, 150);
+  }
+
+  if (deferredFriendshipGift) {
+    const { gift, friendKey } = deferredFriendshipGift;
+    setTimeout(() => {
+      openFriendshipRarePickerModal(normEmail, gift.giftName || 'Regalo amicizia', gift.coins || 7500, friendKey);
+    }, newlyClaimed.length > 0 ? 450 : 120);
   }
 }
 
