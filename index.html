@@ -2155,7 +2155,8 @@ const PERSONAL_ONE_TIME_GIFTS = {
     { charId: 'b01', label: 'Axel Blaze', frameId: 'frame-fire' },
     { charId: 'c02', label: 'Jude Sharp', frameId: 'frame-royal' },
     { charId: 'b02', label: 'Shawn Froste', frameId: 'frame-ice' },
-    { charId: 'b27', label: 'Hector Helio', frameId: 'frame-crimson' }
+    { charId: 'b27', label: 'Hector Helio', frameId: 'frame-crimson' },
+    { coins: 1000000, label: '1.000.000 Monete (🪙)', giftId: 'coins_1000000' }
   ]
 };
 
@@ -2169,7 +2170,16 @@ function claimPersonalGiftIfEligible(email) {
 
   const newlyClaimed = [];
   gifts.forEach((gift, idx) => {
-    if (!gift || !gift.charId) return;
+    if (!gift) return;
+    if (gift.coins) {
+      const coinKey = `${normEmail}:${gift.giftId || ('coins_' + gift.coins)}`;
+      if (userData.claimedPersonalGifts.includes(coinKey)) return;
+      userData.coins = (userData.coins || 0) + gift.coins;
+      userData.claimedPersonalGifts.push(coinKey);
+      newlyClaimed.push(gift.label || (`+${gift.coins} Monete (🪙)`));
+      return;
+    }
+    if (!gift.charId) return;
     const giftKey = `${normEmail}:${gift.charId}`;
     if (userData.claimedPersonalGifts.includes(giftKey)) return;
 
@@ -5774,7 +5784,8 @@ function runCpuSingleAction() {
 
 const TECH_VIDEOS = {
   'Tornado di Fuoco': { src: './tornado-fuoco.mp4', charId: 'b01' },
-  'Pinguino Imperatore N°2': { src: './pinguino-imperatore-2.mp4', charId: 'c02' }
+  'Pinguino Imperatore N°2': { src: './pinguino-imperatore-2.mp4', charId: 'c02' },
+  'Leopardo delle Nevi': { src: './leopardo-delle-nevi.mp4', charId: 'g01' }
 };
 
 let pendingVideoDoneCallback = null;
