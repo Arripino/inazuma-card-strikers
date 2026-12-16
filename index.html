@@ -1002,8 +1002,8 @@ const CHARACTERS = [
   { id:'b10', banner:1, name:'Scott Banyan', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#38bdf8', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Turbina rotante', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   { id:'b11', banner:0, name:'Bobby Shearer', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scivolata micidiale', phase:'Difesa', bonus:1, pt:10} },
   { id:'b12', banner:0, name:'William Glass', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, par:0, tiro:0, atk:0, def:0, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', customTechSlots:2, tech:null },
-  { id:'b13', banner:0, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Vortice Rapido', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'b15', banner:0, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
+  { id:'b13', banner:0, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Vortice implacabile', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'b15', banner:0, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:2, def:0, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro fulminante', phase:'Tiro', bonus:1, pt:10} },
   { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:1, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Attacco Volante', phase:'Difesa', canBlock:true, bonus:3, pt:35} },
   { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Super blocco difensivo', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:1, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:20} },
@@ -3521,26 +3521,26 @@ function equipFrameToCard(uid, fid) {
 const BANNERS = [
   {
     id: 0,
-    title: '⚡ POOL INIZIALE (26 Carte Ufficiali)',
-    desc: 'Il set classico con i protagonisti della Raimon e della Royal Academy.',
-    ratesText: 'Probabilità: SR 1.0% · R 10.0% · C 89.0%',
-    srRate: 0.01, rRate: 0.10,
+    title: '⚡ POOL INIZIALE (26 Carte + Monete & Ticket)',
+    desc: 'Il set classico con i protagonisti della Raimon, Royal Academy e premi extra in Monete e Ticket.',
+    ratesText: 'Probabilità Uguali: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
+    srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
     featuredIds: ['b01', 'c02', 'c01', 'c04', 'b12']
   },
   {
     id: 1,
-    title: '🔥 SFIDA DEI CAMPIONI (24 Carte Ufficiali)',
-    desc: 'Banner ad alta difficoltà con Shawn Froste [SR], Hector Helio [SR], Byron Love [R], Xavier Foster [R], Paolo Bianchi [R], Edgar Partinus [R] e Thiago Torres [R]!',
-    ratesText: 'Probabilità Estreme: SR 0.5% · R 3.5% · C 96.0%',
-    srRate: 0.005, rRate: 0.035,
+    title: '🔥 SFIDA DEI CAMPIONI (24 Carte + Monete & Ticket)',
+    desc: 'Banner con Shawn Froste [SR], Hector Helio [SR], Byron Love [R], Xavier Foster [R], Paolo Bianchi [R], Edgar Partinus [R], Thiago Torres [R] e premi extra!',
+    ratesText: 'Probabilità Uguali: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
+    srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
     featuredIds: ['b02', 'b27', 'b03', 'b04', 'b22', 'b25', 'b26']
   },
   {
     id: 2,
-    title: '🌟 GO & ARES: NUOVE STELLE (29 Carte Ufficiali)',
-    desc: 'Include Heath Moore [SR], Sol Daystar, Bailong e i talenti GO & Ares!',
-    ratesText: 'Probabilità: SR 1.0% · R 8.0% · C 91.0%',
-    srRate: 0.01, rRate: 0.08,
+    title: '🌟 GO & ARES: NUOVE STELLE (29 Carte + Monete & Ticket)',
+    desc: 'Include Heath Moore [SR], Sol Daystar, Bailong, i talenti GO & Ares e premi extra in Monete e Ticket!',
+    ratesText: 'Probabilità Uguali: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
+    srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
     featuredIds: ['g18', 'g04', 'g05', 'g10', 'c08', 'c14']
   }
 ];
@@ -3582,6 +3582,65 @@ function openBannerInfoModal(roleFilter = 'ALL') {
   openGenericModal(html);
 }
 
+function rollGachaCoinReward() {
+  // 100 to 500 coins weighted toward smaller amounts
+  const tiers = [
+    { amt: 100, w: 30 },
+    { amt: 150, w: 22 },
+    { amt: 200, w: 18 },
+    { amt: 250, w: 12 },
+    { amt: 300, w: 8 },
+    { amt: 400, w: 6 },
+    { amt: 500, w: 4 }
+  ];
+  const totalW = tiers.reduce((acc, t) => acc + t.w, 0);
+  let r = Math.random() * totalW;
+  for (const t of tiers) {
+    r -= t.w;
+    if (r <= 0) return t.amt;
+  }
+  return 100;
+}
+
+function rollGachaTicketReward() {
+  // 1 to 3 tickets, strictly rarer than coins and weighted toward 1 ticket
+  const r = Math.random();
+  if (r < 0.75) return 1;
+  if (r < 0.95) return 2;
+  return 3;
+}
+
+function renderGachaItemRewardHTML(item) {
+  const isTicket = item.rewardType === 'ticket';
+  const icon = isTicket ? '🎫' : '🪙';
+  const title = isTicket
+    ? `+${item.amount} ${item.amount === 1 ? 'Ticket' : 'Ticket'}`
+    : `+${item.amount} Monete`;
+  const subBadge = isTicket ? 'PREMIO RARO · TICKET' : 'PREMIO EXTRA · MONETE';
+  const borderCol = isTicket ? '#38bdf8' : '#f59e0b';
+  const bgGrad = isTicket
+    ? 'linear-gradient(160deg, #0c2a4a, #0f172a)'
+    : 'linear-gradient(160deg, #2b1d06, #0f172a)';
+  return `
+    <div class="tcg-card" style="border-color:${borderCol}; background:${bgGrad}; justify-content:space-between; text-align:center; min-height:215px; cursor:default;">
+      <div class="card-top">
+        <span class="badge-role" style="background:${isTicket ? '#0284c7' : '#d97706'};">${isTicket ? 'TICKET' : 'MONETE'}</span>
+        <span style="color:${borderCol};">${isTicket ? 'RARO' : 'EXTRA'}</span>
+        <span>${icon}</span>
+      </div>
+      <div class="sprite-box" style="flex-direction:column; gap:4px;">
+        <div style="font-size:2.4rem; line-height:1;">${icon}</div>
+        <div style="font-size:0.72rem; font-weight:800; color:#cbd5e1;">${isTicket ? (item.amount === 1 ? '1 Ticket Gacha' : `${item.amount} Ticket Gacha`) : `${item.amount} Monete Negozio`}</div>
+      </div>
+      <div class="card-name" style="color:${borderCol}; font-size:0.9rem;">${title}</div>
+      <div class="tech-chip" style="text-align:center; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.18); color:#f8fafc;">
+        ${subBadge}
+      </div>
+      <div style="font-size:0.68rem; color:#4ade80; font-weight:800;">✓ Aggiunto al saldo!</div>
+    </div>
+  `;
+}
+
 function pullGacha(count) {
   if (userData.tickets < count) {
     alert(`Ti servono ${count} Ticket (🎫) per questa estrazione! Vinci partite per ottenerne altri.`);
@@ -3589,6 +3648,11 @@ function pullGacha(count) {
   }
   userData.tickets -= count;
   const b = BANNERS[selectedBannerIdx];
+  const srRate = b.srRate ?? 0.005;
+  const rRate = b.rRate ?? 0.020;
+  const ticketRate = b.ticketRate ?? 0.025;
+  const coinRate = b.coinRate ?? 0.120;
+
   const pool = CHARACTERS.filter(c => c.banner === b.id);
   const poolSR = pool.filter(c => c.realRarity === 'SR');
   const poolR = pool.filter(c => c.realRarity === 'R');
@@ -3596,44 +3660,98 @@ function pullGacha(count) {
 
   const results = [];
   let dupCoins = 0;
+  let bonusCoinsTotal = 0;
+  let bonusTicketsTotal = 0;
 
   for (let i = 0; i < count; i++) {
     const roll = Math.random();
-    let bucket = poolC;
-    if (roll < b.srRate && poolSR.length) bucket = poolSR;
-    else if (roll < b.srRate + b.rRate && poolR.length) bucket = poolR;
 
-    const chosen = bucket[Math.floor(Math.random() * bucket.length)];
-    const alreadyOwned = userData.collection.some(oc => oc.charId === chosen.id);
-    if (alreadyOwned) {
-      const refund = chosen.realRarity === 'SR' ? 250 : chosen.realRarity === 'R' ? 100 : 40;
-      dupCoins += refund;
-      userData.coins += refund;
-      results.push({ char: chosen, isDuplicate: true, refund });
+    if (roll < srRate && poolSR.length) {
+      const chosen = poolSR[Math.floor(Math.random() * poolSR.length)];
+      const alreadyOwned = userData.collection.some(oc => oc.charId === chosen.id);
+      if (alreadyOwned) {
+        const refund = 250;
+        dupCoins += refund;
+        userData.coins += refund;
+        results.push({ kind: 'char', char: chosen, isDuplicate: true, refund });
+      } else {
+        userData.collection.push({
+          uid: 'u_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2,6),
+          charId: chosen.id,
+          extraTechId: null,
+          frameId: null
+        });
+        results.push({ kind: 'char', char: chosen, isDuplicate: false, refund: 0 });
+      }
+    } else if (roll < srRate + rRate && poolR.length) {
+      const chosen = poolR[Math.floor(Math.random() * poolR.length)];
+      const alreadyOwned = userData.collection.some(oc => oc.charId === chosen.id);
+      if (alreadyOwned) {
+        const refund = 100;
+        dupCoins += refund;
+        userData.coins += refund;
+        results.push({ kind: 'char', char: chosen, isDuplicate: true, refund });
+      } else {
+        userData.collection.push({
+          uid: 'u_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2,6),
+          charId: chosen.id,
+          extraTechId: null,
+          frameId: null
+        });
+        results.push({ kind: 'char', char: chosen, isDuplicate: false, refund: 0 });
+      }
+    } else if (roll < srRate + rRate + ticketRate) {
+      const tAmt = rollGachaTicketReward();
+      userData.tickets += tAmt;
+      bonusTicketsTotal += tAmt;
+      results.push({ kind: 'item', rewardType: 'ticket', amount: tAmt });
+    } else if (roll < srRate + rRate + ticketRate + coinRate) {
+      const cAmt = rollGachaCoinReward();
+      userData.coins += cAmt;
+      bonusCoinsTotal += cAmt;
+      results.push({ kind: 'item', rewardType: 'coins', amount: cAmt });
     } else {
-      userData.collection.push({
-        uid: 'u_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2,6),
-        charId: chosen.id,
-        extraTechId: null,
-        frameId: null
-      });
-      results.push({ char: chosen, isDuplicate: false, refund: 0 });
+      const fallbackPool = poolC.length ? poolC : pool;
+      const chosen = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+      const alreadyOwned = userData.collection.some(oc => oc.charId === chosen.id);
+      if (alreadyOwned) {
+        const refund = chosen.realRarity === 'SR' ? 250 : chosen.realRarity === 'R' ? 100 : 40;
+        dupCoins += refund;
+        userData.coins += refund;
+        results.push({ kind: 'char', char: chosen, isDuplicate: true, refund });
+      } else {
+        userData.collection.push({
+          uid: 'u_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2,6),
+          charId: chosen.id,
+          extraTechId: null,
+          frameId: null
+        });
+        results.push({ kind: 'char', char: chosen, isDuplicate: false, refund: 0 });
+      }
     }
   }
 
   saveUserData();
   AudioEngine.sfxGoal();
 
+  const summaryParts = [];
+  if (bonusCoinsTotal > 0) summaryParts.push(`+${bonusCoinsTotal} 🪙 trovati`);
+  if (bonusTicketsTotal > 0) summaryParts.push(`+${bonusTicketsTotal} 🎫 trovati`);
+  if (dupCoins > 0) summaryParts.push(`+${dupCoins} 🪙 da doppioni`);
+
   const html = `
     <div style="text-align:center;">
       <h2 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">🎰 RISULTATO ESTRAZIONE (${count}x)</h2>
-      ${dupCoins > 0 ? `<div style="color:#fde047; font-size:0.84rem; margin-bottom:10px;">Doppioni convertiti automaticamente in <strong>+${dupCoins} 🪙</strong>!</div>` : ''}
+      ${summaryParts.length > 0 ? `<div style="color:#fde047; font-size:0.84rem; margin-bottom:10px;">Riepilogo extra: <strong>${summaryParts.join(' · ')}</strong>!</div>` : ''}
       <div class="card-grid" style="margin-bottom:14px;">
-        ${results.map(r => buildCardHTML(r.char, {
-          footer: r.isDuplicate
-            ? `<div style="text-align:center; font-size:0.68rem; color:#fbbf24; font-weight:800;">Doppione (+${r.refund} 🪙)</div>`
-            : `<div style="text-align:center; font-size:0.68rem; color:#4ade80; font-weight:800;">✨ NUOVA CARTA!</div>`
-        })).join('')}
+        ${results.map(r => {
+          if (r.kind === 'item') return renderGachaItemRewardHTML(r);
+          return buildCardHTML(r.char, {
+            footer: r.isDuplicate
+              ? `<div style="text-align:center; font-size:0.68rem; color:#fbbf24; font-weight:800;">Doppione (+${r.refund} 🪙)</div>`
+              : `<div style="text-align:center; font-size:0.68rem; color:#4ade80; font-weight:800;">✨ NUOVA CARTA!</div>`
+          });
+        }).join('')}
       </div>
       <button class="btn-primary" style="width:100%;" onclick="closeGenericModal()">Ottimo!</button>
     </div>
