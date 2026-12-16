@@ -62,7 +62,8 @@
 
   .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
   .tcg-card {
-    position: relative; border-radius: 14px; padding: 8px; background: linear-gradient(160deg, #1e293b, #0f172a);
+    position: relative; width: 100%; max-width: 100%; min-width: 0; border-radius: 14px; padding: 8px;
+    background: linear-gradient(160deg, #1e293b, #0f172a);
     border: 2px solid #475569; display: flex; flex-direction: column; gap: 5px; cursor: pointer;
     transition: transform 0.14s ease, box-shadow 0.14s ease; overflow: hidden;
   }
@@ -89,9 +90,9 @@
   .role-ATT { background: #dc2626; }
   .badge-elem { padding: 2px 6px; border-radius: 6px; font-size: 0.7rem; background: rgba(255,255,255,0.1); }
   .sprite-box {
-    height: 86px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 92px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle, rgba(255,255,255,0.09) 0%, rgba(15,23,42,0.85) 100%);
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; flex-shrink: 0;
   }
   .sprite-box svg { width: 68px; height: 68px; image-rendering: pixelated; }
   .sprite-box img.custom-art { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
@@ -674,10 +675,10 @@
     <div id="clashTitle" style="font-size:1.15rem; font-weight:900; color:#fbbf24; margin-bottom:4px;">⚔️ SCONTRO IN CAMPO!</div>
     <div id="clashSubtitle" style="font-size:0.82rem; color:#cbd5e1; margin-bottom:12px;"></div>
 
-    <div style="display:flex; justify-content:space-around; align-items:center; gap:10px; margin-bottom:14px;">
-      <div id="clashUsrCard" style="flex:1;"></div>
-      <div style="font-weight:900; font-size:1.2rem; color:#f59e0b;">VS</div>
-      <div id="clashCpuCard" style="flex:1;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:stretch; gap:8px; margin-bottom:14px;">
+      <div id="clashUsrCard" style="flex:1 1 0; min-width:0; max-width:calc(50% - 22px); display:flex;"></div>
+      <div style="font-weight:900; font-size:1.15rem; color:#f59e0b; display:flex; align-items:center; flex-shrink:0;">VS</div>
+      <div id="clashCpuCard" style="flex:1 1 0; min-width:0; max-width:calc(50% - 22px); display:flex;"></div>
     </div>
 
     <div id="clashTechStep" class="hidden" style="background:rgba(56,189,248,0.12); border:1px solid #38bdf8; border-radius:12px; padding:12px; margin-bottom:12px;">
@@ -4545,7 +4546,7 @@ function renderMatchPitch() {
               </div>
               ${!isMulti ? `<div class="token-sprite">${renderArtwork(ch, true)}</div>` : ''}
               <div class="token-name">${u.name}</div>
-              ${u.hasBall ? `<div class="ball-badge">⚽</div>` : ''}
+              ${u.hasBall ? `<div class="ball-badge">${(u.roles && u.roles.includes('POR') && (u.gkHoldTurns || 0) > 0) ? `⚽${u.gkHoldTurns}` : '⚽'}</div>` : ''}
               ${u.koTurns > 0 ? `<div class="ko-badge">K.O. (${u.koTurns})</div>` : ''}
             </div>
           `;
@@ -4634,6 +4635,7 @@ function handleCellClick(r, c) {
 
 function executePass(fromUnit, toUnit) {
   fromUnit.hasBall = false;
+  fromUnit.gkHoldTurns = 0;
   toUnit.hasBall = true;
   selectedUnitUid = toUnit.uid;
   matchActionMode = 'move';
@@ -5647,7 +5649,12 @@ function finishClashModal() {
       pc.attacker.hasBall = false;
       pc.attacker.koTurns = 2;
       pc.defender.hasBall = true;
-      logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}! ${pc.attacker.name} va K.O. per 2 turni!`);
+      if (pc.defender.roles && pc.defender.roles.includes('POR')) {
+        pc.defender.gkHoldTurns = 3;
+        logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}! Può tenere la palla tra le mani per massimo 3 turni. ${pc.attacker.name} va K.O. per 2 turni!`);
+      } else {
+        logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}! ${pc.attacker.name} va K.O. per 2 turni!`);
+      }
       advanceTurn();
       return;
     }
@@ -5739,6 +5746,7 @@ function handleGoalScored(scoringSide, scorerName) {
   matchState.units.forEach(u => {
     if (u.onBench) return;
     u.hasBall = false;
+    u.gkHoldTurns = 0;
     u.koTurns = 0;
     if (u.side === 'usr') {
       const p = usrCoords[uIdx++] || {r:5,c:1};
@@ -5890,6 +5898,37 @@ function advanceTurn() {
   matchState.units.forEach(u => {
     if (u.side === nextSide && !u.onBench && u.koTurns > 0) u.koTurns--;
   });
+
+  const gkHolder = matchState.units.find(
+    u => u.side === nextSide && !u.onBench && u.hasBall && u.roles && u.roles.includes('POR') && (u.gkHoldTurns || 0) > 0
+  );
+  if (gkHolder) {
+    gkHolder.gkHoldTurns = Math.max(0, (gkHolder.gkHoldTurns || 0) - 1);
+    if (gkHolder.gkHoldTurns === 0) {
+      const teammates = matchState.units.filter(
+        t => t.side === nextSide && !t.onBench && t.uid !== gkHolder.uid && t.koTurns === 0
+      );
+      if (teammates.length > 0) {
+        teammates.sort((a, b) => (nextSide === 'usr' ? a.r - b.r : b.r - a.r));
+        const targetMate = teammates[0];
+        gkHolder.hasBall = false;
+        targetMate.hasBall = true;
+        logMatch(`⏱️ Tempo scaduto (max 3 turni palla in mano)! ${gkHolder.name} rinvia/passa la palla a ${targetMate.name}.`);
+      } else {
+        const oppSide = nextSide === 'usr' ? 'cpu' : 'usr';
+        const oppOutfield = matchState.units.find(o => o.side === oppSide && !o.onBench && o.koTurns === 0 && !(o.r === 0 && o.c === 1) && !(o.r === 7 && o.c === 1));
+        gkHolder.hasBall = false;
+        if (oppOutfield) {
+          oppOutfield.hasBall = true;
+          logMatch(`⏱️ Tempo scaduto (max 3 turni palla in mano)! Il rinvio di ${gkHolder.name} finisce a ${oppOutfield.name}.`);
+        } else {
+          logMatch(`⏱️ Tempo scaduto (max 3 turni palla in mano)! ${gkHolder.name} rilascia il pallone.`);
+        }
+      }
+    } else {
+      logMatch(`🧤 ${gkHolder.name} ha la palla tra le mani (turni rimanenti di possesso: ${gkHolder.gkHoldTurns}/3).`);
+    }
+  }
 
   matchState.turn = nextSide;
   matchState.moveCount++;
