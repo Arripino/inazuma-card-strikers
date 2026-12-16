@@ -325,6 +325,27 @@
         </div>
       </div>
 
+      <div class="panel" style="border-color:rgba(245,158,11,0.55); background:linear-gradient(135deg, rgba(120,53,15,0.22), rgba(15,23,42,0.96));">
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('gauntlet')">
+          <span>⚔️ Percorso 5 Sfide Consecutive (Squadra Su Misura · Premio Finale 3.500 🪙 + 40 🎫)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="gauntletProgressPill" class="pill" style="color:#fbbf24;">Tappa 1/5</span>
+            <span id="gauntletAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="gauntletAccordionBody" class="hidden" style="margin-top:12px;">
+          <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
+            Affronta <strong>5 partite consecutive</strong> a difficoltà crescente. Prima di ogni tappa componi la tua squadra con la tua collezione: i personaggi usati restano <strong>bloccati per le tappe successive</strong> finché non completi il percorso. Nessun premio intermedio: alla vittoria della 5ª tappa ricevi <strong>+3.500 🪙 e +40 🎫</strong>! Se perdi una partita, riparti dalla <strong>Tappa 1</strong>.
+          </p>
+          <div id="gauntletStatusSummary" style="background:#090d16; border:1px solid rgba(251,191,36,0.3); border-radius:10px; padding:10px; margin-bottom:10px; font-size:0.8rem; color:#fde68a;"></div>
+          <div id="gauntletList" class="grid-2" style="margin-bottom:10px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnGauntletNextStep" class="btn-gold" style="flex:1; min-width:200px; padding:11px;" onclick="openGauntletBuilderModal()">🛠️ Componi Squadra & Gioca Tappa</button>
+            <button id="btnGauntletResetRun" class="btn-dark" onclick="resetGauntletRun(true)">🔄 Riavvia Percorso da Tappa 1</button>
+          </div>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('ladder')">
           <span>🏆 Scala Sfida CPU (8 Squadre Progressive)</span>
@@ -3093,6 +3114,7 @@ function renderArenaLobby() {
   const progPill = document.getElementById('elementalProgressPill');
   if (progPill) progPill.textContent = `${unlockedCount}/4 Completate`;
 
+  renderGauntletPanel();
   const elemListEl = document.getElementById('elementalList');
   if (elemListEl) {
     elemListEl.innerHTML = ELEMENTAL_CHALLENGES.map((ec, i) => {
@@ -5929,6 +5951,76 @@ function unlockNextChallengeStageIfWon(playerWon) {
 }
 
 function endMatchVictory(playerWon) {
+  if (matchState && matchState.mode === 'gauntlet') {
+    const gr = ensureGauntletRunState();
+    const stageIdx = typeof matchState.challengeIndex === 'number' ? matchState.challengeIndex : gr.currentStage;
+    const finalUsr = matchState.scoreUsr;
+    const finalCpu = matchState.scoreCpu;
+    matchState.savedMatch = null;
+    userData.savedMatch = null;
+
+    let modalTitle = '';
+    let modalDesc = '';
+    let modalRewardPill = '';
+    let modalIcon = '';
+
+    if (!playerWon) {
+      // Loss resets the entire 5-stage gauntlet run back to stage 1 and unlocks all characters
+      userData.gauntletRun = {
+        currentStage: 0,
+        lockedCharIds: [],
+        draftSelection: { formation: '1-2-1', starters: [null,null,null,null,null], bench: [null,null] }
+      };
+      saveUserData();
+      modalIcon = '💔';
+      modalTitle = `SCONFITTA ALLA TAPPA ${stageIdx + 1}/5!`;
+      modalDesc = `Risultato: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. Hai perso una partita del Percorso: riparti dalla <strong>Tappa 1</strong> e i personaggi bloccati sono stati liberati.`;
+      modalRewardPill = 'Ricompense: 0 🪙 · 0 🎫 (Premi solo a fine Tappa 5)';
+    } else if (stageIdx >= GAUNTLET_TEAMS.length - 1) {
+      // Completed all 5 stages! Grant grand prize: 3500 coins + 40 tickets
+      const grandCoins = 3500;
+      const grandTickets = 40;
+      userData.coins += grandCoins;
+      userData.tickets += grandTickets;
+      userData.gauntletRun = {
+        currentStage: 0,
+        lockedCharIds: [],
+        draftSelection: { formation: '1-2-1', starters: [null,null,null,null,null], bench: [null,null] }
+      };
+      saveUserData();
+      AudioEngine.sfxGoal();
+      modalIcon = '👑';
+      modalTitle = 'PERCORSO 5 SFIDE COMPLETATO!';
+      modalDesc = `Risultato Finale Tappa 5: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. Hai superato tutte e 5 le tappe!`;
+      modalRewardPill = `GRAN PREMIO FINALE: +${grandCoins.toLocaleString('it-IT')} 🪙 · +${grandTickets} 🎫`;
+    } else {
+      // Won stage 1..4: advance to next stage, keep lockedCharIds, NO intermediate rewards
+      gr.currentStage = stageIdx + 1;
+      saveUserData();
+      AudioEngine.sfxGoal();
+      modalIcon = '🏆';
+      modalTitle = `TAPPA ${stageIdx + 1}/5 SUPERATA!`;
+      modalDesc = `Risultato: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. I giocatori schierati restano bloccati per le prossime tappe; componi la nuova squadra per la <strong>Tappa ${stageIdx + 2}/5</strong>!`;
+      modalRewardPill = 'Nessun premio intermedio — Gran Premio alla Tappa 5: +3.500 🪙 · +40 🎫';
+    }
+
+    document.getElementById('matchScreen').classList.add('hidden');
+    document.getElementById('arenaLobby').classList.remove('hidden');
+    renderArenaLobby();
+
+    openGenericModal(`
+      <div style="text-align:center;">
+        <div style="font-size:2.6rem; margin-bottom:6px;">${modalIcon}</div>
+        <h2 style="color:#fbbf24; font-weight:900; margin-bottom:6px;">${modalTitle}</h2>
+        <p style="font-size:0.9rem; color:#e2e8f0; margin-bottom:12px;">${modalDesc}</p>
+        <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.88rem;">${modalRewardPill}</div>
+        <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
+      </div>
+    `);
+    matchState = null;
+    return;
+  }
+
   const coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
   const tickets = playerWon ? matchState.rewardTickets : 0;
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
@@ -5969,6 +6061,10 @@ function endMatchByTurnLimit() {
   const isDraw = usrScore === cpuScore;
   const playerWon = usrScore > cpuScore;
 
+  if (matchState.mode === 'gauntlet' && !playerWon) {
+    endMatchVictory(false);
+    return;
+  }
   const coins = isDraw
     ? Math.round(matchState.rewardCoins * 0.5)
     : (playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25));
@@ -6192,6 +6288,419 @@ function skipTechniqueVideo() {
   const cb = pendingVideoDoneCallback;
   pendingVideoDoneCallback = null;
   if (typeof cb === 'function') cb();
+}
+
+
+const GAUNTLET_TEAMS = [
+  { stage: 1, name: 'Tappa 1 · Accademia Stellare (Liv. 1)', diffLabel: 'Base / Debole', aiLevel: 1, ids: ['c11','c21','c10','c13','c09'] },
+  { stage: 2, name: 'Tappa 2 · Royal Academy Junior (Liv. 2)', diffLabel: 'Media', aiLevel: 2, ids: ['b05','c04','c02','c05','b06'] },
+  { stage: 3, name: 'Tappa 3 · Alius Academy Elite (Liv. 2)', diffLabel: 'Alta', aiLevel: 2, ids: ['b18','c17','b19','b20','b21'] },
+  { stage: 4, name: 'Tappa 4 · Selezione Europea & Campioni (Liv. 3)', diffLabel: 'Molto Alta', aiLevel: 3, ids: ['b09','b26','b03','b22','b25'] },
+  { stage: 5, name: 'Tappa 5 · Impero Finale Inazuma (Liv. 3)', diffLabel: 'Estrema', aiLevel: 3, ids: ['b27','b02','c02','b01','b04'] }
+];
+
+function ensureGauntletRunState() {
+  if (!userData) return null;
+  if (!userData.gauntletRun || typeof userData.gauntletRun !== 'object') {
+    userData.gauntletRun = {
+      currentStage: 0, // 0..4 (index in GAUNTLET_TEAMS)
+      lockedCharIds: [],
+      draftSelection: {
+        formation: '1-2-1',
+        starters: [null, null, null, null, null],
+        bench: [null, null]
+      }
+    };
+  }
+  if (typeof userData.gauntletRun.currentStage !== 'number' || userData.gauntletRun.currentStage < 0 || userData.gauntletRun.currentStage >= GAUNTLET_TEAMS.length) {
+    userData.gauntletRun.currentStage = 0;
+  }
+  if (!Array.isArray(userData.gauntletRun.lockedCharIds)) {
+    userData.gauntletRun.lockedCharIds = [];
+  }
+  if (!userData.gauntletRun.draftSelection) {
+    userData.gauntletRun.draftSelection = { formation: '1-2-1', starters: [null,null,null,null,null], bench: [null,null] };
+  }
+  // Prune any draftSelection uids that are no longer in collection or belong to a locked charId
+  const validUids = new Set((userData.collection || []).map(c => c.uid));
+  const lockedSet = new Set(userData.gauntletRun.lockedCharIds);
+  const sanitizeUid = (u) => {
+    if (!u || !validUids.has(u)) return null;
+    const oc = getOwnedCard(u);
+    if (!oc || lockedSet.has(oc.charId)) return null;
+    return u;
+  };
+  userData.gauntletRun.draftSelection.starters = (userData.gauntletRun.draftSelection.starters || [null,null,null,null,null]).slice(0,5).map(sanitizeUid);
+  while (userData.gauntletRun.draftSelection.starters.length < 5) userData.gauntletRun.draftSelection.starters.push(null);
+  userData.gauntletRun.draftSelection.bench = (userData.gauntletRun.draftSelection.bench || [null,null]).slice(0,2).map(sanitizeUid);
+  while (userData.gauntletRun.draftSelection.bench.length < 2) userData.gauntletRun.draftSelection.bench.push(null);
+
+  return userData.gauntletRun;
+}
+
+function resetGauntletRun(askConfirm = false) {
+  if (!userData) return;
+  if (askConfirm && !confirm('Vuoi davvero azzerare il Percorso 5 Sfide e ripartire dalla Tappa 1 sbloccando tutti i personaggi?')) {
+    return;
+  }
+  userData.gauntletRun = {
+    currentStage: 0,
+    lockedCharIds: [],
+    draftSelection: {
+      formation: '1-2-1',
+      starters: [null, null, null, null, null],
+      bench: [null, null]
+    }
+  };
+  saveUserData();
+  AudioEngine.sfxClick();
+  renderArenaLobby();
+}
+
+function renderGauntletPanel() {
+  const gr = ensureGauntletRunState();
+  if (!gr) return;
+  const stageIdx = gr.currentStage;
+  const curStageObj = GAUNTLET_TEAMS[stageIdx] || GAUNTLET_TEAMS[0];
+  const lockedNames = gr.lockedCharIds.map(cid => getChar(cid)?.name).filter(Boolean);
+
+  const pill = document.getElementById('gauntletProgressPill');
+  if (pill) pill.textContent = `Tappa ${stageIdx + 1}/5`;
+
+  const sumEl = document.getElementById('gauntletStatusSummary');
+  if (sumEl) {
+    sumEl.innerHTML = `
+      <div><strong>Prossima Sfida:</strong> ${curStageObj.name} · Difficoltà: <strong>${curStageObj.diffLabel}</strong></div>
+      <div style="margin-top:3px; color:#cbd5e1;">
+        Personaggi bloccati in questo percorso (${lockedNames.length}): <strong>${lockedNames.length ? lockedNames.join(', ') : 'Nessuno'}</strong>
+      </div>
+      <div style="margin-top:3px; color:#4ade80;">
+        Ricompensa finale (solo al completamento della 5ª tappa): <strong>+3.500 🪙 Monete</strong> e <strong>+40 🎫 Ticket</strong>
+      </div>
+    `;
+  }
+
+  const listEl = document.getElementById('gauntletList');
+  if (listEl) {
+    listEl.innerHTML = GAUNTLET_TEAMS.map((gt, i) => {
+      const isDone = i < stageIdx;
+      const isCurrent = i === stageIdx;
+      const borderCol = isDone ? 'rgba(16,185,129,0.5)' : (isCurrent ? 'rgba(251,191,36,0.65)' : 'rgba(255,255,255,0.1)');
+      const statusBadge = isDone ? '✅ Superata' : (isCurrent ? '⚡ Prossima' : '🔒 Successiva');
+      return `
+        <div style="background:#0f172a; border:1px solid ${borderCol}; border-radius:12px; padding:10px; opacity:${(isDone || isCurrent) ? '1' : '0.68'};">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="font-weight:900; font-size:0.86rem; color:#f8fafc;">${gt.name}</div>
+            <span class="pill" style="font-size:0.7rem;">${statusBadge}</span>
+          </div>
+          <div style="font-size:0.74rem; color:#94a3b8; margin-top:3px;">
+            Difficoltà: <strong>${gt.diffLabel}</strong> · Premio tappa: <em>Solo a fine Tappa 5</em>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const btnNext = document.getElementById('btnGauntletNextStep');
+  if (btnNext) {
+    btnNext.textContent = `🛠️ Componi Squadra & Avvia ${curStageObj.name}`;
+  }
+}
+
+let gauntletBuilderSlotTarget = null; // { type: 'starter'|'bench', idx: number, role: string }
+
+function openGauntletBuilderModal() {
+  const gr = ensureGauntletRunState();
+  if (!gr) return;
+  const stageIdx = gr.currentStage;
+  const stageObj = GAUNTLET_TEAMS[stageIdx];
+  const posDefs = defaultFormationPositions(gr.draftSelection.formation || '1-2-1');
+  const lockedSet = new Set(gr.lockedCharIds);
+
+  const startersHTML = posDefs.map((p, idx) => {
+    const uid = gr.draftSelection.starters[idx];
+    const oc = uid ? getOwnedCard(uid) : null;
+    if (oc) {
+      return `
+        <div style="width:152px;">
+          ${buildCardHTML(oc, {
+            onclick: `openGauntletCardPicker('starter', ${idx}, '${p.slotRole}')`,
+            footer: `<div style="text-align:center; font-size:0.65rem; color:#fde047; font-weight:800;">${p.slotRole} · Tocca per cambiare</div>`
+          })}
+        </div>
+      `;
+    }
+    return `
+      <div class="tactical-empty-slot" style="width:152px; min-height:150px;" onclick="openGauntletCardPicker('starter', ${idx}, '${p.slotRole}')">
+        <div style="font-size:1.25rem;">➕</div>
+        <div style="font-weight:900; font-size:0.8rem; color:#fde047;">${p.slotRole}</div>
+        <div style="font-size:0.64rem; color:#cbd5e1;">Scegli titolare</div>
+      </div>
+    `;
+  }).join('');
+
+  const benchHTML = [0, 1].map(bIdx => {
+    const uid = gr.draftSelection.bench[bIdx];
+    const oc = uid ? getOwnedCard(uid) : null;
+    if (oc) {
+      return `
+        <div style="width:152px;">
+          ${buildCardHTML(oc, {
+            onclick: `openGauntletCardPicker('bench', ${bIdx}, 'ANY')`,
+            footer: `<div style="text-align:center; font-size:0.65rem; color:#38bdf8; font-weight:800;">Panchina #${bIdx+1} · Cambia</div>`
+          })}
+        </div>
+      `;
+    }
+    return `
+      <div class="tactical-empty-slot" style="width:152px; min-height:150px;" onclick="openGauntletCardPicker('bench', ${bIdx}, 'ANY')">
+        <div style="font-size:1.25rem;">➕</div>
+        <div style="font-weight:900; font-size:0.8rem; color:#38bdf8;">Panchina #${bIdx+1}</div>
+        <div style="font-size:0.64rem; color:#cbd5e1;">Opzionale</div>
+      </div>
+    `;
+  }).join('');
+
+  const lockedCardsList = userData.collection.filter(oc => lockedSet.has(oc.charId));
+  const starterCount = gr.draftSelection.starters.filter(Boolean).length;
+
+  const html = `
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div>
+          <h3 style="color:#fbbf24; font-weight:900; font-size:1.1rem;">⚔️ ${stageObj.name} — Componi la Tua Squadra</h3>
+          <div style="font-size:0.78rem; color:#cbd5e1;">
+            Titolari selezionati: <strong>${starterCount}/5</strong> · I giocatori usati in questa partita verranno <strong>bloccati</strong> fino al completamento o riavvio del percorso.
+          </div>
+        </div>
+        <select style="width:auto;" onchange="changeGauntletDraftFormation(this.value)">
+          <option value="1-2-1" ${gr.draftSelection.formation==='1-2-1'?'selected':''}>Modulo 1-2-1</option>
+          <option value="2-1-1" ${gr.draftSelection.formation==='2-1-1'?'selected':''}>Modulo 2-1-1</option>
+          <option value="1-1-2" ${gr.draftSelection.formation==='1-1-2'?'selected':''}>Modulo 1-1-2</option>
+          <option value="2-2" ${gr.draftSelection.formation==='2-2'?'selected':''}>Modulo 2-2</option>
+          <option value="1-3" ${gr.draftSelection.formation==='1-3'?'selected':''}>Modulo 1-3</option>
+        </select>
+      </div>
+
+      <div style="font-size:0.8rem; font-weight:800; color:#fde047; margin-bottom:6px;">5 TITOLARI OBBLIGATORI:</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:12px;">
+        ${startersHTML}
+      </div>
+
+      <div style="font-size:0.8rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">PANCHINA (OPZIONALE, MAX 2):</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:14px;">
+        ${benchHTML}
+      </div>
+
+      ${lockedCardsList.length ? `
+        <div style="background:#1c1218; border:1px solid rgba(244,63,94,0.35); border-radius:10px; padding:8px 10px; margin-bottom:12px; font-size:0.76rem; color:#fda4af;">
+          🔒 Giocatori già bloccati in questo percorso: <strong>${lockedCardsList.map(oc => getChar(oc.charId)?.name).filter(Boolean).join(', ')}</strong>
+        </div>
+      ` : ''}
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-gold" style="flex:1; padding:12px; font-size:0.95rem;" ${starterCount < 5 ? 'disabled' : ''} onclick="startGauntletStageMatch()">
+          ⚡ SCENDI IN CAMPO (${stageObj.name})
+        </button>
+        <button class="btn-dark" onclick="clearGauntletDraft()">🗑️ Svuota</button>
+        <button class="btn-dark" onclick="closeGenericModal()">Chiudi</button>
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function changeGauntletDraftFormation(form) {
+  const gr = ensureGauntletRunState();
+  gr.draftSelection.formation = form;
+  saveUserData();
+  openGauntletBuilderModal();
+}
+
+function clearGauntletDraft() {
+  const gr = ensureGauntletRunState();
+  gr.draftSelection.starters = [null, null, null, null, null];
+  gr.draftSelection.bench = [null, null];
+  saveUserData();
+  openGauntletBuilderModal();
+}
+
+function openGauntletCardPicker(type, idx, requiredRole) {
+  gauntletBuilderSlotTarget = { type, idx, requiredRole };
+  const gr = ensureGauntletRunState();
+  const lockedSet = new Set(gr.lockedCharIds);
+  const currentUid = type === 'starter' ? gr.draftSelection.starters[idx] : gr.draftSelection.bench[idx];
+  const selectedUids = [...gr.draftSelection.starters, ...gr.draftSelection.bench].filter(Boolean);
+  const selectedCharIds = selectedUids
+    .filter(u => u !== currentUid)
+    .map(u => getOwnedCard(u)?.charId)
+    .filter(Boolean);
+
+  const available = userData.collection.filter(oc => {
+    if (lockedSet.has(oc.charId)) return false;
+    if (selectedUids.includes(oc.uid)) return false;
+    if (selectedCharIds.includes(oc.charId)) return false;
+    const ch = getChar(oc.charId);
+    if (!ch) return false;
+    if (requiredRole === 'ANY') return true;
+    return ch.roles.includes(requiredRole);
+  });
+
+  const html = `
+    <div>
+      <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">
+        Scegli Giocatore per il Percorso (${type === 'starter' ? 'Ruolo ' + requiredRole : 'Panchina'})
+      </h3>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        ${currentUid ? `<button class="btn-danger" onclick="assignGauntletDraftCard(null)">🗑️ Rimuovi da Slot</button>` : ''}
+        <button class="btn-dark" onclick="openGauntletBuilderModal()">↩️ Torna alla Squadra</button>
+      </div>
+      <div class="card-grid">
+        ${available.length ? available.map(oc => buildCardHTML(oc, {
+          onclick: `assignGauntletDraftCard('${oc.uid}')`
+        })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun giocatore libero disponibile per questo slot (controlla i bloccati o già scelti).</p>'}
+      </div>
+    </div>
+  `;
+  openGenericModal(html);
+}
+
+function assignGauntletDraftCard(uid) {
+  const gr = ensureGauntletRunState();
+  const target = gauntletBuilderSlotTarget;
+  if (!gr || !target) return;
+  const arr = target.type === 'starter' ? gr.draftSelection.starters : gr.draftSelection.bench;
+  arr[target.idx] = uid || null;
+  saveUserData();
+  gauntletBuilderSlotTarget = null;
+  openGauntletBuilderModal();
+}
+
+function startGauntletStageMatch() {
+  const gr = ensureGauntletRunState();
+  if (!gr) return;
+  const starterUids = gr.draftSelection.starters.filter(Boolean);
+  if (starterUids.length < 5) {
+    alert('Devi selezionare tutti e 5 i titolari per iniziare la tappa!');
+    return;
+  }
+
+  const stageIdx = gr.currentStage;
+  const stageObj = GAUNTLET_TEAMS[stageIdx] || GAUNTLET_TEAMS[0];
+  const usedInThisMatchUids = [...gr.draftSelection.starters, ...gr.draftSelection.bench].filter(Boolean);
+  const usedInThisMatchCharIds = usedInThisMatchUids.map(u => getOwnedCard(u)?.charId).filter(Boolean);
+
+  // Lock characters used in this stage for subsequent stages of the run
+  usedInThisMatchCharIds.forEach(cid => {
+    if (!gr.lockedCharIds.includes(cid)) gr.lockedCharIds.push(cid);
+  });
+  const capturedStarters = [...starterUids];
+  const capturedBench = [...(userData.gauntletRun.draftSelection.bench || [null, null]).filter(Boolean)].slice(0, 2);
+
+  userData.gauntletRun.draftSelection.starters = [null, null, null, null, null];
+  userData.gauntletRun.draftSelection.bench = [null, null];
+  saveUserData();
+  closeGenericModal();
+
+  const posDefs = defaultFormationPositions(gr.draftSelection.formation || '1-2-1');
+  const units = [];
+
+  capturedStarters.forEach((uid, idx) => {
+    const oc = getOwnedCard(uid);
+    const c = getChar(oc.charId);
+    const p = posDefs[idx];
+    const eff = getEffectiveStatsForOwned(oc, c);
+    units.push({
+      uid: oc.uid,
+      side: 'usr',
+      charId: c.id,
+      name: c.name,
+      roles: c.roles,
+      elem: c.elem,
+      pt: eff.pt,
+      maxPt: eff.pt,
+      par: eff.par,
+      tiro: eff.tiro,
+      atk: eff.atk,
+      def: eff.def,
+      tech: c.tech,
+      extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
+      extraTech2: oc.extraTechId2 ? getShopTech(oc.extraTechId2) : null,
+      frameId: oc.frameId,
+      r: p.r,
+      c: p.c,
+      hasBall: idx === 4,
+      koTurns: 0,
+      onBench: false
+    });
+  });
+
+  capturedBench.forEach((uid, bIdx) => {
+    const bu = buildBenchUnitFromUid(uid, 'usr', bIdx);
+    bu.onBench = true;
+    units.push(bu);
+  });
+
+  const oppCoords = [
+    { r:0, c:1 },
+    { r:1, c:1 },
+    { r:2, c:0 },
+    { r:2, c:2 },
+    { r:3, c:1 }
+  ];
+  stageObj.ids.forEach((cid, idx) => {
+    const c = getChar(cid);
+    const coord = oppCoords[idx];
+    units.push({
+      uid: 'g_opp_' + stageIdx + '_' + idx,
+      side: 'cpu',
+      charId: c.id,
+      name: c.name,
+      roles: c.roles,
+      elem: c.elem,
+      pt: c.pt,
+      maxPt: c.pt,
+      par: c.par || 0,
+      tiro: c.tiro || 0,
+      atk: c.atk,
+      def: c.def,
+      tech: c.tech,
+      extraTech: null,
+      frameId: stageIdx >= 3 ? 'frame-crimson' : (stageIdx >= 1 ? 'frame-gold' : null),
+      r: coord.r,
+      c: coord.c,
+      hasBall: false,
+      koTurns: 0,
+      onBench: false
+    });
+  });
+
+  matchState = {
+    mode: 'gauntlet',
+    challengeIndex: stageIdx,
+    title: `⚔️ ${stageObj.name}`,
+    rewardCoins: 0,
+    rewardTickets: 0,
+    aiLevel: stageObj.aiLevel,
+    turn: 'usr',
+    moveCount: 1,
+    scoreUsr: 0,
+    scoreCpu: 0,
+    tutorialStep: 0,
+    units,
+    logs: [`⚔️ ${stageObj.name} (${stageObj.diffLabel}) avviata! Ricompense solo al completamento di tutte e 5 le tappe; se perdi, riparti dalla Tappa 1!`]
+  };
+
+  const ballHolder = units.find(u => u.side === 'usr' && !u.onBench && u.hasBall);
+  selectedUnitUid = ballHolder ? ballHolder.uid : units.find(u => u.side === 'usr' && !u.onBench).uid;
+  matchActionMode = 'move';
+
+  userData.savedMatch = matchState;
+  saveUserData();
+
+  document.getElementById('arenaLobby').classList.add('hidden');
+  document.getElementById('matchScreen').classList.remove('hidden');
+  renderMatchPitch();
 }
 
 function openGenericModal(html) {
