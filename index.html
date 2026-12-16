@@ -327,7 +327,7 @@
 
       <div class="panel" style="border-color:rgba(245,158,11,0.55); background:linear-gradient(135deg, rgba(120,53,15,0.22), rgba(15,23,42,0.96));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('gauntlet')">
-          <span>⚔️ Percorso 5 Sfide Consecutive (Squadra Su Misura · Premio Finale 3.500 🪙 + 40 🎫)</span>
+          <span>🗼 Scalata della Torre (5 Tappe · Premio Finale 3.500 🪙 + 40 🎫)</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="gauntletProgressPill" class="pill" style="color:#fbbf24;">Tappa 1/5</span>
             <span id="gauntletAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -592,8 +592,8 @@
     <div class="panel">
       <div class="filter-bar">
         <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (26 Carte)</button>
-        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
-        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (29 Carte)</button>
+        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (25 Carte)</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (30 Carte)</button>
       </div>
 
       <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
@@ -1036,10 +1036,11 @@ const CHARACTERS = [
   { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:"Tiro dell'Unicorno", phase:'Tiro', bonus:4, pt:45, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true }} },
   { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:5, atk:4, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', shotType:'long', bonus:3, pt:30} },
   { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'R', pt:50, tiro:0, atk:2, def:5, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:"Difesa d'acciaio", phase:'Difesa', canBlock:true, bonus:4, pt:35} },
-  { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'SR', pt:65, par:6, tiro:0, atk:3, def:4, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano di Luce X', phase:'Parata', bonus:4, pt:40} },
+  { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Montagna', realRarity:'SR', pt:65, par:6, tiro:0, atk:3, def:4, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano di Luce X', phase:'Parata', bonus:4, pt:40} },
   { id:'b28', banner:1, name:'Arion Sherwind', roles:['CEN'], elem:'Vento', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Giro di Vento', phase:'Dribbling', bonus:1, pt:10} },
   { id:'b29', banner:1, name:'Riccardo Di Rigo', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Sonoro', phase:'Tiro', shotType:'chain', bonus:1, pt:15} },
   { id:'b30', banner:1, name:'Gabriel Garcia', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Cinta di Nebbia', phase:'Difesa', bonus:1, pt:10} },
+  { id:'b31', banner:1, name:'Hidetoshi Nakata', roles:['CEN'], elem:'Montagna', rarity:'R', realRarity:'R', pt:55, tiro:4, atk:4, def:3, hair:'#92400e', kit:'#1e3a8a', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Calcio impavido', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
 
   // --- BANNER 2: GO & ARES: NUOVE STELLE (28 Carte nel gacha + 2 Speciali SR in Negozio) ---
   // R -> stats alte (<=4) ed elevate (<=5)
@@ -1070,6 +1071,7 @@ const CHARACTERS = [
   { id:'g28', banner:2, name:'Sandra Fischer', roles:['POR'], elem:'Vento', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#0d9488', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano d\'acqua', phase:'Parata', bonus:1, pt:10} },
   { id:'g30', banner:2, name:'Zack Avalon', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Kabuki', phase:'Tiro', bonus:1, pt:10} },
   { id:'g31', banner:2, name:'Jean-Pierre Lapin', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata volante', phase:'Parata', bonus:2, pt:20} }
+  { id:'g32', banner:2, name:'Bay Laurel', roles:['CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Triangolo ZZ', phase:'Tiro', bonus:5, pt:35, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
 ];
 
 const SPECIAL_CHARS_DATA = {
@@ -3545,23 +3547,23 @@ const BANNERS = [
     id: 0,
     title: '⚡ POOL INIZIALE (26 Carte + Monete & Ticket)',
     desc: 'Il set classico con i protagonisti della Raimon, Royal Academy e premi extra in Monete e Ticket.',
-    ratesText: 'Probabilità Uguali: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
+    ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
     featuredIds: ['b01', 'c02', 'c01', 'c04', 'b12']
   },
   {
     id: 1,
-    title: '🔥 SFIDA DEI CAMPIONI (24 Carte + Monete & Ticket)',
+    title: '🔥 SFIDA DEI CAMPIONI (25 Carte + Monete & Ticket)',
     desc: 'Banner con Shawn Froste [SR], Hector Helio [SR], Byron Love [R], Xavier Foster [R], Paolo Bianchi [R], Edgar Partinus [R], Thiago Torres [R] e premi extra!',
-    ratesText: 'Probabilità Uguali: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
+    ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
     featuredIds: ['b02', 'b27', 'b03', 'b04', 'b22', 'b25', 'b26']
   },
   {
     id: 2,
-    title: '🌟 GO & ARES: NUOVE STELLE (29 Carte + Monete & Ticket)',
+    title: '🌟 GO & ARES: NUOVE STELLE (30 Carte + Monete & Ticket)',
     desc: 'Include Heath Moore [SR], Sol Daystar, Bailong, i talenti GO & Ares e premi extra in Monete e Ticket!',
-    ratesText: 'Probabilità Uguali: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
+    ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
     featuredIds: ['g18', 'g04', 'g05', 'g10', 'c08', 'c14']
   }
@@ -5974,7 +5976,7 @@ function endMatchVictory(playerWon) {
       saveUserData();
       modalIcon = '💔';
       modalTitle = `SCONFITTA ALLA TAPPA ${stageIdx + 1}/5!`;
-      modalDesc = `Risultato: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. Hai perso una partita del Percorso: riparti dalla <strong>Tappa 1</strong> e i personaggi bloccati sono stati liberati.`;
+      modalDesc = `Risultato: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. Hai perso una partita della Scalata della Torre: riparti dalla <strong>Tappa 1</strong> e i personaggi bloccati sono stati liberati.`;
       modalRewardPill = 'Ricompense: 0 🪙 · 0 🎫 (Premi solo a fine Tappa 5)';
     } else if (stageIdx >= GAUNTLET_TEAMS.length - 1) {
       // Completed all 5 stages! Grant grand prize: 3500 coins + 40 tickets
@@ -5990,7 +5992,7 @@ function endMatchVictory(playerWon) {
       saveUserData();
       AudioEngine.sfxGoal();
       modalIcon = '👑';
-      modalTitle = 'PERCORSO 5 SFIDE COMPLETATO!';
+      modalTitle = 'SCALATA DELLA TORRE COMPLETATA!';
       modalDesc = `Risultato Finale Tappa 5: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. Hai superato tutte e 5 le tappe!`;
       modalRewardPill = `GRAN PREMIO FINALE: +${grandCoins.toLocaleString('it-IT')} 🪙 · +${grandTickets} 🎫`;
     } else {
@@ -6000,7 +6002,7 @@ function endMatchVictory(playerWon) {
       AudioEngine.sfxGoal();
       modalIcon = '🏆';
       modalTitle = `TAPPA ${stageIdx + 1}/5 SUPERATA!`;
-      modalDesc = `Risultato: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. I giocatori schierati restano bloccati per le prossime tappe; componi la nuova squadra per la <strong>Tappa ${stageIdx + 2}/5</strong>!`;
+      modalDesc = `Risultato: <strong>TU ${finalUsr} - ${finalCpu} AVV</strong>. I giocatori schierati restano bloccati per le prossime tappe della Torre; componi la nuova squadra per la <strong>Tappa ${stageIdx + 2}/5</strong>!`;
       modalRewardPill = 'Nessun premio intermedio — Gran Premio alla Tappa 5: +3.500 🪙 · +40 🎫';
     }
 
@@ -6340,7 +6342,7 @@ function ensureGauntletRunState() {
 
 function resetGauntletRun(askConfirm = false) {
   if (!userData) return;
-  if (askConfirm && !confirm('Vuoi davvero azzerare il Percorso 5 Sfide e ripartire dalla Tappa 1 sbloccando tutti i personaggi?')) {
+  if (askConfirm && !confirm('Vuoi davvero azzerare la Scalata della Torre e ripartire dalla Tappa 1 sbloccando tutti i personaggi?')) {
     return;
   }
   userData.gauntletRun = {
@@ -6372,7 +6374,7 @@ function renderGauntletPanel() {
     sumEl.innerHTML = `
       <div><strong>Prossima Sfida:</strong> ${curStageObj.name} · Difficoltà: <strong>${curStageObj.diffLabel}</strong></div>
       <div style="margin-top:3px; color:#cbd5e1;">
-        Personaggi bloccati in questo percorso (${lockedNames.length}): <strong>${lockedNames.length ? lockedNames.join(', ') : 'Nessuno'}</strong>
+        Personaggi bloccati nella Scalata della Torre (${lockedNames.length}): <strong>${lockedNames.length ? lockedNames.join(', ') : 'Nessuno'}</strong>
       </div>
       <div style="margin-top:3px; color:#4ade80;">
         Ricompensa finale (solo al completamento della 5ª tappa): <strong>+3.500 🪙 Monete</strong> e <strong>+40 🎫 Ticket</strong>
@@ -6470,7 +6472,7 @@ function openGauntletBuilderModal() {
         <div>
           <h3 style="color:#fbbf24; font-weight:900; font-size:1.1rem;">⚔️ ${stageObj.name} — Componi la Tua Squadra</h3>
           <div style="font-size:0.78rem; color:#cbd5e1;">
-            Titolari selezionati: <strong>${starterCount}/5</strong> · I giocatori usati in questa partita verranno <strong>bloccati</strong> fino al completamento o riavvio del percorso.
+            Titolari selezionati: <strong>${starterCount}/5</strong> · I giocatori usati in questa partita verranno <strong>bloccati</strong> fino al completamento o riavvio della Scalata della Torre.
           </div>
         </div>
         <select style="width:auto;" onchange="changeGauntletDraftFormation(this.value)">
@@ -6549,7 +6551,7 @@ function openGauntletCardPicker(type, idx, requiredRole) {
   const html = `
     <div>
       <h3 style="color:#fbbf24; font-weight:900; margin-bottom:8px;">
-        Scegli Giocatore per il Percorso (${type === 'starter' ? 'Ruolo ' + requiredRole : 'Panchina'})
+        Scegli Giocatore per la Scalata della Torre (${type === 'starter' ? 'Ruolo ' + requiredRole : 'Panchina'})
       </h3>
       <div style="display:flex; gap:8px; margin-bottom:10px;">
         ${currentUid ? `<button class="btn-danger" onclick="assignGauntletDraftCard(null)">🗑️ Rimuovi da Slot</button>` : ''}
@@ -6557,7 +6559,7 @@ function openGauntletCardPicker(type, idx, requiredRole) {
       </div>
       <div class="card-grid">
         ${available.length ? available.map(oc => buildCardHTML(oc, {
-          onclick: `assignGauntletDraftCard('${oc.uid}')`
+          onTap: `assignGauntletDraftCard('${oc.uid}')`
         })).join('') : '<p style="color:#94a3b8; font-size:0.82rem;">Nessun giocatore libero disponibile per questo slot (controlla i bloccati o già scelti).</p>'}
       </div>
     </div>
@@ -6688,7 +6690,7 @@ function startGauntletStageMatch() {
     scoreCpu: 0,
     tutorialStep: 0,
     units,
-    logs: [`⚔️ ${stageObj.name} (${stageObj.diffLabel}) avviata! Ricompense solo al completamento di tutte e 5 le tappe; se perdi, riparti dalla Tappa 1!`]
+    logs: [`⚔️ ${stageObj.name} (${stageObj.diffLabel}) avviata! Ricompense solo al completamento di tutte e 5 le tappe della Scalata della Torre; se perdi, riparti dalla Tappa 1!`]
   };
 
   const ballHolder = units.find(u => u.side === 'usr' && !u.onBench && u.hasBall);
