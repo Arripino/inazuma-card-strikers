@@ -569,9 +569,9 @@
   <section id="tab-gacha" class="hidden">
     <div class="panel">
       <div class="filter-bar">
-        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (22 Carte)</button>
-        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (28 Carte)</button>
-        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (35 Carte)</button>
+        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (26 Carte)</button>
+        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (33 Carte)</button>
       </div>
 
       <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
@@ -984,6 +984,7 @@ const CHARACTERS = [
   { id:'c24', banner:2, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Contrasto Duro', phase:'Difesa', bonus:1, pt:10} },
   // Toad Ironside -> Fuoco, Dribbling Illusorio (Dribbling +2), Comune (max 3)
   { id:'c25', banner:0, name:'Toad Ironside', roles:['DIF'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:20} },
+  { id:'c26', banner:0, name:'Steve Grim', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rovesciata Volante', phase:'Tiro', bonus:1, pt:10} },
 
   // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
   // SR -> stats pro (max 6)
@@ -999,11 +1000,10 @@ const CHARACTERS = [
   { id:'b08', banner:1, name:'Hurley Kane', roles:['DIF'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:3, def:3, hair:'#f472b6', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Onda inarrestabile', phase:'Tiro', shotType:'long', bonus:2, pt:25} },
   { id:'b09', banner:1, name:'Darren LaChance', roles:['POR'], elem:'Albero', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:3, hair:'#92400e', kit:'#166534', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano del Colosso', phase:'Parata', bonus:2, pt:20} },
   { id:'b10', banner:1, name:'Scott Banyan', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#38bdf8', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Turbina rotante', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
-  { id:'b11', banner:1, name:'Bobby Shearer', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scivolata micidiale', phase:'Difesa', bonus:1, pt:10} },
+  { id:'b11', banner:0, name:'Bobby Shearer', roles:['DIF'], elem:'Albero', realRarity:'C', pt:45, tiro:1, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scivolata micidiale', phase:'Difesa', bonus:1, pt:10} },
   { id:'b12', banner:0, name:'William Glass', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, par:0, tiro:0, atk:0, def:0, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', customTechSlots:2, tech:null },
-  { id:'b13', banner:1, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Vortice Rapido', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'b14', banner:1, name:'Max Carson', roles:['CEN'], elem:'Vento', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Finta Veloce', phase:'Dribbling', bonus:1, pt:10} },
-  { id:'b15', banner:1, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
+  { id:'b13', banner:0, name:'Tim Saunders', roles:['CEN'], elem:'Albero', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#451a03', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Vortice Rapido', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'b15', banner:0, name:'Sam Kincaid', roles:['CEN'], elem:'Fuoco', realRarity:'C', pt:40, tiro:3, atk:2, def:2, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Granata', phase:'Tiro', bonus:1, pt:10} },
   { id:'b16', banner:1, name:'Archer Hawkins', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:1, def:3, hair:'#1e293b', kit:'#1d4ed8', trim:'#ef4444', acc:'spiky', passive:'', tech:{name:'Attacco Volante', phase:'Difesa', canBlock:true, bonus:3, pt:35} },
   { id:'b17', banner:1, name:'Thor Stoutberg', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:2, def:3, hair:'#451a03', kit:'#1d4ed8', trim:'#ef4444', acc:'none', passive:'', tech:{name:'Super blocco difensivo', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   { id:'b18', banner:1, name:'Dave Quagmire "Dvalin"', roles:['POR'], elem:'Fuoco', realRarity:'C', pt:45, par:3, tiro:0, atk:2, def:1, hair:'#312e81', kit:'#312e81', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Trivella Spaziale', phase:'Parata', bonus:2, pt:20} },
@@ -1011,8 +1011,8 @@ const CHARACTERS = [
   { id:'b20', banner:1, name:'Bryce Whitingale "Gazelle"', roles:['ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#e2e8f0', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Sfera di ghiaccio', phase:'Tiro', shotType:'chain', bonus:3, pt:35} },
   { id:'b21', banner:1, name:'Claude Beacons "Torch"', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:50, tiro:3, atk:3, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Palla di fuoco', phase:'Tiro', bonus:3, pt:30} },
   { id:'b22', banner:1, name:'Paolo Bianchi', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:4, atk:4, def:2, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Spada di Odino', phase:'Tiro', shotType:'chain', bonus:3, pt:30} },
-  { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:2, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Passo Stellare', phase:'Dribbling', bonus:2, pt:20} },
-  { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Tiro Supersonico', phase:'Tiro', bonus:2, pt:20} },
+  { id:'b23', banner:1, name:'Mark Krueger', roles:['CEN'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:3, def:2, hair:'#ca8a04', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Volo di Icaro', phase:'Dribbling', bonus:3, pt:35, combo:{ count:1, roles:['ATT','CEN','DIF'], sameSideOnly:true }} },
+  { id:'b24', banner:1, name:'Dylan Keith', roles:['ATT'], elem:'Fuoco', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#f59e0b', kit:'#1e3a8a', trim:'#dc2626', acc:'none', passive:'', tech:{name:"Tiro dell'Unicorno", phase:'Tiro', bonus:4, pt:45, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true }} },
   { id:'b25', banner:1, name:'Edgar Partinus', roles:['ATT'], elem:'Albero', realRarity:'R', pt:50, tiro:5, atk:4, def:1, hair:'#38bdf8', kit:'#f8fafc', trim:'#dc2626', acc:'none', passive:'', tech:{name:'Excalibur', phase:'Tiro', shotType:'long', bonus:3, pt:30} },
   { id:'b26', banner:1, name:'Thiago Torres', roles:['DIF'], elem:'Montagna', realRarity:'R', pt:50, tiro:0, atk:2, def:5, hair:'#451a03', kit:'#0284c7', trim:'#f8fafc', acc:'none', passive:'', tech:{name:"Difesa d'acciaio", phase:'Difesa', canBlock:true, bonus:4, pt:35} },
   { id:'b27', banner:1, name:'Hector Helio', roles:['POR'], elem:'Fuoco', realRarity:'SR', pt:65, par:6, tiro:0, atk:3, def:4, hair:'#451a03', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano di Luce X', phase:'Parata', bonus:4, pt:40} },
@@ -1181,7 +1181,7 @@ const LADDER_TEAMS = [
 
 const CUP_TEAMS = [
   { name:'Coppa FF - Girone A: Vento & Terra', rewardCoins:180, rewardTickets:1, ids:['c01','c22','c06','b16','b07'] },
-  { name:'Coppa FF - Girone B: Fuoco & Ghiaccio', rewardCoins:210, rewardTickets:1, ids:['b09','b08','b14','b20','b21'] },
+  { name:'Coppa FF - Girone B: Fuoco & Ghiaccio', rewardCoins:210, rewardTickets:1, ids:['b09','b08','c03','b20','b21'] },
   { name:'Coppa FF - Ottavi: Cavalieri d’Europa', rewardCoins:250, rewardTickets:2, ids:['b27','b26','b23','b22','b25'] },
   { name:'Coppa FF - Quarti: Nuova Generazione', rewardCoins:290, rewardTickets:2, ids:['b09','b30','b28','b29','c14'] },
   { name:'Coppa FF - Semifinale: Ombra Imperiale', rewardCoins:350, rewardTickets:3, ids:['b05','c04','b06','c02','c08'] },
@@ -2342,7 +2342,7 @@ function getTechPhaseDisplay(tech) {
   if (tech.phase === 'Difesa' && tech.canBlock) label = 'Difesa (Blocco)';
   else if (tech.phase === 'Tiro' && tech.shotType === 'long') label = 'Tiro (Distanza)';
   else if (tech.phase === 'Tiro' && tech.shotType === 'chain') label = 'Tiro (Catena)';
-  else if (tech.phase === 'Tiro' && tech.combo) label = 'Tiro (Combinata)';
+  else if (tech.combo) label = `${tech.phase} (Combinata)`;
 
   if (tech.combo) {
     const totalP = getComboTotalPlayers(tech);
@@ -3448,7 +3448,7 @@ function equipFrameToCard(uid, fid) {
 const BANNERS = [
   {
     id: 0,
-    title: '⚡ POOL INIZIALE (22 Carte Ufficiali)',
+    title: '⚡ POOL INIZIALE (26 Carte Ufficiali)',
     desc: 'Il set classico con i protagonisti della Raimon e della Royal Academy.',
     ratesText: 'Probabilità: SR 1.0% · R 10.0% · C 89.0%',
     srRate: 0.01, rRate: 0.10,
@@ -3456,7 +3456,7 @@ const BANNERS = [
   },
   {
     id: 1,
-    title: '🔥 SFIDA DEI CAMPIONI (28 Carte Ufficiali)',
+    title: '🔥 SFIDA DEI CAMPIONI (24 Carte Ufficiali)',
     desc: 'Banner ad alta difficoltà con Shawn Froste [SR], Hector Helio [SR], Byron Love [R], Xavier Foster [R], Paolo Bianchi [R], Edgar Partinus [R] e Thiago Torres [R]!',
     ratesText: 'Probabilità Estreme: SR 0.5% · R 3.5% · C 96.0%',
     srRate: 0.005, rRate: 0.035,
@@ -3464,7 +3464,7 @@ const BANNERS = [
   },
   {
     id: 2,
-    title: '🌟 GO & ARES: NUOVE STELLE (35 Carte Ufficiali)',
+    title: '🌟 GO & ARES: NUOVE STELLE (33 Carte Ufficiali)',
     desc: 'Include Victor Blade GO, Sol Daystar, Bailong e i talenti GO & Ares!',
     ratesText: 'Probabilità: SR 1.0% · R 8.0% · C 91.0%',
     srRate: 0.01, rRate: 0.08,
