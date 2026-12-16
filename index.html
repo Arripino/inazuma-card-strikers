@@ -1070,7 +1070,7 @@ const CHARACTERS = [
   { id:'g27', banner:2, name:'Aiden Froste', roles:['ATT'], elem:'Vento', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#e0f2fe', kit:'#1e3a8a', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Slalom Bianco', phase:'Dribbling', bonus:2, pt:20} },
   { id:'g28', banner:2, name:'Sandra Fischer', roles:['POR'], elem:'Vento', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#0d9488', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mano d\'acqua', phase:'Parata', bonus:1, pt:10} },
   { id:'g30', banner:2, name:'Zack Avalon', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Kabuki', phase:'Tiro', bonus:1, pt:10} },
-  { id:'g31', banner:2, name:'Jean-Pierre Lapin', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata volante', phase:'Parata', bonus:2, pt:20} }
+  { id:'g31', banner:2, name:'Jean-Pierre Lapin', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata volante', phase:'Parata', bonus:2, pt:20} },
   { id:'g32', banner:2, name:'Bay Laurel', roles:['CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Triangolo ZZ', phase:'Tiro', bonus:5, pt:35, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
 ];
 
@@ -2205,6 +2205,7 @@ function migrateAndCleanUserProfile() {
 }
 
 function handleLogin() {
+  try {
   const email = document.getElementById('loginEmailInput').value.trim();
   if (!email || !email.includes('@')) {
     alert('Inserisci un indirizzo email valido per accedere e salvare i progressi.');
@@ -2239,6 +2240,9 @@ function handleLogin() {
   refreshAllUI();
   if (isNew) {
     showInitialPackModal(userData.collection);
+  }
+  } catch (err) {
+    alert('Errore durante l’accesso: ' + (err && err.message ? err.message : err));
   }
 }
 
