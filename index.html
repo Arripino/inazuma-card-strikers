@@ -2109,6 +2109,77 @@ function saveUserData() {
   updateTopBar();
 }
 
+
+const LEGACY_CHAR_MIGRATION_MAP = {
+  'b14': 'c03', // Max Carson (Sfida dei Campioni) -> Max Carson (Pool Iniziale)
+  'g16': 'b30', // Gabi Garcia GO -> Gabriel Garcia
+  'g03': 'c08', // Victor Blade GO -> Victor Blade
+  'c23': 'c09', // Tamugan Jar -> Kevin Dragonfly
+  'g29': 'c17', // Colton Hayes -> Peter Drent
+  'g25': 'c21'  // Percival Travis -> Jim Wraith
+};
+
+function migrateAndCleanUserProfile() {
+  if (!userData || !Array.isArray(userData.collection)) return;
+  let changed = false;
+
+  // 1. Remap deleted legacy charIds (or drop if replacement already owned to avoid duplicate cards)
+  const validCollection = [];
+  const seenCharIds = new Set();
+  for (const oc of userData.collection) {
+    if (!oc || !oc.charId) { changed = true; continue; }
+    let cid = oc.charId;
+    if (!getChar(cid) && LEGACY_CHAR_MIGRATION_MAP[cid]) {
+      cid = LEGACY_CHAR_MIGRATION_MAP[cid];
+      oc.charId = cid;
+      changed = true;
+    }
+    if (!getChar(cid)) {
+      changed = true;
+      continue;
+    }
+    if (seenCharIds.has(cid)) {
+      // Refund duplicate coins instead of keeping broken/duplicate card
+      const ch = getChar(cid);
+      const refund = ch.realRarity === 'SR' ? 250 : ch.realRarity === 'R' ? 100 : 40;
+      userData.coins = (userData.coins || 0) + refund;
+      changed = true;
+      continue;
+    }
+    seenCharIds.add(cid);
+    validCollection.push(oc);
+  }
+  userData.collection = validCollection;
+
+  // 2. Ensure all slot starters and bench point to existing UIDs in collection
+  const validUids = new Set(userData.collection.map(c => c.uid));
+  if (Array.isArray(userData.slots)) {
+    userData.slots.forEach(slot => {
+      if (!slot) return;
+      if (Array.isArray(slot.starters)) {
+        slot.starters = slot.starters.map(u => (u && validUids.has(u)) ? u : null);
+      }
+      if (Array.isArray(slot.bench)) {
+        slot.bench = slot.bench.map(u => (u && validUids.has(u)) ? u : null);
+      }
+    });
+  }
+
+  // 3. Sanitize any saved match units whose charId was removed
+  if (userData.savedMatch && Array.isArray(userData.savedMatch.units)) {
+    userData.savedMatch.units.forEach(u => {
+      if (u && !getChar(u.charId)) {
+        u.charId = LEGACY_CHAR_MIGRATION_MAP[u.charId] || 'c09';
+        changed = true;
+      }
+    });
+  }
+
+  if (changed) {
+    saveUserData();
+  }
+}
+
 function handleLogin() {
   const email = document.getElementById('loginEmailInput').value.trim();
   if (!email || !email.includes('@')) {
@@ -2120,6 +2191,7 @@ function handleLogin() {
   let isNew = false;
   if (raw) {
     userData = JSON.parse(raw);
+    migrateAndCleanUserProfile();
     if (!userData.customPhotos) userData.customPhotos = {};
     if (!userData.ownedPassives) userData.ownedPassives = [];
   if (!userData.ownedInabikari) userData.ownedInabikari = [];
@@ -2846,8 +2918,10 @@ function getEffectiveStatsForOwned(ownedCard, baseChar) {
 }
 
 function buildCardHTML(ownedOrChar, options = {}) {
+  if (!ownedOrChar) return '';
   const isOwned = !!ownedOrChar.uid;
   const c = isOwned ? getChar(ownedOrChar.charId) : ownedOrChar;
+  if (!c || !c.roles) return '';
   const frameClass = isOwned && ownedOrChar.frameId ? ownedOrChar.frameId : '';
   const extraTech = isOwned && ownedOrChar.extraTechId ? getShopTech(ownedOrChar.extraTechId) : null;
   const isGK = c.roles.includes('POR') && c.roles.length === 1;
@@ -3117,8 +3191,10 @@ function renderTeamAndCollection() {
   }).join('');
 
   let filtered = userData.collection.filter(oc => {
+    const ch = getChar(oc.charId);
+    if (!ch || !ch.roles) return false;
     if (colRoleFilter === 'ALL') return true;
-    return getChar(oc.charId).roles.includes(colRoleFilter);
+    return ch.roles.includes(colRoleFilter);
   });
   if (typeof colRaritySort !== 'undefined' && colRaritySort !== 'DEFAULT') {
     const rankMap = { SR: 3, R: 2, C: 1 };
