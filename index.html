@@ -727,28 +727,7 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js">
-document.addEventListener('DOMContentLoaded', () => {
-  const inp = document.getElementById('loginEmailInput');
-  if (inp) {
-    inp.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleLogin();
-      }
-    });
-  }
-  const btn = document.querySelector('#loginOverlay button.btn-gold');
-  if (btn && !btn.dataset.wired) {
-    btn.dataset.wired = '1';
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      handleLogin();
-    });
-  }
-});
-
-</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 if (typeof Peer === 'undefined') {
   document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>');
@@ -939,16 +918,46 @@ const AudioEngine = {
     if (this.customAudioEl) { this.customAudioEl.pause(); }
   }
 };
+// Immagini predefinite per personaggio (puoi caricare i file nella cartella ./cards/ su GitHub)
+// Esempio: c01: './cards/c01.jpg', b01: './cards/b01.jpg', oppure usa './cards/' + id + '.jpg' se presente
+const DEFAULT_CARD_ARTWORKS = {
+  // Puoi elencare qui gli ID personalizzati o lasciare che il fallback provi ./cards/<id>.jpg
+};
+
+function getDefaultCardArtwork(charId) {
+  if (!charId) return null;
+  if (DEFAULT_CARD_ARTWORKS[charId]) return DEFAULT_CARD_ARTWORKS[charId];
+  return `./${charId}.jpg`;
+}
+
+function hasUserUploadedPhoto(charId) {
+  return !!(userData && userData.customPhotos && userData.customPhotos[charId]);
+}
+
 function getCustomPhoto(charId) {
-  if (!userData || !userData.customPhotos) return null;
-  return userData.customPhotos[charId] || null;
+  if (hasUserUploadedPhoto(charId)) {
+    return userData.customPhotos[charId];
+  }
+  return getDefaultCardArtwork(charId);
 }
 
 function renderArtwork(charObj, isToken = false) {
   const customUrl = getCustomPhoto(charObj.id);
   if (customUrl) {
+    const isDefault = !hasUserUploadedPhoto(charObj.id);
+    const onErrAttr = isDefault ? ` onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"` : '';
+    if (isDefault) {
+      return `
+        <img class="custom-art" src="${customUrl}" alt="${charObj.name}"${onErrAttr} />
+        <span style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">${renderPixelFallback(charObj)}</span>
+      `;
+    }
     return `<img class="custom-art" src="${customUrl}" alt="${charObj.name}" />`;
   }
+  return renderPixelFallback(charObj);
+}
+
+function renderPixelFallback(charObj) {
   const hair = charObj.hair || '#451a03';
   const kit = charObj.kit || '#1d4ed8';
   const trim = charObj.trim || '#facc15';
@@ -3304,7 +3313,7 @@ function openCharPreviewModal(charId) {
   if (!c) return;
   const isOwnedInCol = userData && userData.collection && userData.collection.some(oc => oc.charId === c.id);
   const ownedOc = userData && userData.collection ? userData.collection.find(oc => oc.charId === c.id) : null;
-  const hasCustomPhoto = !!getCustomPhoto(c.id);
+  const hasCustomPhoto = hasUserUploadedPhoto(c.id);
   const comboInfo = c.tech && c.tech.combo
     ? `<div style="color:#fde047; font-size:0.78rem; margin-top:4px;">🤝 Combinata: richiede altri ${c.tech.combo.count} compagni (${c.tech.combo.roles.join('/')}) con PT sufficienti (tutti consumano PT).</div>`
     : '';
@@ -3340,7 +3349,7 @@ function openCharPreviewModal(charId) {
               📷 Carica Foto
               <input type="file" accept="image/*" style="display:none;" onchange="handleCustomCardPhotoUpload('${uploadTargetUid}', '${c.id}', this, true)" />
             </label>
-            ${hasCustomPhoto ? `<button class="btn-danger" style="padding:8px 12px; font-size:0.8rem;" onclick="resetCustomCardPhoto('${uploadTargetUid}', '${c.id}', true)">↩️ Ripristina Sprite</button>` : ''}
+            ${hasCustomPhoto ? `<button class="btn-danger" style="padding:8px 12px; font-size:0.8rem;" onclick="resetCustomCardPhoto('${uploadTargetUid}', '${c.id}', true)">↩️ Ripristina Predefinita</button>` : ''}
           </div>
         </div>
 
@@ -3371,7 +3380,7 @@ function openCardInspectModal(uid) {
   const c = getChar(oc.charId);
   const curExtra = oc.extraTechId ? getShopTech(oc.extraTechId) : null;
   const uniqueTechIds = [...new Set(userData.ownedTechs)];
-  const hasCustomPhoto = !!getCustomPhoto(c.id);
+  const hasCustomPhoto = hasUserUploadedPhoto(c.id);
 
   const html = `
     <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
@@ -3391,7 +3400,7 @@ function openCardInspectModal(uid) {
               📷 Carica Foto
               <input type="file" accept="image/*" style="display:none;" onchange="handleCustomCardPhotoUpload('${uid}', '${c.id}', this)" />
             </label>
-            ${hasCustomPhoto ? `<button class="btn-danger" style="padding:8px 12px; font-size:0.8rem;" onclick="resetCustomCardPhoto('${uid}', '${c.id}')">↩️ Ripristina Sprite</button>` : ''}
+            ${hasCustomPhoto ? `<button class="btn-danger" style="padding:8px 12px; font-size:0.8rem;" onclick="resetCustomCardPhoto('${uid}', '${c.id}')">↩️ Ripristina Predefinita</button>` : ''}
           </div>
         </div>
 
@@ -6737,6 +6746,27 @@ function openGenericModal(html) {
 function closeGenericModal() {
   document.getElementById('genericModalOverlay').classList.add('hidden');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('loginEmailInput');
+  if (inp) {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleLogin();
+      }
+    });
+  }
+  const btn = document.querySelector('#loginOverlay button.btn-gold');
+  if (btn && !btn.dataset.wired) {
+    btn.dataset.wired = '1';
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      handleLogin();
+    });
+  }
+});
+
 </script>
 <div id="techVideoOverlay" class="overlay hidden" style="z-index:260;">
   <div class="modal" style="text-align:center; max-width:640px; padding:16px;">
