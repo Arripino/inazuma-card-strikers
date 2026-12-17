@@ -6097,8 +6097,8 @@ function endMatchByTurnLimit() {
   const isDraw = usrScore === cpuScore;
   const playerWon = usrScore > cpuScore;
 
-  if (matchState.mode === 'gauntlet' && !playerWon) {
-    endMatchVictory(false);
+  if (matchState.mode === 'gauntlet') {
+    endMatchVictory(playerWon);
     return;
   }
   const coins = isDraw
