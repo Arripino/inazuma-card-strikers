@@ -591,8 +591,8 @@
   <section id="tab-gacha" class="hidden">
     <div class="panel">
       <div class="filter-bar">
-        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (26 Carte)</button>
-        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (25 Carte)</button>
+        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (27 Carte)</button>
+        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
         <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (30 Carte)</button>
       </div>
 
@@ -1042,7 +1042,7 @@ const CHARACTERS = [
   { id:'b01', banner:0, name:'Axel Blaze', roles:['ATT'], elem:'Fuoco', rarity:'SR', realRarity:'SR', pt:60, tiro:6, atk:5, def:2, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado di Fuoco', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
   { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:60, tiro:4, atk:4, def:4, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:3, pt:30} },
   // R -> stats alte (<=4) ed elevate (<=5)
-  { id:'b03', banner:1, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:5, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:30} },
+  { id:'b03', banner:0, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:5, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:30} },
   { id:'b04', banner:1, name:'Xavier Foster', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:30} },
   { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Super Barriera di Forza', phase:'Parata', bonus:2, pt:20} },
   // C -> misto basse (<=2) e medie (<=3)
@@ -3579,19 +3579,19 @@ function equipFrameToCard(uid, fid) {
 const BANNERS = [
   {
     id: 0,
-    title: '⚡ POOL INIZIALE (26 Carte + Monete & Ticket)',
+    title: '⚡ POOL INIZIALE (27 Carte + Monete & Ticket)',
     desc: 'Il set classico con i protagonisti della Raimon, Royal Academy e premi extra in Monete e Ticket.',
     ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
-    featuredIds: ['b01', 'c02', 'c01', 'c04', 'b12']
+    featuredIds: ['b01', 'c02', 'b03', 'c01', 'c04', 'b12']
   },
   {
     id: 1,
-    title: '🔥 SFIDA DEI CAMPIONI (25 Carte + Monete & Ticket)',
+    title: '🔥 SFIDA DEI CAMPIONI (24 Carte + Monete & Ticket)',
     desc: 'Banner con Shawn Froste [SR], Hector Helio [SR], Byron Love [R], Xavier Foster [R], Paolo Bianchi [R], Edgar Partinus [R], Thiago Torres [R] e premi extra!',
     ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
-    featuredIds: ['b02', 'b27', 'b03', 'b04', 'b22', 'b25', 'b26']
+    featuredIds: ['b02', 'b27', 'b04', 'b22', 'b25', 'b26']
   },
   {
     id: 2,
