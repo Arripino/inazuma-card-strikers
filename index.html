@@ -3772,7 +3772,10 @@ function openBannerInfoModal(roleFilter = 'ALL') {
   const b = BANNERS[selectedBannerIdx];
   const cards = CHARACTERS.filter(c => c.banner === b.id && (roleFilter === 'ALL' || c.roles.includes(roleFilter)));
   const html = `
-    <h3 style="color:#fbbf24; font-weight:900; margin-bottom:4px;">${b.title} — Database & Probabilità</h3>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:4px;">
+      <h3 style="color:#fbbf24; font-weight:900; margin:0;">${b.title} — Database & Probabilità</h3>
+      <button class="btn-dark" onclick="closeGenericModal()" aria-label="Chiudi" title="Chiudi" style="padding:6px 11px; font-size:1rem; line-height:1; flex-shrink:0;">✕</button>
+    </div>
     <div style="font-size:0.82rem; color:#38bdf8; margin-bottom:10px;">${b.ratesText}</div>
     <div class="filter-bar">
       ${['ALL','POR','DIF','CEN','ATT'].map(r =>
@@ -4003,7 +4006,7 @@ function renderShop() {
         <div style="background:#19102b; border:2px solid ${unlocked ? '#a855f7' : '#475569'}; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; ${!unlocked ? 'opacity:0.65;' : ''}">
           ${buildCardHTML(ch)}
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-size:0.78rem; color:#e9d5ff; font-weight:800;">${ch.realRarity} · Senza passiva</span>
+            <span style="font-size:0.78rem; color:#e9d5ff; font-weight:800;">${ch.realRarity}</span>
             ${alreadyOwned
               ? `<span class="pill" style="color:#4ade80;">Già in Collezione</span>`
               : (unlocked
