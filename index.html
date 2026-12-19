@@ -2512,8 +2512,13 @@ function getTechPhaseDisplay(tech) {
 
   if (tech.combo) {
     const totalP = getComboTotalPlayers(tech);
-    const rolesTxt = (tech.combo.roles && tech.combo.roles.length) ? tech.combo.roles.join(' e/o ') : 'ATT e/o CEN';
-    label += ` · ${totalP}P: ${tech.combo.count || 1} ${rolesTxt}`;
+    if (Array.isArray(tech.combo.requiredCharIds) && tech.combo.requiredCharIds.length) {
+      const names = tech.combo.requiredCharIds.map(id => getChar(id)?.name || id).join(' + ');
+      label += ` · ${totalP}P: ${names}`;
+    } else {
+      const rolesTxt = (tech.combo.roles && tech.combo.roles.length) ? tech.combo.roles.join(' e/o ') : 'ATT e/o CEN';
+      label += ` · ${totalP}P: ${tech.combo.count || 1} ${rolesTxt}`;
+    }
   } else if (tech.reqDefRow || tech.reqDefenders) {
     const reqD = tech.reqDefRow || tech.reqDefenders;
     label += ` · 3P (${reqD} DIF in campo)`;
@@ -3378,7 +3383,9 @@ function openCharPreviewModal(charId) {
   const ownedOc = userData && userData.collection ? userData.collection.find(oc => oc.charId === c.id) : null;
   const hasCustomPhoto = hasUserUploadedPhoto(c.id);
   const comboInfo = c.tech && c.tech.combo
-    ? `<div style="color:#fde047; font-size:0.78rem; margin-top:4px;">🤝 Combinata: richiede altri ${c.tech.combo.count} compagni (${c.tech.combo.roles.join('/')}) con PT sufficienti (tutti consumano PT).</div>`
+    ? (Array.isArray(c.tech.combo.requiredCharIds) && c.tech.combo.requiredCharIds.length
+      ? `<div style="color:#fde047; font-size:0.78rem; margin-top:4px;">🤝 Combinata: richiede <strong>${c.tech.combo.requiredCharIds.map(id => getChar(id)?.name || id).join('</strong> e <strong>')}</strong> in campo con PT sufficienti (tutti consumano PT).</div>`
+      : `<div style="color:#fde047; font-size:0.78rem; margin-top:4px;">🤝 Combinata: richiede altri ${c.tech.combo.count} compagni (${c.tech.combo.roles.join('/')}) con PT sufficienti (tutti consumano PT).</div>`)
     : '';
   const passiveSlotInfo = (c.realRarity === 'R' || c.realRarity === 'SR')
     ? `<div style="color:#c084fc; font-weight:800; margin-top:6px;">Slot Passiva (R / SR):</div>
@@ -5567,11 +5574,29 @@ function checkOnlineBothDiceReady() {
 
 function getComboPartnersForTech(unit, tech) {
   if (!tech || !tech.combo || !matchState) return [];
+  const reqIds = Array.isArray(tech.combo.requiredCharIds) ? tech.combo.requiredCharIds : null;
+  const side = unit.side;
+  if (reqIds && reqIds.length) {
+    const partners = [];
+    for (const reqCid of reqIds) {
+      const found = matchState.units.find(u =>
+        u.uid !== unit.uid &&
+        u.side === side &&
+        !u.onBench &&
+        u.koTurns === 0 &&
+        u.charId === reqCid &&
+        u.pt >= getEffectiveTechPtCost(u, tech) &&
+        !partners.some(p => p.uid === u.uid)
+      );
+      if (!found) return [];
+      partners.push(found);
+    }
+    return partners;
+  }
   const reqCount = tech.combo.count || 0;
   const allowedRoles = (tech.combo.roles && tech.combo.roles.length)
     ? tech.combo.roles
     : (tech.phase === 'Tiro' ? ['ATT', 'CEN'] : ['DIF', 'CEN']);
-  const side = unit.side;
   return matchState.units.filter(u => {
     if (u.uid === unit.uid || u.side !== side || u.onBench || u.koTurns !== 0) return false;
     if (allowedRoles.length && !u.roles.some(r => allowedRoles.includes(r))) return false;
