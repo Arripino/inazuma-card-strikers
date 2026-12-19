@@ -5459,7 +5459,7 @@ function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
       attacker: shooter,
       defender: blocker,
       gk: oppGk,
-      preselectedAttackerTech: ctx.shooterTech || null,
+      preselectedAttackerTech: (ctx.chainUsed || ctx.shooterTechPaid) ? null : (ctx.shooterTech || null),
       ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
       chainBonusTotal: ctx.chainBonusTotal || 0,
       chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
@@ -5916,7 +5916,8 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
 
   let usrTechBonus = 0;
   if (pc.usrTechChosen) {
-    const costPt = getEffectiveTechPtCost(pc.usrUnit, pc.usrTechChosen);
+    const alreadyPaidShooterChain = !!(pc.chainBonusTotal && pc.attacker && pc.attacker.side === pc.usrUnit.side && pc.usrTechChosen.phase === 'Tiro');
+    const costPt = alreadyPaidShooterChain ? 0 : getEffectiveTechPtCost(pc.usrUnit, pc.usrTechChosen);
     pc.usrUnit.pt = Math.max(0, pc.usrUnit.pt - costPt);
     const usrOc = getOwnedCard(pc.usrUnit.uid);
     const maestroBonus = (usrOc && usrOc.ownedPassiveId === 'p03') ? 1 : 0;
@@ -5936,7 +5937,8 @@ function resolveClashCalculation(forcedUsrDie = null, forcedCpuDie = null) {
   }
   let cpuTechBonus = 0;
   if (pc.cpuTechChosen) {
-    const costPtCpu = getEffectiveTechPtCost(pc.cpuUnit, pc.cpuTechChosen);
+    const alreadyPaidCpuChain = !!(pc.chainBonusTotal && pc.attacker && pc.attacker.side === pc.cpuUnit.side && pc.cpuTechChosen.phase === 'Tiro');
+    const costPtCpu = alreadyPaidCpuChain ? 0 : getEffectiveTechPtCost(pc.cpuUnit, pc.cpuTechChosen);
     pc.cpuUnit.pt = Math.max(0, pc.cpuUnit.pt - costPtCpu);
     cpuTechBonus = pc.cpuTechChosen.bonus;
     if (pc.cpuTechChosen.combo) {
