@@ -385,6 +385,22 @@
         </div>
       </div>
 
+      <div class="panel" style="border-color:rgba(168,85,247,0.65); background:linear-gradient(135deg, rgba(88,28,135,0.28), rgba(15,23,42,0.96));">
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('ogre')">
+          <span>👹 Ogre all'attacco (Sfida Estrema · Sblocca Ogre in Negozio)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="ogreStatusPill" class="pill" style="color:#e9d5ff;">Da completare</span>
+            <span id="ogreAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="ogreAccordionBody" class="hidden" style="margin-top:12px;">
+          <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
+            Affronta la squadra <strong>Ogre</strong> con abilità passive attive solo per questa sfida. Alla vittoria: <strong>+1.000 🪙</strong>, <strong>+16 🎫</strong>, tecnica <strong>Lancia micidiale</strong> in inventario e sblocco dei personaggi Ogre in <strong>Personaggi acquistabili</strong>!
+          </p>
+          <div id="ogreChallengeBox"></div>
+        </div>
+      </div>
+
       <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('elemental')">
           <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Partite in Ordine · Svantaggio Elementale)</span>
@@ -624,6 +640,7 @@
       </div>
       <div class="filter-bar" id="shopCategoryTabs" style="margin-bottom:0;">
         <button class="filter-btn active" data-cat="special" onclick="selectShopCategory('special', this)">⭐ Personaggi Speciali</button>
+        <button class="filter-btn" data-cat="buyable" onclick="selectShopCategory('buyable', this)">🛒 Personaggi acquistabili</button>
         <button class="filter-btn" data-cat="techs" onclick="selectShopCategory('techs', this)">⚡ Super Tecniche</button>
         <button class="filter-btn" data-cat="inabikari" onclick="selectShopCategory('inabikari', this)">⚡ Inabikari Special</button>
         <button class="filter-btn" data-cat="passives" onclick="selectShopCategory('passives', this)">🛡️ Abilità Passive</button>
@@ -637,6 +654,14 @@
         <span style="font-size:0.78rem; color:#fde68a;">Pezzi unici esclusivi con sprite dedicati</span>
       </div>
       <div id="shopSpecialCharsGrid" class="grid-2"></div>
+    </div>
+
+    <div id="shopCat-buyable" class="panel hidden">
+      <div class="section-title">
+        <span>🛒 Personaggi acquistabili (Ogre · SR 8.000 🪙 · R 4.000 🪙)</span>
+        <span style="font-size:0.78rem; color:#fde68a;">Si sbloccano completando la sfida "Ogre all'attacco"</span>
+      </div>
+      <div id="shopBuyableCharsGrid" class="grid-2"></div>
     </div>
 
     <div id="shopCat-techs" class="panel hidden">
@@ -1106,8 +1131,21 @@ const CHARACTERS = [
 
 const SPECIAL_CHARS_DATA = {
   g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:3, def:0, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
-  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:4, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:10} }
+  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:4, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:10} },
+  o01: { id:'o01', banner:99, name:'Lars Luceafar', roles:['POR'], elem:'Montagna', realRarity:'SR', pt:60, par:6, tiro:0, atk:2, def:4, hair:'#94a3b8', kit:'#3b0764', trim:'#e9d5ff', acc:'none', passive:'', matchPassiveId:'p01', tech:{name:'Gabbia elettrica', phase:'Parata', bonus:3, pt:30} },
+  o02: { id:'o02', banner:99, name:'Jynx Jenkins', roles:['DIF'], elem:'Albero', realRarity:'R', pt:55, tiro:1, atk:3, def:5, hair:'#4c1d95', kit:'#3b0764', trim:'#c084fc', acc:'none', passive:'', matchPassiveId:'p05', tech:{name:'Calcio delle tenebre', phase:'Difesa', canBlock:true, bonus:3, pt:35} },
+  o03: { id:'o03', banner:99, name:'Escavan Malice', roles:['ATT'], elem:'Montagna', realRarity:'R', pt:50, tiro:5, atk:4, def:1, hair:'#581c87', kit:'#3b0764', trim:'#f59e0b', acc:'spiky', passive:'', matchPassiveId:'p07', tech:{name:'Raffica Micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
+  o04: { id:'o04', banner:99, name:'Mystral Callous', roles:['ATT'], elem:'Montagna', realRarity:'R', pt:50, tiro:4, atk:4, def:2, hair:'#6b21a8', kit:'#3b0764', trim:'#38bdf8', acc:'none', passive:'', matchPassiveId:'p04', tech:{name:'Triangolo Micidiale', phase:'Tiro', bonus:5, pt:35, combo:{ count:2, roles:['ATT'], sameSideOnly:true, requiredCharIds:['o03','o05'] }} },
+  o05: { id:'o05', banner:99, name:'Bash Lancer', roles:['ATT'], elem:'Albero', realRarity:'SR', pt:65, tiro:6, atk:4, def:3, hair:'#311042', kit:'#2e1065', trim:'#fbbf24', acc:'spiky', passive:'', matchPassiveId:'p08', tech:{name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} }
 };
+
+const SHOP_BUYABLE_CHARS = [
+  { charId:'o01', price:8000, rarity:'SR' },
+  { charId:'o02', price:4000, rarity:'R' },
+  { charId:'o03', price:4000, rarity:'R' },
+  { charId:'o04', price:4000, rarity:'R' },
+  { charId:'o05', price:8000, rarity:'SR' }
+];
 
 const SHOP_SPECIAL_CHARS = [
   { charId:'g01', price:7500, label:'Kaito Kuroda [SR · ATT · Vento]' },
@@ -1179,7 +1217,8 @@ const SHOP_TECHNIQUES = [
   { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:60, price:1400 },
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:60, price:1400 },
   { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:65, price:1520 },
-  { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:60, price:1400 }
+  { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:60, price:1400 },
+  { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200 }
 ];
 
 const SHOP_INABIKARI_BOOSTS = [
@@ -1195,14 +1234,14 @@ const SHOP_PASSIVES = [
   { id:'p02', name:'Sete di Goal', desc:'+1 alla fase di Tiro.', price:2000, applyShot:1 },
   { id:'p04', name:'Fulmine sul Fascia', desc:'+1 alla fase di Dribbling.', price:2000, applyDribble:1 },
   { id:'p11', name:'Scudo d’Acciaio', desc:'+1 alla fase di Difesa.', price:2000, applyDefBlock:1 },
-  { id:'p08', name:'Risorsa Extra', desc:'+5 ai PT massimi della carta.', price:2600, applyMaxPt:5 },
+  { id:'p08', name:'Risorsa Extra', desc:'+10 ai PT massimi della carta.', price:2600, applyMaxPt:10 },
   { id:'p03', name:'Maestro delle Tecniche', desc:'+1 al tiro di dado quando attivi una Super Tecnica.', price:3200, applyTechRoll:1 },
   { id:'p05', name:'Muro Incrollabile', desc:'+2 in Difesa quando usi una tecnica (Blocco).', price:5000, applyBlock:2 },
   { id:'p06', name:'Riflessi del Drago', desc:'+2 alla fase di Parata.', price:5000, applyParata:2 },
   { id:'p09', name:'Non mollare mai!', desc:'+1 al dado totale quando i tuoi PT sono sotto il 50%.', price:4500, applyLowPtBonus:1 },
   { id:'p07', name:'Cannoniere Instancabile', desc:'+2 alla fase di Tiro quando sei in svantaggio o pareggio.', price:4500, applyShotWhenBehindOrEven:2 },
   { id:'p10', name:'Occhio del Regista', desc:'+1 alla fase di Dribbling e Tiro.', price:5200, applyDribbleShot:1 },
-  { id:'p12', name:'Impatto Totale', desc:'Dimezza (per difetto) il costo in PT di tutte le tue Super Tecniche.', price:8500, applyHalfTechPt:true }
+  { id:'p12', name:'Impatto Totale', desc:'Dimezza per difetto il costo in PT di tutte le tue Super Tecniche.', price:8500, applyHalfTechPt:true }
 ];
 
 const SHOP_FRAMES = [
@@ -2255,6 +2294,7 @@ function handleLogin() {
     if (typeof userData.cupUnlocked !== 'number') userData.cupUnlocked = 0;
     if (typeof userData.bossUnlocked !== 'number') userData.bossUnlocked = 0;
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
+    if (typeof userData.ogreChallengeCleared !== 'boolean') userData.ogreChallengeCleared = false;
     if (!userData.dailyReward || !Array.isArray(userData.dailyReward.claimedDays)) {
       userData.dailyReward = { weekKey: '', claimedDays: [] };
     }
@@ -2969,7 +3009,7 @@ function getEffectiveStatsForOwned(ownedCard, baseChar) {
     }
   }
   if (ownedCard && ownedCard.ownedPassiveId === 'p08') {
-    res.pt += 5;
+    res.pt += 10;
     res.boostedStat = 'pt';
   }
   return res;
@@ -3046,7 +3086,7 @@ function showInitialPackModal(cards) {
 }
 
 
-const arenaOpenModes = { ladder: false, cup: false, boss: false, elemental: false };
+const arenaOpenModes = { ladder: false, cup: false, boss: false, ogre: false, elemental: false };
 
 function toggleArenaModeAccordion(modeKey) {
   AudioEngine.sfxClick();
@@ -3151,6 +3191,29 @@ function renderArenaLobby() {
   if (progPill) progPill.textContent = `${unlockedCount}/4 Completate`;
 
   renderGauntletPanel();
+  const ogrePill = document.getElementById('ogreStatusPill');
+  const ogreBox = document.getElementById('ogreChallengeBox');
+  const ogreDone = !!(userData && userData.ogreChallengeCleared);
+  if (ogrePill) {
+    ogrePill.textContent = ogreDone ? '✅ Completata' : 'Da completare';
+    ogrePill.style.color = ogreDone ? '#4ade80' : '#e9d5ff';
+  }
+  if (ogreBox) {
+    ogreBox.innerHTML = `
+      <div style="background:#1a0f2e; border:1px solid rgba(168,85,247,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:900; font-size:0.95rem; color:#e9d5ff;">👹 Ogre all'attacco ${ogreDone ? '✅' : ''}</div>
+          <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
+            Rosa: Lars Luceafar [SR], Jynx Jenkins [R], Escavan Malice [R], Mystral Callous [R], Bash Lancer [SR] (con passive solo in sfida)
+          </div>
+          <div style="font-size:0.75rem; color:#fbbf24; margin-top:3px;">
+            Premio: +1.000 🪙 · +16 🎫 · ⚡ Lancia micidiale · Sblocco Negozio Ogre
+          </div>
+        </div>
+        <button class="btn-purple" onclick="startMatch('ogre', 0)">${ogreDone ? 'Rigioca' : 'Affronta Ogre'}</button>
+      </div>
+    `;
+  }
   const elemListEl = document.getElementById('elementalList');
   if (elemListEl) {
     elemListEl.innerHTML = ELEMENTAL_CHALLENGES.map((ec, i) => {
@@ -3825,7 +3888,7 @@ function selectShopCategory(cat, btn) {
   document.querySelectorAll('#shopCategoryTabs .filter-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
-  ['special', 'techs', 'inabikari', 'passives', 'frames'].forEach(c => {
+  ['special', 'buyable', 'techs', 'inabikari', 'passives', 'frames'].forEach(c => {
     const el = document.getElementById('shopCat-' + c);
     if (el) el.classList.toggle('hidden', c !== cat);
   });
@@ -3847,6 +3910,28 @@ function setShopBonusFilter(bonus, btn) {
 }
 
 function renderShop() {
+  const buyableGrid = document.getElementById('shopBuyableCharsGrid');
+  if (buyableGrid) {
+    const unlocked = !!(userData && userData.ogreChallengeCleared);
+    buyableGrid.innerHTML = SHOP_BUYABLE_CHARS.map(sp => {
+      const ch = getChar(sp.charId);
+      const alreadyOwned = userData.collection.some(oc => oc.charId === sp.charId);
+      return `
+        <div style="background:#19102b; border:2px solid ${unlocked ? '#a855f7' : '#475569'}; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; ${!unlocked ? 'opacity:0.65;' : ''}">
+          ${buildCardHTML(ch)}
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:0.78rem; color:#e9d5ff; font-weight:800;">${ch.realRarity} · Senza passiva</span>
+            ${alreadyOwned
+              ? `<span class="pill" style="color:#4ade80;">Già in Collezione</span>`
+              : (unlocked
+                ? `<button class="btn-purple" onclick="buyLockedOgreChar('${sp.charId}', ${sp.price})">${sp.price} 🪙</button>`
+                : `<button class="btn-dark" disabled>🔒 Ogre all'attacco</button>`)}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
   document.getElementById('shopSpecialCharsGrid').innerHTML = SHOP_SPECIAL_CHARS.map(sp => {
     const ch = getChar(sp.charId);
     const alreadyOwned = userData.collection.some(oc => oc.charId === sp.charId);
@@ -3901,6 +3986,33 @@ function renderShop() {
       </div>
     `;
   }).join('');
+}
+
+function buyLockedOgreChar(charId, price) {
+  if (!userData.ogreChallengeCleared) {
+    alert('Completa prima la sfida "Ogre all\'attacco" per sbloccare questi personaggi!');
+    return;
+  }
+  if (userData.collection.some(oc => oc.charId === charId)) {
+    alert('Hai già questo personaggio nella tua collezione!');
+    return;
+  }
+  if (userData.coins < price) {
+    alert(`Ti servono ${price} Monete (🪙) per acquistare questo personaggio!`);
+    return;
+  }
+  userData.coins -= price;
+  userData.collection.push({
+    uid: 'u_ogre_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    charId,
+    extraTechId: null,
+    ownedPassiveId: null,
+    frameId: 'frame-royal'
+  });
+  saveUserData();
+  AudioEngine.sfxGoal();
+  renderShop();
+  alert('Personaggio Ogre acquistato (senza passiva: puoi equipaggiarne una dal Negozio)! ');
 }
 
 function buySpecialChar(charId, price) {
@@ -4310,6 +4422,8 @@ function startMatch(mode, index) {
   } else if (mode === 'boss') {
     const t = BOSS_TEAMS[index];
     title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = 3;
+  } else if (mode === 'ogre') {
+    title = "👹 Ogre all'attacco"; rewardCoins = 1000; rewardTickets = 16; oppIds = ['o01','o02','o03','o04','o05']; aiLevel = 3;
   } else if (mode === 'elemental') {
     const ec = ELEMENTAL_CHALLENGES[index];
     title = ec.name; rewardCoins = ec.rewardCoins; rewardTickets = ec.rewardTickets; oppIds = ec.ids; aiLevel = 2;
@@ -4340,6 +4454,8 @@ function startMatch(mode, index) {
   oppIds.forEach((cid, idx) => {
     const c = getChar(cid);
     const coord = oppCoords[idx];
+    const tempPassive = (mode === 'ogre' && c.matchPassiveId) ? c.matchPassiveId : null;
+    const basePt = c.pt + (tempPassive === 'p08' ? 10 : 0);
     units.push({
       uid: 'opp_' + idx,
       side: 'cpu',
@@ -4347,15 +4463,16 @@ function startMatch(mode, index) {
       name: c.name,
       roles: c.roles,
       elem: c.elem,
-      pt: c.pt,
-      maxPt: c.pt,
+      pt: basePt,
+      maxPt: basePt,
       par: c.par || 0,
       tiro: c.tiro || 0,
       atk: c.atk,
       def: c.def,
       tech: c.tech,
       extraTech: null,
-      frameId: mode === 'boss' ? 'frame-crimson' : null,
+      ownedPassiveId: tempPassive,
+      frameId: (mode === 'boss' || mode === 'ogre') ? 'frame-crimson' : null,
       r: coord.r,
       c: coord.c,
       hasBall: false,
@@ -6062,6 +6179,12 @@ function endMatchVictory(playerWon) {
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
   }
+  let ogreBonusText = '';
+  if (matchState.mode === 'ogre' && playerWon) {
+    userData.ogreChallengeCleared = true;
+    userData.ownedTechs.push('t_lancia_micidiale');
+    ogreBonusText = ' + ⚡ Lancia micidiale (inventario) & Negozio Ogre sbloccato!';
+  }
   unlockNextChallengeStageIfWon(playerWon);
   userData.coins += coins;
   userData.tickets += tickets;
@@ -6082,7 +6205,7 @@ function endMatchVictory(playerWon) {
         Risultato Finale: <strong>TU ${matchState.scoreUsr} - ${matchState.scoreCpu} AVV</strong>
       </p>
       <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
-        Ricompense: +${coins} 🪙 · +${tickets} 🎫
+        Ricompense: +${coins} 🪙 · +${tickets} 🎫${ogreBonusText}
       </div>
       <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
     </div>
@@ -6263,7 +6386,10 @@ const TECH_VIDEOS = {
   'Leopardo delle Nevi': { src: './leopardo-delle-nevi.mp4', charId: 'g01' },
   'Tiro del Tridente': { src: './tiro-del-tridente.mp4', charId: 'g18' },
   'Mano di Luce X': { src: './mano-di-luce-x.mp4', charId: 'b27' },
-  'Tormenta Glaciale': { src: './tormenta-glaciale.mp4', charId: 'b02' }
+  'Tormenta Glaciale': { src: './tormenta-glaciale.mp4', charId: 'b02' },
+  'Lancia micidiale': { src: './lancia-micidiale.mp4', charId: 'o05' },
+  'Triangolo Micidiale': { src: './triangolo-micidiale.mp4', charId: 'o04' },
+  'Gabbia elettrica': { src: './gabbia-elettrica.mp4', charId: 'o01' }
 };
 
 let pendingVideoDoneCallback = null;
