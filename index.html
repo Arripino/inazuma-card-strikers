@@ -609,7 +609,7 @@
       <div class="filter-bar">
         <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (27 Carte)</button>
         <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
-        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (30 Carte)</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (31 Carte)</button>
       </div>
 
       <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
@@ -946,7 +946,8 @@ const AudioEngine = {
 // Immagini predefinite per personaggio (puoi caricare i file nella cartella ./cards/ su GitHub)
 // Esempio: c01: './cards/c01.jpg', b01: './cards/b01.jpg', oppure usa './cards/' + id + '.jpg' se presente
 const DEFAULT_CARD_ARTWORKS = {
-  o06: './o06.jpg'
+  o06: './o06.jpg',
+  g33: './g33.jpg'
   // Puoi elencare qui gli ID personalizzati o lasciare che il fallback provi ./cards/<id>.jpg
 };
 
@@ -1128,6 +1129,7 @@ const CHARACTERS = [
   { id:'g30', banner:2, name:'Zack Avalon', roles:['ATT'], elem:'Albero', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#15803d', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Kabuki', phase:'Tiro', bonus:1, pt:10} },
   { id:'g31', banner:2, name:'Jean-Pierre Lapin', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Parata volante', phase:'Parata', bonus:2, pt:20} },
   { id:'g32', banner:2, name:'Bay Laurel', roles:['CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:2, atk:3, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Triangolo ZZ', phase:'Tiro', bonus:5, pt:30, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
+  { id:'g33', banner:2, name:'Acker Reese', roles:['DIF'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:1, atk:4, def:6, hair:'#38bdf8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete difensiva', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
 ];
 
 const SPECIAL_CHARS_DATA = {
@@ -6575,7 +6577,8 @@ const TECH_VIDEOS = {
   'Triangolo Micidiale': { src: './triangolo-micidiale.mp4', charId: 'o04' },
   'Gabbia elettrica': { src: './gabbia-elettrica.mp4', charId: 'o01' },
   'Raffica Micidiale': { src: './raffica-micidiale.mp4', charId: 'o03' },
-  'Cannonata rovente': { src: './cannonata-rovente.mp4', charId: 'o06' }
+  'Cannonata rovente': { src: './cannonata-rovente.mp4', charId: 'o06' },
+  'Rete difensiva': { src: './rete-difensiva.mp4', charId: 'g33' }
 };
 
 let pendingVideoDoneCallback = null;
