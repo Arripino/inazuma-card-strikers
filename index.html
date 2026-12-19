@@ -5517,9 +5517,9 @@ function startClash(cfg, fromNetwork = false) {
           ⚡ Usa ${t.name} (+${t.bonus} Dado · Consuma ${t.pt} PT${extraNote})
         </button>
       `;
-    }).join('') + `
+    }).join('') + (isUsrBlockingShot ? '' : `
       <button class="btn-dark" onclick="selectClashTechnique(-1)">🎲 Non usare tecnica (0 PT consumati)</button>
-    `;
+    `);
   } else {
     document.getElementById('clashTechStep').classList.add('hidden');
     if (isOnline) {
@@ -6223,6 +6223,12 @@ function endMatchByTurnLimit() {
   if (matchState.mode === 'gauntlet') {
     endMatchVictory(playerWon);
     return;
+  }
+  if (matchState.mode === 'ogre' && playerWon) {
+    userData.ogreChallengeCleared = true;
+    if (!userData.ownedTechs.includes('t_lancia_micidiale')) {
+      userData.ownedTechs.push('t_lancia_micidiale');
+    }
   }
   const coins = isDraw
     ? Math.round(matchState.rewardCoins * 0.5)
