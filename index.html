@@ -946,6 +946,7 @@ const AudioEngine = {
 // Immagini predefinite per personaggio (puoi caricare i file nella cartella ./cards/ su GitHub)
 // Esempio: c01: './cards/c01.jpg', b01: './cards/b01.jpg', oppure usa './cards/' + id + '.jpg' se presente
 const DEFAULT_CARD_ARTWORKS = {
+  o06: './o06.jpg'
   // Puoi elencare qui gli ID personalizzati o lasciare che il fallback provi ./cards/<id>.jpg
 };
 
@@ -1130,13 +1131,14 @@ const CHARACTERS = [
 ];
 
 const SPECIAL_CHARS_DATA = {
-  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:65, tiro:6, atk:3, def:0, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
-  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:4, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:10} },
+  g01: { id:'g01', banner:2, name:'Kaito Kuroda', roles:['ATT'], elem:'Vento', realRarity:'SR', pt:60, tiro:6, atk:3, def:0, hair:'#cbd5e1', kit:'#1d4ed8', trim:'#eab308', acc:'kaito_kit', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
+  g02: { id:'g02', banner:2, name:'Nova Hoshino', roles:['DIF'], elem:'Vento', realRarity:'SR', pt:65, tiro:0, atk:3, def:6, hair:'#f1f5f9', kit:'#1e3a8a', trim:'#eab308', acc:'nova_kit', passive:'', tech:{name:'Balzo delle Costellazioni', phase:'Difesa', bonus:1, pt:10} },
   o01: { id:'o01', banner:99, name:'Lars Luceafar', roles:['POR'], elem:'Montagna', realRarity:'SR', pt:60, par:6, tiro:0, atk:2, def:4, hair:'#94a3b8', kit:'#3b0764', trim:'#e9d5ff', acc:'none', passive:'', matchPassiveId:'p01', tech:{name:'Gabbia elettrica', phase:'Parata', bonus:3, pt:30} },
   o02: { id:'o02', banner:99, name:'Jynx Jenkins', roles:['DIF'], elem:'Albero', realRarity:'R', pt:55, tiro:1, atk:3, def:5, hair:'#4c1d95', kit:'#3b0764', trim:'#c084fc', acc:'none', passive:'', matchPassiveId:'p05', tech:{name:'Calcio delle tenebre', phase:'Difesa', canBlock:true, bonus:3, pt:35} },
   o03: { id:'o03', banner:99, name:'Escavan Malice', roles:['ATT'], elem:'Montagna', realRarity:'R', pt:50, tiro:5, atk:4, def:1, hair:'#581c87', kit:'#3b0764', trim:'#f59e0b', acc:'spiky', passive:'', matchPassiveId:'p07', tech:{name:'Raffica Micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
   o04: { id:'o04', banner:99, name:'Mystral Callous', roles:['ATT'], elem:'Montagna', realRarity:'R', pt:50, tiro:4, atk:4, def:2, hair:'#6b21a8', kit:'#3b0764', trim:'#38bdf8', acc:'none', passive:'', matchPassiveId:'p04', tech:{name:'Triangolo Micidiale', phase:'Tiro', bonus:5, pt:35, combo:{ count:2, roles:['ATT'], sameSideOnly:true, requiredCharIds:['o03','o05'] }} },
-  o05: { id:'o05', banner:99, name:'Bash Lancer', roles:['ATT'], elem:'Albero', realRarity:'SR', pt:65, tiro:6, atk:4, def:3, hair:'#311042', kit:'#2e1065', trim:'#fbbf24', acc:'spiky', passive:'', matchPassiveId:'p08', tech:{name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} }
+  o05: { id:'o05', banner:99, name:'Bash Lancer', roles:['ATT'], elem:'Albero', realRarity:'SR', pt:65, tiro:6, atk:4, def:3, hair:'#311042', kit:'#2e1065', trim:'#fbbf24', acc:'spiky', passive:'', matchPassiveId:'p08', tech:{name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
+  o06: { id:'o06', banner:99, name:'Canon Evans', roles:['ATT'], elem:'Vento', realRarity:'R', pt:50, tiro:4, atk:3, def:1, hair:'#78350f', kit:'#1d4ed8', trim:'#f59e0b', acc:'bandana', passive:'', tech:{name:'Cannonata rovente', phase:'Tiro', bonus:3, pt:30} }
 };
 
 const SHOP_BUYABLE_CHARS = [
@@ -1144,7 +1146,8 @@ const SHOP_BUYABLE_CHARS = [
   { charId:'o02', price:4000, rarity:'R' },
   { charId:'o03', price:4000, rarity:'R' },
   { charId:'o04', price:4000, rarity:'R' },
-  { charId:'o05', price:8000, rarity:'SR' }
+  { charId:'o05', price:8000, rarity:'SR' },
+  { charId:'o06', price:4500, rarity:'R' }
 ];
 
 const SHOP_SPECIAL_CHARS = [
@@ -3489,6 +3492,7 @@ function openCardInspectModal(uid) {
                   }).join('')}
                 </select>
                 <button class="btn-purple" onclick="equipPassiveToCard('${uid}')">🛡️ Metti Passiva</button>
+                ${oc.ownedPassiveId ? `<button class="btn-dark" onclick="unequipPassiveFromCard('${uid}')">↩️ Rimuovi Passiva</button>` : ''}
               </div>
             ` : `<div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">Acquista una Passiva nel Negozio per inserirla qui.</div>`}
           ` : `<div style="color:#94a3b8; font-size:0.76rem;">Le carte Comuni (C) non hanno slot Passiva (solo R e SR).</div>`}
@@ -3517,7 +3521,9 @@ function openCardInspectModal(uid) {
             </select>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn-gold" onclick="equipTechToCard('${uid}', 1)">⚡ ${!c.tech ? 'Metti in Slot #1' : 'Equipaggia Tecnica'}</button>
+              ${oc.extraTechId ? `<button class="btn-dark" onclick="unequipTechFromCard('${uid}', 1)">↩️ Rimuovi Slot #1</button>` : ''}
               ${!c.tech ? `<button class="btn-gold" onclick="equipTechToCard('${uid}', 2)">⚡ Metti in Slot #2</button>` : ''}
+              ${(!c.tech && oc.extraTechId2) ? `<button class="btn-dark" onclick="unequipTechFromCard('${uid}', 2)">↩️ Rimuovi Slot #2</button>` : ''}
             </div>
           ` : `<div style="font-size:0.76rem; color:#64748b;">Acquista Super Tecniche nel Negozio per insegnarle alle tue carte.</div>`}
         </div>
@@ -3540,21 +3546,26 @@ function openCardInspectModal(uid) {
                 }).join('')}
               </select>
               <button class="btn-green" onclick="equipInabikariToCard('${uid}')">🔥 Applica / Sostituisci</button>
+              ${oc.inabikariBoostId ? `<button class="btn-dark" onclick="unequipInabikariFromCard('${uid}')">↩️ Rimuovi Inabikari</button>` : ''}
             </div>
           ` : `<div style="font-size:0.74rem; color:#94a3b8;">Acquista un allenamento Inabikari Special nel Negozio (5.500 🪙).</div>`}
         </div>
 
         <div>
           <div style="font-size:0.8rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">
-            Cornice Estetica (Visibile anche sul campo!):
+            Cornice Estetica Monouso (Visibile anche sul campo!):
           </div>
-          <select onchange="equipFrameToCard('${uid}', this.value)">
-            <option value="">Nessuna Cornice</option>
-            ${userData.ownedFrames.map(fid => {
-              const f = SHOP_FRAMES.find(x => x.id === fid);
-              return `<option value="${fid}" ${oc.frameId === fid ? 'selected' : ''}>${f ? f.name : fid}</option>`;
-            }).join('')}
-          </select>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <select style="flex:1; min-width:170px;" onchange="equipFrameToCard('${uid}', this.value)">
+              <option value="">${oc.frameId ? `Attuale: ${SHOP_FRAMES.find(x=>x.id===oc.frameId)?.name || oc.frameId}` : '-- Seleziona cornice dall’inventario --'}</option>
+              ${[...new Set(userData.ownedFrames || [])].map(fid => {
+                const f = SHOP_FRAMES.find(x => x.id === fid);
+                const cnt = (userData.ownedFrames || []).filter(x => x === fid).length;
+                return `<option value="${fid}">${f ? f.name : fid} (x${cnt})</option>`;
+              }).join('')}
+            </select>
+            ${oc.frameId ? `<button class="btn-dark" onclick="unequipFrameFromCard('${uid}')">↩️ Rimuovi Cornice</button>` : ''}
+          </div>
         </div>
       </div>
     </div>
@@ -3611,10 +3622,26 @@ function equipPassiveToCard(uid) {
     alert('Solo i personaggi R o SR hanno lo slot Passiva!');
     return;
   }
-  const idx = (userData.ownedPassives || []).indexOf(pid);
+  if (!userData.ownedPassives) userData.ownedPassives = [];
+  const idx = userData.ownedPassives.indexOf(pid);
   if (idx === -1) return;
+  if (oc.ownedPassiveId) {
+    userData.ownedPassives.push(oc.ownedPassiveId);
+  }
   userData.ownedPassives.splice(idx, 1);
   oc.ownedPassiveId = pid;
+  saveUserData();
+  AudioEngine.sfxClick();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+function unequipPassiveFromCard(uid) {
+  const oc = getOwnedCard(uid);
+  if (!oc || !oc.ownedPassiveId) return;
+  if (!userData.ownedPassives) userData.ownedPassives = [];
+  userData.ownedPassives.push(oc.ownedPassiveId);
+  oc.ownedPassiveId = null;
   saveUserData();
   AudioEngine.sfxClick();
   openCardInspectModal(uid);
@@ -3626,22 +3653,71 @@ function equipTechToCard(uid, slotNum = 1) {
   if (!tid) return;
   const oc = getOwnedCard(uid);
   const field = slotNum === 2 ? 'extraTechId2' : 'extraTechId';
-  if (oc[field]) {
-    if (!confirm(`Questo slot tecnica (#${slotNum}) è già occupato. Vuoi sovrascriverlo?`)) return;
+  const prevTid = oc[field];
+  if (prevTid) {
+    if (!confirm(`Questo slot tecnica (#${slotNum}) è già occupato. Vuoi sostituirla? (La tecnica precedente tornerà nell'inventario)`)) return;
   }
   const idx = userData.ownedTechs.indexOf(tid);
   if (idx === -1) return;
   userData.ownedTechs.splice(idx, 1);
+  if (prevTid) {
+    userData.ownedTechs.push(prevTid);
+  }
   oc[field] = tid;
   saveUserData();
+  AudioEngine.sfxClick();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+function unequipTechFromCard(uid, slotNum = 1) {
+  const oc = getOwnedCard(uid);
+  if (!oc) return;
+  const field = slotNum === 2 ? 'extraTechId2' : 'extraTechId';
+  const prevTid = oc[field];
+  if (!prevTid) return;
+  userData.ownedTechs.push(prevTid);
+  oc[field] = null;
+  saveUserData();
+  AudioEngine.sfxClick();
   openCardInspectModal(uid);
   renderTeamAndCollection();
 }
 
 function equipFrameToCard(uid, fid) {
   const oc = getOwnedCard(uid);
-  oc.frameId = fid || null;
+  if (!oc) return;
+  if (!userData.ownedFrames) userData.ownedFrames = [];
+  const prevFid = oc.frameId || null;
+  const nextFid = fid || null;
+  if (prevFid === nextFid) return;
+
+  if (nextFid) {
+    const idx = userData.ownedFrames.indexOf(nextFid);
+    if (idx === -1) {
+      alert('Non hai copie disponibili di questa cornice nell’inventario!');
+      return;
+    }
+    userData.ownedFrames.splice(idx, 1);
+  }
+  if (prevFid) {
+    userData.ownedFrames.push(prevFid);
+  }
+  oc.frameId = nextFid;
   saveUserData();
+  AudioEngine.sfxClick();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
+function unequipFrameFromCard(uid) {
+  const oc = getOwnedCard(uid);
+  if (!oc || !oc.frameId) return;
+  if (!userData.ownedFrames) userData.ownedFrames = [];
+  userData.ownedFrames.push(oc.frameId);
+  oc.frameId = null;
+  saveUserData();
+  AudioEngine.sfxClick();
   openCardInspectModal(uid);
   renderTeamAndCollection();
 }
@@ -3980,16 +4056,15 @@ function renderShop() {
   renderShopInabikari();
   renderShopPassives();
   document.getElementById('shopFramesGrid').innerHTML = SHOP_FRAMES.map(f => {
-    const owned = userData.ownedFrames.includes(f.id);
+    const ownedCount = (userData.ownedFrames || []).filter(x => x === f.id).length;
     return `
       <div class="${f.id}" style="background:#0f172a; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
           <div style="font-weight:800; font-size:0.86rem;">🖼️ ${f.name}</div>
-          <div style="font-size:0.73rem; color:#cbd5e1;">Visibile in Collezione e sul campo 8×3!</div>
+          <div style="font-size:0.73rem; color:#cbd5e1;">Monouso · Visibile in Collezione e sul campo 8×3!</div>
+          <div style="font-size:0.7rem; color:#94a3b8;">In inventario: ${ownedCount}</div>
         </div>
-        ${owned
-          ? `<span class="pill" style="color:#4ade80;">Sbloccata</span>`
-          : `<button class="btn-primary" onclick="buyShopFrame('${f.id}')">${f.price} 🪙</button>`}
+        <button class="btn-primary" onclick="buyShopFrame('${f.id}')">${f.price} 🪙</button>
       </div>
     `;
   }).join('');
@@ -4095,6 +4170,18 @@ function buyShopInabikari(ibid) {
   renderOnlineLobby();
 }
 
+function unequipInabikariFromCard(uid) {
+  const oc = getOwnedCard(uid);
+  if (!oc || !oc.inabikariBoostId) return;
+  if (!userData.ownedInabikari) userData.ownedInabikari = [];
+  userData.ownedInabikari.push(oc.inabikariBoostId);
+  oc.inabikariBoostId = null;
+  saveUserData();
+  AudioEngine.sfxClick();
+  openCardInspectModal(uid);
+  renderTeamAndCollection();
+}
+
 function equipInabikariToCard(uid) {
   const ibid = document.getElementById('equipInabikariSelect')?.value;
   if (!ibid) return;
@@ -4111,9 +4198,10 @@ function equipInabikariToCard(uid) {
     }
   }
 
-  if (oc.inabikariBoostId) {
-    const prevIb = getShopInabikari(oc.inabikariBoostId);
-    if (!confirm(`Questa carta ha già "${prevIb ? prevIb.name : oc.inabikariBoostId}". Vuoi sostituirla con "${ib.name}"? (La miglioria precedente verrà rimossa)`)) {
+  const prevBoostId = oc.inabikariBoostId;
+  if (prevBoostId) {
+    const prevIb = getShopInabikari(prevBoostId);
+    if (!confirm(`Questa carta ha già "${prevIb ? prevIb.name : prevBoostId}". Vuoi sostituirla con "${ib.name}"? (La miglioria precedente tornerà nell'inventario)`)) {
       return;
     }
   }
@@ -4121,6 +4209,9 @@ function equipInabikariToCard(uid) {
   const idx = (userData.ownedInabikari || []).indexOf(ibid);
   if (idx === -1) return;
   userData.ownedInabikari.splice(idx, 1);
+  if (prevBoostId) {
+    userData.ownedInabikari.push(prevBoostId);
+  }
   oc.inabikariBoostId = ibid;
   saveUserData();
   AudioEngine.sfxGoal();
@@ -4168,10 +4259,11 @@ function buyShopPassive(pid) {
 
 function buyShopFrame(fid) {
   const f = SHOP_FRAMES.find(x => x.id === fid);
-  if (!f || userData.ownedFrames.includes(fid) || userData.coins < f.price) {
-    alert('Monete insufficienti o cornice già sbloccata!');
+  if (!f || userData.coins < f.price) {
+    alert('Monete insufficienti!');
     return;
   }
+  if (!userData.ownedFrames) userData.ownedFrames = [];
   userData.coins -= f.price;
   userData.ownedFrames.push(fid);
   saveUserData();
@@ -5264,7 +5356,8 @@ function executeChainShotRoll(partner, cTech) {
     activeShotContext.initialShotLocked = true;
   }
 
-  partner.pt = Math.max(0, partner.pt - getEffectiveTechPtCost(partner, cTech));
+  const partnerCostPt = getEffectiveTechPtCost(partner, cTech);
+  partner.pt = Math.max(0, partner.pt - partnerCostPt);
   const chainDie = (matchState && matchState.mode === 'tutorial') ? (partner.side === 'usr' ? 6 : 1) : rollDie();
   const baseTiro = getUnitPhaseBaseStat(partner, 'Tiro');
   const addedPower = baseTiro + cTech.bonus + chainDie;
@@ -5279,7 +5372,7 @@ function executeChainShotRoll(partner, cTech) {
     `[${activeShotContext.initialShotBreakdown}] + [${partner.name} TIRO ${baseTiro} + ⚡${cTech.bonus} + 🎲${chainDie} = +${addedPower}] = ${combinedTotal}`;
 
   AudioEngine.sfxGoal();
-  logMatch(`🔗 TIRO A CATENA! ${partner.name} rilancia i dadi con ${cTech.name} (-${cTech.pt} PT): +${addedPower} sommati a ${activeShotContext.initialShotTotal} → Potenza totale tiro: ${combinedTotal}!`);
+  logMatch(`🔗 TIRO A CATENA! ${partner.name} rilancia i dadi con ${cTech.name} (-${partnerCostPt} PT): +${addedPower} sommati a ${activeShotContext.initialShotTotal} → Potenza totale tiro: ${combinedTotal}!`);
   playTechniqueVideoIfAny(cTech, proceedAfterShooterTechChoice, partner);
 }
 
@@ -5287,7 +5380,8 @@ function launchFinalShotClash(shooter, oppGk) {
   const ctx = activeShotContext || {};
   const isChainFinal = !!(ctx.chainUsed && typeof ctx.lockedShotPower === 'number');
   if (isChainFinal && ctx.shooterTech && !ctx.shooterTechPaid) {
-    shooter.pt = Math.max(0, shooter.pt - ctx.shooterTech.pt);
+    const shooterCostPt = getEffectiveTechPtCost(shooter, ctx.shooterTech);
+    shooter.pt = Math.max(0, shooter.pt - shooterCostPt);
     ctx.shooterTechPaid = true;
   }
   const clashCfg = {
@@ -5300,7 +5394,8 @@ function launchFinalShotClash(shooter, oppGk) {
     chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
     shotPowerPenalty: ctx.shotPowerPenalty || 0,
     lockedShotPower: isChainFinal ? ctx.lockedShotPower : undefined,
-    lockedShotBreakdown: isChainFinal ? ctx.lockedShotBreakdown : undefined
+    lockedShotBreakdown: isChainFinal ? ctx.lockedShotBreakdown : undefined,
+    _playedVideos: [...(ctx._playedVideos || [])]
   };
   activeShotContext = null;
   if (matchState.mode === 'online') {
@@ -5440,7 +5535,8 @@ function startClash(cfg, fromNetwork = false) {
     oppTechChosen: null,
     myDieValue: null,
     oppDieReceived: false,
-    oppDieValue: null
+    oppDieValue: null,
+    _playedVideos: [...(cfg._playedVideos || [])]
   };
 
   const hasPreselectedAtkTech = (cfg.preselectedAttackerTech !== undefined);
@@ -5995,7 +6091,8 @@ function finishClashModal() {
         chainBonusTotal: pc.chainBonusTotal || 0,
         shotPowerPenalty: pc.shotPowerPenalty || 0,
         lockedShotPower: remainingPower,
-        lockedShotBreakdown: breakdownTxt
+        lockedShotBreakdown: breakdownTxt,
+        _playedVideos: [...(pc._playedVideos || [])]
       };
       if (matchState && matchState.mode === 'online') {
         sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: nextShotCfg });
@@ -6364,24 +6461,59 @@ function runCpuSingleAction() {
   const ballHolder = cpuUnits.find(u => u.hasBall);
 
   if (ballHolder) {
-    if (ballHolder.r >= 5 || (ballHolder.r >= 4 && Math.random() < 0.55)) {
+    const isDef = ballHolder.roles.includes('DIF') && !ballHolder.roles.includes('ATT');
+    const isMid = ballHolder.roles.includes('CEN') && !ballHolder.roles.includes('ATT');
+    const hasLongTech = getUnitAllTechs(ballHolder).some(
+      t => t && t.phase === 'Tiro' && t.shotType === 'long' && canUseTechWithRequirements(ballHolder, t)
+    );
+    const passes = getValidPassesForUnit(ballHolder);
+
+    // Defenders & midfielders strongly prefer passing forward to attackers/midfielders
+    if ((isDef || isMid) && passes.length > 0 && ballHolder.r < 5) {
+      const forwardPasses = passes.filter(p => p.r > ballHolder.r);
+      const pool = forwardPasses.length ? forwardPasses : passes;
+      pool.sort((a, b) => {
+        const scoreA = (a.roles.includes('ATT') ? 3 : a.roles.includes('CEN') ? 1 : -2) + a.r * 0.5;
+        const scoreB = (b.roles.includes('ATT') ? 3 : b.roles.includes('CEN') ? 1 : -2) + b.r * 0.5;
+        return scoreB - scoreA;
+      });
+      executePass(ballHolder, pool[0]);
+      return;
+    }
+
+    // Long-range shot techniques are exploited from further back
+    if (hasLongTech && ballHolder.r >= 3 && Math.random() < 0.72) {
       selectedUnitUid = ballHolder.uid;
       attemptShoot();
       return;
     }
 
+    if (ballHolder.r >= 5 || (ballHolder.r >= 4 && Math.random() < 0.6)) {
+      selectedUnitUid = ballHolder.uid;
+      attemptShoot();
+      return;
+    }
+
+    if (passes.length > 0 && ballHolder.r >= 2 && Math.random() < 0.45) {
+      passes.sort((a, b) => b.r - a.r);
+      executePass(ballHolder, passes[0]);
+      return;
+    }
+
     const moves = getValidMovesForUnit(ballHolder);
     if (moves.length > 0) {
-      moves.sort((a, b) => {
+      const maxRow = isDef ? 4 : 7;
+      const zoneMoves = moves.filter(m => m.r <= maxRow);
+      const pool = zoneMoves.length ? zoneMoves : moves;
+      pool.sort((a, b) => {
         const distA = Math.abs(7 - a.r) + Math.abs(1 - a.c) + (a.isClash ? 1.5 : 0);
         const distB = Math.abs(7 - b.r) + Math.abs(1 - b.c) + (b.isClash ? 1.5 : 0);
         return distA - distB;
       });
-      executeMoveOrClash(ballHolder, moves[0].r, moves[0].c);
+      executeMoveOrClash(ballHolder, pool[0].r, pool[0].c);
       return;
     }
 
-    const passes = getValidPassesForUnit(ballHolder);
     if (passes.length > 0) {
       passes.sort((a, b) => b.r - a.r);
       executePass(ballHolder, passes[0]);
@@ -6398,11 +6530,14 @@ function runCpuSingleAction() {
       const chaser = outfielders[0];
       const moves = getValidMovesForUnit(chaser);
       if (moves.length > 0) {
-        moves.sort((a, b) =>
+        const isDef = chaser.roles.includes('DIF') && !chaser.roles.includes('ATT');
+        const zoneMoves = isDef ? moves.filter(m => m.r <= 4) : moves;
+        const pool = zoneMoves.length ? zoneMoves : moves;
+        pool.sort((a, b) =>
           (Math.abs(a.r - usrHolder.r) + Math.abs(a.c - usrHolder.c)) -
           (Math.abs(b.r - usrHolder.r) + Math.abs(b.c - usrHolder.c))
         );
-        executeMoveOrClash(chaser, moves[0].r, moves[0].c);
+        executeMoveOrClash(chaser, pool[0].r, pool[0].c);
         return;
       }
     }
@@ -6421,7 +6556,8 @@ const TECH_VIDEOS = {
   'Lancia micidiale': { src: './lancia-micidiale.mp4', charId: 'o05' },
   'Triangolo Micidiale': { src: './triangolo-micidiale.mp4', charId: 'o04' },
   'Gabbia elettrica': { src: './gabbia-elettrica.mp4', charId: 'o01' },
-  'Raffica Micidiale': { src: './raffica-micidiale.mp4', charId: 'o03' }
+  'Raffica Micidiale': { src: './raffica-micidiale.mp4', charId: 'o03' },
+  'Cannonata rovente': { src: './cannonata-rovente.mp4', charId: 'o06' }
 };
 
 let pendingVideoDoneCallback = null;
@@ -6433,14 +6569,19 @@ function playTechniqueVideoIfAny(tech, onDone, unit = null) {
     if (typeof onDone === 'function') onDone();
     return;
   }
+  const isShotFlow = !!(activeShotContext || (pendingClash && (pendingClash.type === 'shot' || pendingClash.type === 'block')));
   const vidKey = `${tech.name}:${unit ? unit.charId : 'any'}`;
-  if (pendingClash) {
-    if (!pendingClash._playedVideos) pendingClash._playedVideos = [];
-    if (pendingClash._playedVideos.includes(vidKey)) {
+  const playedList = isShotFlow
+    ? (activeShotContext
+        ? (activeShotContext._playedVideos || (activeShotContext._playedVideos = []))
+        : (pendingClash ? (pendingClash._playedVideos || (pendingClash._playedVideos = [])) : null))
+    : null;
+  if (playedList) {
+    if (playedList.includes(vidKey)) {
       if (typeof onDone === 'function') onDone();
       return;
     }
-    pendingClash._playedVideos.push(vidKey);
+    playedList.push(vidKey);
   }
   pendingVideoDoneCallback = onDone || null;
   const overlay = document.getElementById('techVideoOverlay');
@@ -6487,8 +6628,8 @@ function skipTechniqueVideo() {
 
 const GAUNTLET_TEAMS = [
   { stage: 1, name: 'Tappa 1 · Accademia Stellare (Liv. 1)', diffLabel: 'Base / Debole', aiLevel: 1, ids: ['c11','c21','c10','c13','c09'] },
-  { stage: 2, name: 'Tappa 2 · Royal Academy Junior (Liv. 2)', diffLabel: 'Media', aiLevel: 2, ids: ['b05','c04','c02','c05','b06'] },
-  { stage: 3, name: 'Tappa 3 · Alius Academy Elite (Liv. 2)', diffLabel: 'Alta', aiLevel: 2, ids: ['b18','c17','b19','b20','b21'] },
+  { stage: 2, name: 'Tappa 2 · Alius Academy Elite (Liv. 2)', diffLabel: 'Media', aiLevel: 2, ids: ['b18','c17','b19','b20','b21'] },
+  { stage: 3, name: 'Tappa 3 · Royal Academy Junior (Liv. 2)', diffLabel: 'Alta', aiLevel: 2, ids: ['b05','c04','c02','c05','b06'] },
   { stage: 4, name: 'Tappa 4 · Selezione Europea & Campioni (Liv. 3)', diffLabel: 'Molto Alta', aiLevel: 3, ids: ['b09','b26','b03','b22','b25'] },
   { stage: 5, name: 'Tappa 5 · Impero Finale Inazuma (Liv. 3)', diffLabel: 'Estrema', aiLevel: 3, ids: ['b27','b02','c02','b01','b04'] }
 ];
