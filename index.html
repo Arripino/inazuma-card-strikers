@@ -5340,6 +5340,7 @@ function computeInitialShooterSnapshot(shooter, oppGk, ctx) {
     const costPt = getEffectiveTechPtCost(shooter, ctx.shooterTech);
     shooter.pt = Math.max(0, shooter.pt - costPt);
     ctx.shooterTechPaid = true;
+    ctx.shooterTech = null;
   }
   const baseTiro = getUnitPhaseBaseStat(shooter, 'Tiro');
   const dieVal = (matchState && matchState.mode === 'tutorial') ? (shooter.side === 'usr' ? 6 : 1) : rollDie();
@@ -5394,6 +5395,7 @@ function launchFinalShotClash(shooter, oppGk) {
     const shooterCostPt = getEffectiveTechPtCost(shooter, ctx.shooterTech);
     shooter.pt = Math.max(0, shooter.pt - shooterCostPt);
     ctx.shooterTechPaid = true;
+    ctx.shooterTech = null;
   }
   const clashCfg = {
     type: 'shot',
@@ -5600,7 +5602,7 @@ function startClash(cfg, fromNetwork = false) {
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
 
-  const isUsrPreselectedShooter = (hasPreselectedAtkTech && liveAttacker.side === usrUnit.side) || (isLockedShotFromBlock && liveAttacker.side === usrUnit.side);
+  const isUsrPreselectedShooter = (hasPreselectedAtkTech && liveAttacker.side === usrUnit.side) || (isLockedShotFromBlock && liveAttacker.side === usrUnit.side) || (!!cfg.chainBonusTotal && liveAttacker.side === usrUnit.side);
   const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== liveAttacker.side);
   const matchingUsrTechs = isUsrPreselectedShooter
     ? []
