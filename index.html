@@ -1844,6 +1844,8 @@ function hostStartOnlineMatch() {
       frameId: st.frameId,
       r: st.r,
       c: st.c,
+      initR: st.r,
+      initC: st.c,
       hasBall: idx === 4,
       koTurns: 0,
       onBench: false
@@ -1898,6 +1900,8 @@ function hostStartOnlineMatch() {
       frameId: st.frameId,
       r: 7 - st.r,
       c: st.c,
+      initR: 7 - st.r,
+      initC: st.c,
       hasBall: false,
       koTurns: 0,
       onBench: false
@@ -4490,6 +4494,8 @@ function startMatch(mode, index) {
       frameId: oc.frameId,
       r: p.r,
       c: p.c,
+      initR: p.r,
+      initC: p.c,
       hasBall: idx === 4,
       koTurns: 0,
       onBench: false
@@ -4577,6 +4583,8 @@ function startMatch(mode, index) {
       frameId: (mode === 'boss' || mode === 'ogre') ? 'frame-crimson' : null,
       r: coord.r,
       c: coord.c,
+      initR: coord.r,
+      initC: coord.c,
       hasBall: false,
       koTurns: 0,
       onBench: false
@@ -6166,7 +6174,10 @@ function handleGoalScored(scoringSide, scorerName) {
     u.hasBall = false;
     u.gkHoldTurns = 0;
     u.koTurns = 0;
-    if (u.side === 'usr') {
+    if (typeof u.initR === 'number' && typeof u.initC === 'number') {
+      u.r = u.initR;
+      u.c = u.initC;
+    } else if (u.side === 'usr') {
       const p = usrCoords[uIdx++] || {r:5,c:1};
       u.r = p.r; u.c = p.c;
     } else {
@@ -6967,6 +6978,8 @@ function startGauntletStageMatch() {
       frameId: oc.frameId,
       r: p.r,
       c: p.c,
+      initR: p.r,
+      initC: p.c,
       hasBall: idx === 4,
       koTurns: 0,
       onBench: false
@@ -7007,6 +7020,8 @@ function startGauntletStageMatch() {
       frameId: stageIdx >= 3 ? 'frame-crimson' : (stageIdx >= 1 ? 'frame-gold' : null),
       r: coord.r,
       c: coord.c,
+      initR: coord.r,
+      initC: coord.c,
       hasBall: false,
       koTurns: 0,
       onBench: false
