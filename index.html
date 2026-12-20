@@ -374,9 +374,9 @@
 
       <div class="panel">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('boss')">
-          <span>👑 Boss & Leggende (6 Sfide SR / R)</span>
+          <span>🏆🌏FFI (Torneo · 3 Sfide)</span>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span id="bossProgressPill" class="pill" style="color:#fda4af;">0/6</span>
+            <span id="bossProgressPill" class="pill" style="color:#fda4af;">0/3</span>
             <span id="bossAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
           </div>
         </div>
@@ -1296,12 +1296,9 @@ const CUP_TEAMS = [
 ];
 
 const BOSS_TEAMS = [
-  { name:'BOSS: Jude Sharp & Royal', rewardCoins:320, rewardTickets:2, ids:['b05','c04','c02','c05','b06'] },
-  { name:'BOSS: Byron Love "Aphrodite"', rewardCoins:350, rewardTickets:2, ids:['b05','b26','b03','b23','b25'] },
-  { name:'BOSS: Xavier Foster "Xene"', rewardCoins:380, rewardTickets:3, ids:['b18','b17','b19','b21','b04'] },
-  { name:'BOSS: Shawn Froste (Doppia Anima)', rewardCoins:420, rewardTickets:3, ids:['b09','b02','b08','b20','b07'] },
-  { name:'BOSS: Axel Blaze (Fiamma Suprema)', rewardCoins:460, rewardTickets:4, ids:['c01','c22','c07','b24','b01'] },
-  { name:'BOSS FINALE: Dream Team SR', rewardCoins:650, rewardTickets:6, ids:['g08','g06','c02','g18','b01'] }
+  { name:'1. Argentina', formation:'2-1-1', rewardCoins:200, rewardTickets:1, ids:['b41','b26','b40','b42','b39'] },
+  { name:'2. America', formation:'1-2-1', rewardCoins:250, rewardTickets:1, ids:['b35','b36','b23','b37','b24'] },
+  { name:'3. Italia', formation:'1-2-1', rewardCoins:250, rewardTickets:2, ids:['b32','b34','b33','b31','b22'] }
 ];
 
 const ELEMENTAL_CHALLENGES = [
@@ -3203,7 +3200,7 @@ function renderArenaLobby() {
     return `
       <div style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
-          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${isDone ? '✅' : ''}</div>
+          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${t.formation ? `<span style="font-size:0.72rem; color:#cbd5e1;">(${t.formation})</span>` : ''} ${isDone ? '✅' : ''}</div>
           <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
         </div>
         ${isUnlocked
@@ -4574,9 +4571,13 @@ function startMatch(mode, index) {
     { r:2, c:2 },
     { r:3, c:1 }
   ];
+  const activeBossTeam = (mode === 'boss') ? BOSS_TEAMS[index] : null;
+  const bossPosDefs = activeBossTeam ? defaultFormationPositions(activeBossTeam.formation || '1-2-1') : null;
   oppIds.forEach((cid, idx) => {
     const c = getChar(cid);
-    const coord = oppCoords[idx];
+    const coord = bossPosDefs
+      ? { r: 7 - bossPosDefs[idx].r, c: bossPosDefs[idx].c }
+      : oppCoords[idx];
     const tempPassive = (mode === 'ogre' && c.matchPassiveId) ? c.matchPassiveId : null;
     const basePt = c.pt + (tempPassive === 'p08' ? 10 : 0);
     units.push({
