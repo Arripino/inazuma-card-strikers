@@ -395,7 +395,7 @@
         </div>
         <div id="ogreAccordionBody" class="hidden" style="margin-top:12px;">
           <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
-            Affronta la squadra <strong>Ogre</strong> con abilità passive attive solo per questa sfida. Alla vittoria: <strong>+1.000 🪙</strong>, <strong>+16 🎫</strong>, tecnica <strong>Lancia micidiale</strong> in inventario e sblocco dei personaggi Ogre in <strong>Personaggi acquistabili</strong>!
+            Affronta la squadra <strong>Ogre</strong> con abilità passive attive solo per questa sfida. <strong>1ª vittoria:</strong> +1.000 🪙, +16 🎫, tecnica <strong>Lancia micidiale</strong> e sblocco Ogre in Negozio · <strong>Completamenti successivi:</strong> +380 🪙 e +3 🎫.
           </p>
           <div id="ogreChallengeBox"></div>
         </div>
@@ -644,7 +644,7 @@
         <button class="filter-btn" data-cat="techs" onclick="selectShopCategory('techs', this)">⚡ Super Tecniche</button>
         <button class="filter-btn" data-cat="inabikari" onclick="selectShopCategory('inabikari', this)">⚡ Inabikari Special</button>
         <button class="filter-btn" data-cat="passives" onclick="selectShopCategory('passives', this)">🛡️ Abilità Passive</button>
-        <button class="filter-btn" data-cat="frames" onclick="selectShopCategory('frames', this)">🖼️ Cornici Estetiche</button>
+        <button class="filter-btn" data-cat="frames" onclick="selectShopCategory('frames', this)">🖼️ Oggetti Estetici</button>
       </div>
     </div>
 
@@ -705,8 +705,13 @@
     </div>
 
     <div id="shopCat-frames" class="panel hidden">
-      <div class="section-title"><span>🖼️ Cornici Estetiche (10 Cornici Visibili anche in Partita)</span></div>
-      <div id="shopFramesGrid" class="grid-2"></div>
+      <div class="section-title"><span>🖼️ Oggetti Estetici (Cornici · Colori Dadi · Colori Campo)</span></div>
+      <div style="font-size:0.84rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">🖼️ Cornici Carte (10 Cornici)</div>
+      <div id="shopFramesGrid" class="grid-2" style="margin-bottom:14px;"></div>
+      <div style="font-size:0.84rem; font-weight:800; color:#38bdf8; margin-bottom:6px;">🎲 Colorazioni Dadi (Attive negli Scontri)</div>
+      <div id="shopDiceColorsGrid" class="grid-2" style="margin-bottom:14px;"></div>
+      <div style="font-size:0.84rem; font-weight:800; color:#4ade80; margin-bottom:6px;">🏟️ Colorazioni Campo da Gioco (Attive in Partita)</div>
+      <div id="shopPitchColorsGrid" class="grid-2"></div>
     </div>
   </section>
 
@@ -1275,6 +1280,22 @@ const SHOP_FRAMES = [
   { id:'frame-shadow', name:'Cornice Ombra Oscura', price:300 }
 ];
 
+const SHOP_DICE_COLORS = [
+  { id:'dice_classic', name:'Dado Classico Avorio', price:0, bg:'linear-gradient(145deg, #ffffff, #cbd5e1)', color:'#0f172a', border:'#f59e0b' },
+  { id:'dice_raimon', name:'Dado Fulmine Raimon', price:350, bg:'linear-gradient(145deg, #0284c7, #1e3a8a)', color:'#fef08a', border:'#38bdf8' },
+  { id:'dice_fire', name:'Dado Fiamma Ardente', price:400, bg:'linear-gradient(145deg, #ef4444, #7f1d1d)', color:'#fde68a', border:'#fb923c' },
+  { id:'dice_gold', name:'Dado Oro Imperiale', price:550, bg:'linear-gradient(145deg, #fbbf24, #92400e)', color:'#0f172a', border:'#fef08a' },
+  { id:'dice_ogre', name:'Dado Ombra Ogre', price:650, bg:'linear-gradient(145deg, #581c87, #090d16)', color:'#e9d5ff', border:'#c084fc' }
+];
+
+const SHOP_PITCH_COLORS = [
+  { id:'pitch_classic', name:'Campo Erba Classica', price:0, bg:'linear-gradient(180deg, #065f46 0%, #047857 50%, #065f46 100%)', border:'#ecfdf5' },
+  { id:'pitch_night', name:'Campo Notturno Neon', price:450, bg:'linear-gradient(180deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%)', border:'#38bdf8' },
+  { id:'pitch_volcano', name:'Campo Vulcano Rosso', price:500, bg:'linear-gradient(180deg, #450a0a 0%, #991b1b 50%, #450a0a 100%)', border:'#fdba74' },
+  { id:'pitch_royal', name:'Campo Reale Viola', price:600, bg:'linear-gradient(180deg, #2e1065 0%, #6b21a8 50%, #2e1065 100%)', border:'#e9d5ff' },
+  { id:'pitch_gold', name:'Campo Finale Dorato', price:800, bg:'linear-gradient(180deg, #451a03 0%, #b45309 50%, #451a03 100%)', border:'#fef08a' }
+];
+
 const LADDER_TEAMS = [
   { name:'1. Occult Junior High', rewardCoins:100, rewardTickets:1, ids:['c11','c21','c13','c18','c09'] },
   { name:'2. Wild Junior High', rewardCoins:130, rewardTickets:1, ids:['c15','c17','c10','c13','c09'] },
@@ -1433,6 +1454,7 @@ function buildMyOnlineRosterPayload() {
       extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
       extraTech2: oc.extraTechId2 ? getShopTech(oc.extraTechId2) : null,
       ownedPassiveId: oc.ownedPassiveId || null,
+      inabikariBoostId: oc.inabikariBoostId || null,
       frameId: oc.frameId || null,
       r: posDefs[idx].r,
       c: posDefs[idx].c
@@ -1853,6 +1875,7 @@ function hostStartOnlineMatch() {
       extraTech: st.extraTech,
       extraTech2: st.extraTech2 || null,
       ownedPassiveId: st.ownedPassiveId,
+      inabikariBoostId: (typeof oc !== 'undefined' ? oc.inabikariBoostId : (typeof bn !== 'undefined' ? bn.inabikariBoostId : (typeof st !== 'undefined' ? st.inabikariBoostId : null))) || null,
       frameId: st.frameId,
       r: st.r,
       c: st.c,
@@ -1881,6 +1904,7 @@ function hostStartOnlineMatch() {
       extraTech: bn.extraTech,
       extraTech2: bn.extraTech2 || null,
       ownedPassiveId: bn.ownedPassiveId,
+      inabikariBoostId: (typeof oc !== 'undefined' ? oc.inabikariBoostId : (typeof bn !== 'undefined' ? bn.inabikariBoostId : (typeof st !== 'undefined' ? st.inabikariBoostId : null))) || null,
       frameId: bn.frameId,
       r: -1,
       c: -1,
@@ -1937,6 +1961,7 @@ function hostStartOnlineMatch() {
       extraTech: bn.extraTech,
       extraTech2: bn.extraTech2 || null,
       ownedPassiveId: bn.ownedPassiveId,
+      inabikariBoostId: (typeof oc !== 'undefined' ? oc.inabikariBoostId : (typeof bn !== 'undefined' ? bn.inabikariBoostId : (typeof st !== 'undefined' ? st.inabikariBoostId : null))) || null,
       frameId: bn.frameId,
       r: -1,
       c: -1,
@@ -2308,6 +2333,10 @@ function handleLogin() {
     if (!userData.customPhotos) userData.customPhotos = {};
     if (!userData.ownedPassives) userData.ownedPassives = [];
   if (!userData.ownedInabikari) userData.ownedInabikari = [];
+  if (!Array.isArray(userData.ownedDiceColors)) userData.ownedDiceColors = ['dice_classic'];
+  if (!Array.isArray(userData.ownedPitchColors)) userData.ownedPitchColors = ['pitch_classic'];
+  if (!userData.equippedDiceColor) userData.equippedDiceColor = 'dice_classic';
+  if (!userData.equippedPitchColor) userData.equippedPitchColor = 'pitch_classic';
     if (typeof userData.tutorialClaimed !== 'boolean') userData.tutorialClaimed = false;
     if (typeof userData.ladderUnlocked !== 'number') userData.ladderUnlocked = 0;
     if (typeof userData.cupUnlocked !== 'number') userData.cupUnlocked = 0;
@@ -3231,7 +3260,7 @@ function renderArenaLobby() {
             Rosa: Lars Luceafar [SR], Jynx Jenkins [R], Escavan Malice [R], Mystral Callous [R], Bash Lancer [SR] (con passive solo in sfida)
           </div>
           <div style="font-size:0.75rem; color:#fbbf24; margin-top:3px;">
-            Premio: +1.000 🪙 · +16 🎫 · ⚡ Lancia micidiale · Sblocco Negozio Ogre
+            1ª vittoria: +1.000 🪙 · +16 🎫 · ⚡ Lancia micidiale · Sblocco Negozio Ogre · Rigioca: +380 🪙 · +3 🎫
           </div>
         </div>
         <button class="btn-purple" onclick="startMatch('ogre', 0)">${ogreDone ? 'Rigioca' : 'Affronta Ogre'}</button>
@@ -4087,6 +4116,54 @@ function renderShop() {
       </div>
     `;
   }).join('');
+
+  const ownedDice = userData.ownedDiceColors || ['dice_classic'];
+  const eqDice = userData.equippedDiceColor || 'dice_classic';
+  const diceGrid = document.getElementById('shopDiceColorsGrid');
+  if (diceGrid) {
+    diceGrid.innerHTML = SHOP_DICE_COLORS.map(d => {
+      const hasIt = ownedDice.includes(d.id);
+      const isEq = eqDice === d.id;
+      return `
+        <div style="background:#0f172a; border:2px solid ${isEq ? '#fbbf24' : 'rgba(255,255,255,0.14)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:42px; height:42px; border-radius:10px; background:${d.bg}; color:${d.color}; border:2px solid ${d.border}; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.1rem; flex-shrink:0;">🎲</div>
+            <div>
+              <div style="font-weight:800; font-size:0.86rem;">${d.name}</div>
+              <div style="font-size:0.71rem; color:#94a3b8;">${hasIt ? (isEq ? '✓ Equipaggiato' : 'Posseduto') : 'Permanente'}</div>
+            </div>
+          </div>
+          ${hasIt
+            ? `<button class="${isEq ? 'btn-gold' : 'btn-green'}" onclick="equipDiceColor('${d.id}')">${isEq ? 'In uso' : 'Equipaggia'}</button>`
+            : `<button class="btn-primary" onclick="buyDiceColor('${d.id}', ${d.price})">${d.price} 🪙</button>`}
+        </div>
+      `;
+    }).join('');
+  }
+
+  const ownedPitch = userData.ownedPitchColors || ['pitch_classic'];
+  const eqPitch = userData.equippedPitchColor || 'pitch_classic';
+  const pitchGrid = document.getElementById('shopPitchColorsGrid');
+  if (pitchGrid) {
+    pitchGrid.innerHTML = SHOP_PITCH_COLORS.map(p => {
+      const hasIt = ownedPitch.includes(p.id);
+      const isEq = eqPitch === p.id;
+      return `
+        <div style="background:#0f172a; border:2px solid ${isEq ? '#fbbf24' : 'rgba(255,255,255,0.14)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:42px; height:42px; border-radius:10px; background:${p.bg}; border:2px solid ${p.border}; flex-shrink:0;"></div>
+            <div>
+              <div style="font-weight:800; font-size:0.86rem;">${p.name}</div>
+              <div style="font-size:0.71rem; color:#94a3b8;">${hasIt ? (isEq ? '✓ Equipaggiato' : 'Posseduto') : 'Permanente'}</div>
+            </div>
+          </div>
+          ${hasIt
+            ? `<button class="${isEq ? 'btn-gold' : 'btn-green'}" onclick="equipPitchColor('${p.id}')">${isEq ? 'In uso' : 'Equipaggia'}</button>`
+            : `<button class="btn-primary" onclick="buyPitchColor('${p.id}', ${p.price})">${p.price} 🪙</button>`}
+        </div>
+      `;
+    }).join('');
+  }
 }
 
 function buyLockedOgreChar(charId, price) {
@@ -4274,6 +4351,65 @@ function buyShopPassive(pid) {
   AudioEngine.sfxClick();
   renderShop();
   renderOnlineLobby();
+}
+
+function buyDiceColor(id, price) {
+  if (userData.coins < price) { alert('Monete insufficienti!'); return; }
+  if (!Array.isArray(userData.ownedDiceColors)) userData.ownedDiceColors = ['dice_classic'];
+  if (!userData.ownedDiceColors.includes(id)) {
+    userData.coins -= price;
+    userData.ownedDiceColors.push(id);
+  }
+  userData.equippedDiceColor = id;
+  saveUserData();
+  AudioEngine.sfxClick();
+  applyAestheticCustomizations();
+  renderShop();
+}
+function equipDiceColor(id) {
+  userData.equippedDiceColor = id;
+  saveUserData();
+  AudioEngine.sfxClick();
+  applyAestheticCustomizations();
+  renderShop();
+}
+function buyPitchColor(id, price) {
+  if (userData.coins < price) { alert('Monete insufficienti!'); return; }
+  if (!Array.isArray(userData.ownedPitchColors)) userData.ownedPitchColors = ['pitch_classic'];
+  if (!userData.ownedPitchColors.includes(id)) {
+    userData.coins -= price;
+    userData.ownedPitchColors.push(id);
+  }
+  userData.equippedPitchColor = id;
+  saveUserData();
+  AudioEngine.sfxClick();
+  applyAestheticCustomizations();
+  renderShop();
+}
+function equipPitchColor(id) {
+  userData.equippedPitchColor = id;
+  saveUserData();
+  AudioEngine.sfxClick();
+  applyAestheticCustomizations();
+  renderShop();
+}
+function applyAestheticCustomizations() {
+  if (!userData) return;
+  const pObj = SHOP_PITCH_COLORS.find(x => x.id === (userData.equippedPitchColor || 'pitch_classic')) || SHOP_PITCH_COLORS[0];
+  const grid = document.getElementById('pitchGrid');
+  if (grid && pObj) {
+    grid.style.background = pObj.bg;
+    grid.style.borderColor = pObj.border;
+  }
+  const dObj = SHOP_DICE_COLORS.find(x => x.id === (userData.equippedDiceColor || 'dice_classic')) || SHOP_DICE_COLORS[0];
+  ['usrDiceBox', 'cpuDiceBox'].forEach(boxId => {
+    const box = document.getElementById(boxId);
+    if (box && dObj) {
+      box.style.background = dObj.bg;
+      box.style.color = dObj.color;
+      box.style.borderColor = dObj.border;
+    }
+  });
 }
 
 function buyShopFrame(fid) {
@@ -4503,6 +4639,7 @@ function startMatch(mode, index) {
       tech: c.tech,
       extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
       extraTech2: oc.extraTechId2 ? getShopTech(oc.extraTechId2) : null,
+      inabikariBoostId: (typeof oc !== 'undefined' ? oc.inabikariBoostId : (typeof bn !== 'undefined' ? bn.inabikariBoostId : (typeof st !== 'undefined' ? st.inabikariBoostId : null))) || null,
       frameId: oc.frameId,
       r: p.r,
       c: p.c,
@@ -4981,6 +5118,7 @@ function renderMatchPitch() {
     }
   }
   grid.innerHTML = cellsHTML;
+  applyAestheticCustomizations();
 
   if (selUnit) {
     const isGK = selUnit.roles.includes('POR') && selUnit.roles.length === 1;
@@ -5615,8 +5753,20 @@ function startClash(cfg, fromNetwork = false) {
        adv === -1 ? ' · <span style="color:#f87171;">Svantaggio Elementale (+1 al risultato avversario!)</span>' : '');
   }
 
-  document.getElementById('clashUsrCard').innerHTML = buildCardHTML(getChar(usrUnit.charId));
-  document.getElementById('clashCpuCard').innerHTML = buildCardHTML(getChar(cpuUnit.charId));
+  const usrOwned = getOwnedCard ? getOwnedCard(usrUnit.uid) : null;
+  const cpuOwned = getOwnedCard ? getOwnedCard(cpuUnit.uid) : null;
+  const usrCardPayload = usrOwned
+    ? { ...usrOwned, inabikariBoostId: usrOwned.inabikariBoostId || usrUnit.inabikariBoostId || null, ownedPassiveId: usrOwned.ownedPassiveId || usrUnit.ownedPassiveId || null, frameId: usrUnit.frameId || usrOwned.frameId || null }
+    : (usrUnit.inabikariBoostId || usrUnit.ownedPassiveId || usrUnit.frameId
+      ? { uid: usrUnit.uid, charId: usrUnit.charId, inabikariBoostId: usrUnit.inabikariBoostId || null, ownedPassiveId: usrUnit.ownedPassiveId || null, frameId: usrUnit.frameId || null }
+      : getChar(usrUnit.charId));
+  const cpuCardPayload = cpuOwned
+    ? { ...cpuOwned, inabikariBoostId: cpuOwned.inabikariBoostId || cpuUnit.inabikariBoostId || null, ownedPassiveId: cpuOwned.ownedPassiveId || usrUnit.ownedPassiveId || null, frameId: cpuUnit.frameId || cpuOwned.frameId || null }
+    : (cpuUnit.inabikariBoostId || cpuUnit.ownedPassiveId || cpuUnit.frameId
+      ? { uid: cpuUnit.uid, charId: cpuUnit.charId, inabikariBoostId: cpuUnit.inabikariBoostId || null, ownedPassiveId: cpuUnit.ownedPassiveId || null, frameId: cpuUnit.frameId || null }
+      : getChar(cpuUnit.charId));
+  document.getElementById('clashUsrCard').innerHTML = buildCardHTML(usrCardPayload);
+  document.getElementById('clashCpuCard').innerHTML = buildCardHTML(cpuCardPayload);
 
   const isUsrPreselectedShooter = (hasPreselectedAtkTech && liveAttacker.side === usrUnit.side) || (isLockedShotFromBlock && liveAttacker.side === usrUnit.side) || (!!cfg.chainBonusTotal && liveAttacker.side === usrUnit.side);
   const isUsrBlockingShot = (cfg.type === 'block' && usrUnit.side !== liveAttacker.side);
@@ -5665,6 +5815,7 @@ function startClash(cfg, fromNetwork = false) {
     }
   }
 
+  applyAestheticCustomizations();
   document.getElementById('clashOverlay').classList.remove('hidden');
 }
 
@@ -6330,16 +6481,24 @@ function endMatchVictory(playerWon) {
     return;
   }
 
-  const coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
-  const tickets = playerWon ? matchState.rewardTickets : 0;
+  let coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
+  let tickets = playerWon ? matchState.rewardTickets : 0;
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
   }
   let ogreBonusText = '';
   if (matchState.mode === 'ogre' && playerWon) {
-    userData.ogreChallengeCleared = true;
-    userData.ownedTechs.push('t_lancia_micidiale');
-    ogreBonusText = ' + ⚡ Lancia micidiale (inventario) & Negozio Ogre sbloccato!';
+    if (!userData.ogreChallengeCleared) {
+      userData.ogreChallengeCleared = true;
+      if (!userData.ownedTechs.includes('t_lancia_micidiale')) {
+        userData.ownedTechs.push('t_lancia_micidiale');
+      }
+      ogreBonusText = ' + ⚡ Lancia micidiale (inventario) & Negozio Ogre sbloccato!';
+    } else {
+      coins = 380;
+      tickets = 3;
+      ogreBonusText = ' (Completamento successivo)';
+    }
   }
   unlockNextChallengeStageIfWon(playerWon);
   userData.coins += coins;
@@ -6380,16 +6539,21 @@ function endMatchByTurnLimit() {
     endMatchVictory(playerWon);
     return;
   }
-  if (matchState.mode === 'ogre' && playerWon) {
-    userData.ogreChallengeCleared = true;
-    if (!userData.ownedTechs.includes('t_lancia_micidiale')) {
-      userData.ownedTechs.push('t_lancia_micidiale');
-    }
-  }
-  const coins = isDraw
+  let coins = isDraw
     ? Math.round(matchState.rewardCoins * 0.5)
     : (playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25));
-  const tickets = playerWon ? matchState.rewardTickets : 0;
+  let tickets = playerWon ? matchState.rewardTickets : 0;
+  if (matchState.mode === 'ogre' && playerWon) {
+    if (!userData.ogreChallengeCleared) {
+      userData.ogreChallengeCleared = true;
+      if (!userData.ownedTechs.includes('t_lancia_micidiale')) {
+        userData.ownedTechs.push('t_lancia_micidiale');
+      }
+    } else {
+      coins = 380;
+      tickets = 3;
+    }
+  }
 
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
@@ -6664,8 +6828,8 @@ function skipTechniqueVideo() {
 
 const GAUNTLET_TEAMS = [
   { stage: 1, name: 'Tappa 1 · Accademia Stellare (Liv. 1)', diffLabel: 'Base / Debole', aiLevel: 1, ids: ['c11','c21','c10','c13','c09'] },
-  { stage: 2, name: 'Tappa 2 · Alius Academy Elite (Liv. 2)', diffLabel: 'Media', aiLevel: 2, ids: ['b18','c17','b19','b20','b21'] },
-  { stage: 3, name: 'Tappa 3 · Royal Academy Junior (Liv. 2)', diffLabel: 'Alta', aiLevel: 2, ids: ['b05','c04','c02','c05','b06'] },
+  { stage: 2, name: 'Tappa 2 · Alius Academy Elite (Liv. 2)', diffLabel: 'Media', aiLevel: 2, ids: ['b32','c17','b19','b20','b21'] },
+  { stage: 3, name: 'Tappa 3 · Royal Academy Junior (Liv. 2)', diffLabel: 'Alta', aiLevel: 2, ids: ['b05','c04','b06','c05','c02'] },
   { stage: 4, name: 'Tappa 4 · Selezione Europea & Campioni (Liv. 3)', diffLabel: 'Molto Alta', aiLevel: 3, ids: ['b09','b26','b03','b22','b25'] },
   { stage: 5, name: 'Tappa 5 · Impero Finale Inazuma (Liv. 3)', diffLabel: 'Estrema', aiLevel: 3, ids: ['b27','b02','c02','b01','b04'] }
 ];
@@ -6997,6 +7161,7 @@ function startGauntletStageMatch() {
       tech: c.tech,
       extraTech: oc.extraTechId ? getShopTech(oc.extraTechId) : null,
       extraTech2: oc.extraTechId2 ? getShopTech(oc.extraTechId2) : null,
+      inabikariBoostId: (typeof oc !== 'undefined' ? oc.inabikariBoostId : (typeof bn !== 'undefined' ? bn.inabikariBoostId : (typeof st !== 'undefined' ? st.inabikariBoostId : null))) || null,
       frameId: oc.frameId,
       r: p.r,
       c: p.c,
