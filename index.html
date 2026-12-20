@@ -607,7 +607,7 @@
   <section id="tab-gacha" class="hidden">
     <div class="panel">
       <div class="filter-bar">
-        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (27 Carte)</button>
+        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (38 Carte)</button>
         <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (36 Carte)</button>
         <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (34 Carte)</button>
       </div>
@@ -1067,6 +1067,18 @@ const CHARACTERS = [
   { id:'c24', banner:2, name:'Oscar', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#451a03', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Spirale elettrica', phase:'Difesa', bonus:1, pt:10} },
   // Toad Ironside -> Fuoco, Dribbling Illusorio (Dribbling +2), Comune (max 3)
   { id:'c25', banner:0, name:'Toad Ironside', roles:['DIF'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:3, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:20} },
+
+  { id:'c27', banner:0, name:'Victoria Vanguard', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:2, def:2, hair:'#0284c7', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Torre inespugnabile', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
+  { id:'c28', banner:0, name:'Morgan Sanders "Hood"', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:40, par:2, tiro:0, atk:1, def:2, hair:'#15803d', kit:'#166534', trim:'#facc15', acc:'none', passive:'', tech:{name:'Ciclone incrociato', phase:'Parata', bonus:2, pt:20} },
+  { id:'c29', banner:0, name:'Phil Wingate "Code"', roles:['CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:2, hair:'#475569', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Ragnatela', phase:'Difesa', bonus:1, pt:10} },
+  { id:'c30', banner:0, name:'Jim Hillfort', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:0, atk:2, def:2, hair:'#38bdf8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Ombra avvolgente', phase:'Difesa', bonus:2, pt:20} },
+  { id:'c31', banner:0, name:'Jez Shell "Star"', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#0284c7', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Illusione ottica', phase:'Dribbling', bonus:2, pt:20} },
+  { id:'c32', banner:0, name:'Daniel Hatch', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:0, hair:'#15803d', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro dai Cento calci', phase:'Tiro', bonus:1, pt:10} },
+  { id:'c33', banner:0, name:'Joseph King "Joe"', roles:['POR'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Super Barriera di Forza', phase:'Parata', bonus:2, pt:20} },
+  { id:'c34', banner:0, name:'Nathan Jones "Mask"', roles:['POR'], elem:'Vento', rarity:'C', realRarity:'C', pt:35, par:1, tiro:0, atk:1, def:1, hair:'#475569', kit:'#1e293b', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Vortice magnetico', phase:'Parata', bonus:1, pt:10} },
+  { id:'c35', banner:0, name:'Russell Walk "Stige"', roles:['DIF'], elem:'Albero', rarity:'C', realRarity:'C', pt:35, tiro:0, atk:1, def:2, hair:'#334155', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Palude di mani', phase:'Difesa', bonus:1, pt:10} },
+  { id:'c36', banner:0, name:'Troy Moon "Lupone"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:35, tiro:1, atk:2, def:0, hair:'#7f1d1d', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
+  { id:'c37', banner:0, name:'Burt Wolf "Sanguin"', roles:['ATT','CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:1, def:0, hair:'#451a03', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c26', banner:0, name:'Steve Grim', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rovesciata Volante', phase:'Tiro', bonus:1, pt:10} },
 
   // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
@@ -1143,9 +1155,9 @@ const CHARACTERS = [
   { id:'b37', banner:1, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'SR', realRarity:'SR', pt:55, tiro:4, atk:6, def:3, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Colpo di Pegaso', phase:'Tiro', bonus:3, pt:30} },
   { id:'b38', banner:1, name:'Changsu Choi', roles:['CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#1e293b', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Furia del drago', phase:'Tiro', bonus:2, pt:20} },
   { id:'b39', banner:1, name:'Leone Balone', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:0, hair:'#ea580c', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Palla di fuoco', phase:'Tiro', bonus:2, pt:20} },
-  { id:'b40', banner:1, name:'Miquel Ros', roles:['DIF'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#7f1d1d', kit:'#991b1b', trim:'#facc15', acc:'none', passive:'', tech:{name:'fiamma strisciante', phase:'Difesa', bonus:2, pt:20} },
-  { id:'b41', banner:1, name:'Nacho Ortega', roles:['POR'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#451a03', kit:'#b91c1c', trim:'#facc15', acc:'none', passive:'', tech:{name:'mani multiple', phase:'Parata', bonus:2, pt:20} },
-  { id:'b42', banner:1, name:'Enrique Caroso', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#0284c7', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'occhi di fuoco', phase:'Dribbling', bonus:2, pt:20} },
+  { id:'b40', banner:1, name:'Miquel Ros', roles:['DIF'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#7f1d1d', kit:'#991b1b', trim:'#facc15', acc:'none', passive:'', tech:{name:'Fiamma strisciante', phase:'Difesa', bonus:2, pt:20} },
+  { id:'b41', banner:1, name:'Nacho Ortega', roles:['POR'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:40, par:3, tiro:0, atk:1, def:2, hair:'#451a03', kit:'#b91c1c', trim:'#facc15', acc:'none', passive:'', tech:{name:'Mani multiple', phase:'Parata', bonus:2, pt:20} },
+  { id:'b42', banner:1, name:'Enrique Caroso', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#0284c7', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Occhi di fuoco', phase:'Dribbling', bonus:2, pt:20} },
   { id:'b43', banner:1, name:'Mac Robingo', roles:['ATT'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:55, tiro:5, atk:4, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Colpo di samba', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
   { id:'g33', banner:2, name:'Acker Reese', roles:['DIF'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:1, atk:4, def:6, hair:'#38bdf8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete difensiva', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
 ];
@@ -3770,7 +3782,7 @@ function unequipFrameFromCard(uid) {
 const BANNERS = [
   {
     id: 0,
-    title: '⚡ POOL INIZIALE (27 Carte + Monete & Ticket)',
+    title: '⚡ POOL INIZIALE (38 Carte + Monete & Ticket)',
     desc: 'Il set classico con i protagonisti della Raimon, Royal Academy e premi extra in Monete e Ticket.',
     ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
