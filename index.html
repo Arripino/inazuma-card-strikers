@@ -272,6 +272,7 @@
 
 <nav class="navbar" id="mainNav">
   <button class="nav-tab active" data-tab="arena" onclick="switchTab('arena')">⚽ Arena & Modalità</button>
+  <button class="nav-tab" data-tab="missions" onclick="switchTab('missions')">🏅 Missioni</button>
   <button class="nav-tab" data-tab="online" onclick="switchTab('online')">🌐 Online PvP</button>
   <button class="nav-tab" data-tab="team" onclick="switchTab('team')">📋 Squadre & Collezione</button>
   <button class="nav-tab" data-tab="gacha" onclick="switchTab('gacha')">🎰 Gacha Banner</button>
@@ -712,6 +713,20 @@
       <div id="shopDiceColorsGrid" class="grid-2" style="margin-bottom:14px;"></div>
       <div style="font-size:0.84rem; font-weight:800; color:#4ade80; margin-bottom:6px;">🏟️ Colorazioni Campo da Gioco (Attive in Partita)</div>
       <div id="shopPitchColorsGrid" class="grid-2"></div>
+    </div>
+  </section>
+
+
+  <section id="tab-missions" class="hidden">
+    <div class="panel">
+      <div class="section-title">
+        <span>🏅 Missioni & Traguardi (Riscattabili 1 sola volta)</span>
+        <span id="missionsSummaryPill" class="pill" style="color:#fbbf24;">0/35 Completate</span>
+      </div>
+      <p style="font-size:0.83rem; color:#cbd5e1; margin-bottom:12px;">
+        Completa i traguardi durante le partite per sbloccare i premi in <strong>Monete (🪙)</strong> e <strong>Ticket (🎫)</strong>. Ogni missione può essere riscattata <strong>una sola volta</strong>.
+      </p>
+      <div id="missionsList" class="grid-2"></div>
     </div>
   </section>
 
@@ -2016,7 +2031,7 @@ function enterOnlineMatchScreen() {
 
   // Switch active visual view to arena matchScreen
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'arena'));
-  ['arena','online','team','gacha','shop'].forEach(t => {
+  ['arena','missions','online','team','gacha','shop'].forEach(t => {
     const el = document.getElementById('tab-' + t);
     if (el) el.classList.toggle('hidden', t !== 'arena');
   });
@@ -2231,6 +2246,8 @@ function createNewProfile(email) {
     bossUnlocked: 0,
     elementalUnlocked: 0,
     starRecords: {},
+    missionStats: { goalsAtt:0, goalsCen:0, blocksDif:0, blocksCen:0, savesPor:0, chainShots:0, longShots:0, wins30:0, passes:0, wins:0 },
+    claimedMissions: [],
     dailyReward: {
       weekKey: '',
       claimedDays: []
@@ -2357,6 +2374,10 @@ function handleLogin() {
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
     if (typeof userData.ogreChallengeCleared !== 'boolean') userData.ogreChallengeCleared = false;
     if (!userData.starRecords || typeof userData.starRecords !== 'object') userData.starRecords = {};
+    if (!userData.missionStats || typeof userData.missionStats !== 'object') {
+      userData.missionStats = { goalsAtt:0, goalsCen:0, blocksDif:0, blocksCen:0, savesPor:0, chainShots:0, longShots:0, wins30:0, passes:0, wins:0 };
+    }
+    if (!Array.isArray(userData.claimedMissions)) userData.claimedMissions = [];
     if (!userData.dailyReward || !Array.isArray(userData.dailyReward.claimedDays)) {
       userData.dailyReward = { weekKey: '', claimedDays: [] };
     }
@@ -2723,11 +2744,147 @@ function updateTopBar() {
 function switchTab(tab) {
   AudioEngine.sfxClick();
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ['arena','online','team','gacha','shop'].forEach(t => {
+  ['arena','missions','online','team','gacha','shop'].forEach(t => {
     const el = document.getElementById('tab-' + t);
     if (el) el.classList.toggle('hidden', t !== tab);
   });
   refreshAllUI();
+}
+
+
+const MISSIONS_DATA = [
+  { id:'m_goal_att_20', title:'Fai 20 Goal con un Attaccante', stat:'goalsAtt', target:20, coins:350, tickets:1 },
+  { id:'m_goal_att_50', title:'Fai 50 Goal con un Attaccante', stat:'goalsAtt', target:50, coins:800, tickets:2 },
+  { id:'m_goal_att_100', title:'Fai 100 Goal con un Attaccante', stat:'goalsAtt', target:100, coins:1800, tickets:5 },
+
+  { id:'m_goal_cen_20', title:'Fai 20 Goal con un Centrocampista', stat:'goalsCen', target:20, coins:450, tickets:1 },
+  { id:'m_goal_cen_50', title:'Fai 50 Goal con un Centrocampista', stat:'goalsCen', target:50, coins:1000, tickets:3 },
+  { id:'m_goal_cen_100', title:'Fai 100 Goal con un Centrocampista', stat:'goalsCen', target:100, coins:2200, tickets:6 },
+
+  { id:'m_blk_dif_20', title:'Vinci 20 Blocchi con un Difensore', stat:'blocksDif', target:20, coins:400, tickets:1 },
+  { id:'m_blk_dif_50', title:'Vinci 50 Blocchi con un Difensore', stat:'blocksDif', target:50, coins:950, tickets:2 },
+  { id:'m_blk_dif_100', title:'Vinci 100 Blocchi con un Difensore', stat:'blocksDif', target:100, coins:2000, tickets:5 },
+
+  { id:'m_blk_cen_20', title:'Vinci 20 Blocchi con un Centrocampista', stat:'blocksCen', target:20, coins:500, tickets:1 },
+  { id:'m_blk_cen_50', title:'Vinci 50 Blocchi con un Centrocampista', stat:'blocksCen', target:50, coins:1150, tickets:3 },
+  { id:'m_blk_cen_100', title:'Vinci 100 Blocchi con un Centrocampista', stat:'blocksCen', target:100, coins:2400, tickets:6 },
+
+  { id:'m_save_por_20', title:'Fai 20 Parate con un Portiere', stat:'savesPor', target:20, coins:400, tickets:1 },
+  { id:'m_save_por_50', title:'Fai 50 Parate con un Portiere', stat:'savesPor', target:50, coins:950, tickets:2 },
+  { id:'m_save_por_100', title:'Fai 100 Parate con un Portiere', stat:'savesPor', target:100, coins:2000, tickets:5 },
+
+  { id:'m_chain_20', title:'Fai 20 tiri a Catena', stat:'chainShots', target:20, coins:500, tickets:1 },
+  { id:'m_chain_50', title:'Fai 50 tiri a Catena', stat:'chainShots', target:50, coins:1200, tickets:3 },
+  { id:'m_chain_100', title:'Fai 100 tiri a Catena', stat:'chainShots', target:100, coins:2600, tickets:7 },
+
+  { id:'m_long_20', title:'Fai 20 tiri a Distanza', stat:'longShots', target:20, coins:500, tickets:1 },
+  { id:'m_long_50', title:'Fai 50 tiri a Distanza', stat:'longShots', target:50, coins:1200, tickets:3 },
+  { id:'m_long_100', title:'Fai 100 tiri a Distanza', stat:'longShots', target:100, coins:2600, tickets:7 },
+
+  { id:'m_win30_20', title:'Vinci 20 volte 3 a 0', stat:'wins30', target:20, coins:900, tickets:2 },
+  { id:'m_win30_50', title:'Vinci 50 volte 3 a 0', stat:'wins30', target:50, coins:2100, tickets:5 },
+  { id:'m_win30_100', title:'Vinci 100 volte 3 a 0', stat:'wins30', target:100, coins:4500, tickets:12 },
+
+  { id:'m_pass_100', title:'Esegui 100 passaggi', stat:'passes', target:100, coins:350, tickets:1 },
+  { id:'m_pass_200', title:'Esegui 200 passaggi', stat:'passes', target:200, coins:750, tickets:2 },
+  { id:'m_pass_500', title:'Esegui 500 passaggi', stat:'passes', target:500, coins:1700, tickets:5 },
+
+  { id:'m_wins_100', title:'Vinci 100 Partite', stat:'wins', target:100, coins:1200, tickets:3 },
+  { id:'m_wins_300', title:'Vinci 300 Partite', stat:'wins', target:300, coins:3200, tickets:8 },
+  { id:'m_wins_500', title:'Vinci 500 Partite', stat:'wins', target:500, coins:6000, tickets:15 },
+  { id:'m_wins_1000', title:'Vinci 1000 Partite', stat:'wins', target:1000, coins:12000, tickets:30 },
+
+  { id:'m_ogre_3stars', title:'Ottieni 3 stelle nella sfida "Ogre all'attacco"', stat:'ogreStars', target:3, coins:3500, tickets:10 },
+  { id:'m_col_r_5', title:'Ottieni 5 Personaggi Rari (R)', stat:'colR', target:5, coins:900, tickets:2 },
+  { id:'m_col_r_10', title:'Ottieni 10 Personaggi Rari (R)', stat:'colR', target:10, coins:2200, tickets:5 },
+  { id:'m_col_sr_5', title:'Ottieni 5 Personaggi Super Rari (SR)', stat:'colSR', target:5, coins:2500, tickets:6 },
+  { id:'m_col_sr_10', title:'Ottieni 10 Personaggi Super Rari (SR)', stat:'colSR', target:10, coins:5500, tickets:14 }
+];
+
+function getMissionCurrentValue(m) {
+  if (!userData) return 0;
+  if (m.stat === 'ogreStars') {
+    return (userData.starRecords && userData.starRecords['ogre_0']) || 0;
+  }
+  if (m.stat === 'colR' || m.stat === 'colSR') {
+    const targetRarity = m.stat === 'colSR' ? 'SR' : 'R';
+    const uniqueCharIds = new Set(
+      (userData.collection || [])
+        .map(oc => oc && oc.charId)
+        .filter(Boolean)
+    );
+    let count = 0;
+    uniqueCharIds.forEach(cid => {
+      const ch = getChar(cid);
+      if (ch && ch.realRarity === targetRarity) count++;
+    });
+    return count;
+  }
+  return (userData.missionStats && userData.missionStats[m.stat]) || 0;
+}
+
+function recordMissionStat(statKey, delta = 1) {
+  if (!userData || !statKey) return;
+  if (!userData.missionStats) {
+    userData.missionStats = { goalsAtt:0, goalsCen:0, blocksDif:0, blocksCen:0, savesPor:0, chainShots:0, longShots:0, wins30:0, passes:0, wins:0 };
+  }
+  userData.missionStats[statKey] = (userData.missionStats[statKey] || 0) + delta;
+  saveUserData();
+}
+
+function claimMissionReward(missionId) {
+  if (!userData) return;
+  const m = MISSIONS_DATA.find(x => x.id === missionId);
+  if (!m) return;
+  if (!Array.isArray(userData.claimedMissions)) userData.claimedMissions = [];
+  if (userData.claimedMissions.includes(m.id)) return;
+  const cur = getMissionCurrentValue(m);
+  if (cur < m.target) return;
+
+  userData.claimedMissions.push(m.id);
+  userData.coins += m.coins;
+  userData.tickets += m.tickets;
+  saveUserData();
+  AudioEngine.sfxGoal();
+  renderMissionsTab();
+  alert(`🏅 Missione completata! Hai riscattato +${m.coins.toLocaleString('it-IT')} 🪙 e +${m.tickets} 🎫 per "${m.title}".`);
+}
+
+function renderMissionsTab() {
+  const listEl = document.getElementById('missionsList');
+  if (!listEl || !userData) return;
+  const claimed = userData.claimedMissions || [];
+  const pill = document.getElementById('missionsSummaryPill');
+  if (pill) pill.textContent = `${claimed.length}/${MISSIONS_DATA.length} Riscattate`;
+
+  listEl.innerHTML = MISSIONS_DATA.map(m => {
+    const cur = Math.min(m.target, getMissionCurrentValue(m));
+    const isDone = cur >= m.target;
+    const isClaimed = claimed.includes(m.id);
+    const pct = Math.min(100, Math.round((cur / m.target) * 100));
+    const borderCol = isClaimed ? 'rgba(16,185,129,0.45)' : (isDone ? 'rgba(251,191,36,0.75)' : 'rgba(255,255,255,0.12)');
+    return `
+      <div style="background:#0f172a; border:1px solid ${borderCol}; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div style="font-weight:800; font-size:0.9rem; color:#f8fafc;">${m.title}</div>
+          <span class="pill" style="font-size:0.72rem; color:${isClaimed ? '#4ade80' : (isDone ? '#fbbf24' : '#94a3b8')}; white-space:nowrap;">
+            ${isClaimed ? '✅ Riscattata' : `${cur}/${m.target}`}
+          </span>
+        </div>
+        <div style="height:7px; background:#1e293b; border-radius:999px; overflow:hidden;">
+          <div style="width:${pct}%; height:100%; background:${isClaimed ? '#10b981' : 'linear-gradient(90deg,#38bdf8,#fbbf24)'};"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="font-size:0.78rem; color:#fde047; font-weight:800;">Premio: +${m.coins.toLocaleString('it-IT')} 🪙 · +${m.tickets} 🎫</div>
+          ${isClaimed
+            ? `<button class="btn-dark" style="padding:6px 12px; font-size:0.78rem;" disabled>✓ Già riscattata</button>`
+            : (isDone
+              ? `<button class="btn-gold" style="padding:6px 12px; font-size:0.78rem;" onclick="claimMissionReward('${m.id}')">🎁 Riscatta</button>`
+              : `<button class="btn-dark" style="padding:6px 12px; font-size:0.78rem;" disabled>In corso</button>`)}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function refreshAllUI() {
@@ -2738,6 +2895,7 @@ function refreshAllUI() {
   renderGachaBanner();
   renderShop();
   renderOnlineLobby();
+  renderMissionsTab();
 }
 
 /* Long-press & 2-Tap Swap helper for cards */
@@ -5212,6 +5370,7 @@ function executePass(fromUnit, toUnit) {
   matchActionMode = 'move';
   AudioEngine.sfxClick();
   logMatch(`⚽ ${fromUnit.name} passa la palla a ${toUnit.name}!`);
+  if (matchState && (!matchState.mode || matchState.mode === 'online' ? fromUnit.side === getMyOnlineSide() : fromUnit.side === 'usr')) recordMissionStat('passes', 1);
 
   const activeOppOnTile = matchState.units.find(
     u => u.side !== toUnit.side && !u.onBench && u.r === toUnit.r && u.c === toUnit.c && u.koTurns === 0
@@ -5380,6 +5539,7 @@ function selectInitialShotTech(idx) {
     activeShotContext.shooterTech = chosen;
     if (chosen.shotType === 'long') {
       activeShotContext.ignoreDistanceMalus = true;
+      if (matchState && shooter && (matchState.mode === 'online' ? shooter.side === getMyOnlineSide() : shooter.side === 'usr')) recordMissionStat('longShots', 1);
     }
     playTechniqueVideoIfAny(chosen, proceedAfterShooterTechChoice, shooter);
     return;
@@ -5553,6 +5713,7 @@ function executeChainShotRoll(partner, cTech) {
 
   AudioEngine.sfxGoal();
   logMatch(`🔗 TIRO A CATENA! ${partner.name} rilancia i dadi con ${cTech.name} (-${partnerCostPt} PT): +${addedPower} sommati a ${activeShotContext.initialShotTotal} → Potenza totale tiro: ${combinedTotal}!`);
+  if (matchState && shooter && (matchState.mode === 'online' ? shooter.side === getMyOnlineSide() : shooter.side === 'usr')) recordMissionStat('chainShots', 1);
   playTechniqueVideoIfAny(cTech, proceedAfterShooterTechChoice, partner);
 }
 
@@ -6259,6 +6420,9 @@ function finishClashModal() {
       pc.attacker.hasBall = false;
       pc.attacker.koTurns = 2;
       pc.defender.hasBall = true;
+      if (matchState && (matchState.mode === 'online' ? pc.defender.side === getMyOnlineSide() : pc.defender.side === 'usr') && pc.defender.roles && pc.defender.roles.includes('POR')) {
+        recordMissionStat('savesPor', 1);
+      }
       if (pc.defender.roles && pc.defender.roles.includes('POR')) {
         pc.defender.gkHoldTurns = 3;
         logMatch(`🧤 ${pc.defender.name} para il tiro di ${pc.attacker.name}! Può tenere la palla tra le mani per massimo 3 turni. ${pc.attacker.name} va K.O. per 2 turni!`);
@@ -6299,6 +6463,10 @@ function finishClashModal() {
       pc.attacker.hasBall = false;
       pc.defender.hasBall = true;
       logMatch(`🧱 ${pc.defender.name} blocca il tiro di ${pc.attacker.name} e conquista la palla!`);
+      if (matchState && (matchState.mode === 'online' ? pc.defender.side === getMyOnlineSide() : pc.defender.side === 'usr')) {
+        if (pc.defender.roles.includes('DIF')) recordMissionStat('blocksDif', 1);
+        else if (pc.defender.roles.includes('CEN')) recordMissionStat('blocksCen', 1);
+      }
       advanceTurn();
       return;
     }
@@ -6325,8 +6493,14 @@ function finishClashModal() {
 }
 
 function handleGoalScored(scoringSide, scorerName) {
-  if (scoringSide === 'usr') matchState.scoreUsr++;
-  else matchState.scoreCpu++;
+  if (scoringSide === 'usr') {
+    matchState.scoreUsr++;
+    const scorerUnit = matchState.units.find(u => !u.onBench && u.side === 'usr' && u.name === scorerName);
+    if (scorerUnit && scorerUnit.roles) {
+      if (scorerUnit.roles.includes('ATT')) recordMissionStat('goalsAtt', 1);
+      else if (scorerUnit.roles.includes('CEN')) recordMissionStat('goalsCen', 1);
+    }
+  } else matchState.scoreCpu++;
 
   logMatch(`⚽ GOOOOOL! ${scorerName} segna! Punteggio: TU ${matchState.scoreUsr} - ${matchState.scoreCpu} AVV`);
   if (matchState.mode === 'tutorial' && matchState.tutorialStep === 2) matchState.tutorialStep = 3;
@@ -6591,6 +6765,10 @@ function endMatchVictory(playerWon) {
     }
   }
   unlockNextChallengeStageIfWon(playerWon);
+  if (playerWon) {
+    recordMissionStat('wins', 1);
+    if (matchState.scoreUsr >= 3 && matchState.scoreCpu === 0) recordMissionStat('wins30', 1);
+  }
   userData.coins += coins;
   userData.tickets += tickets;
   userData.savedMatch = null;
