@@ -348,19 +348,6 @@
       </div>
 
       <div class="panel">
-        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('ladder')">
-          <span>🏆 Scala Sfida CPU (8 Squadre Progressive)</span>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span id="ladderProgressPill" class="pill" style="color:#fbbf24;">0/8</span>
-            <span id="ladderAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
-          </div>
-        </div>
-        <div id="ladderAccordionBody" class="hidden" style="margin-top:12px;">
-          <div id="ladderList" class="grid-2"></div>
-        </div>
-      </div>
-
-      <div class="panel">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('cup')">
           <span>🏆🇯🇵FF</span>
           <div style="display:flex; align-items:center; gap:8px;">
@@ -1344,17 +1331,6 @@ const SHOP_PITCH_COLORS = [
   { id:'pitch_volcano', name:'Campo Vulcano Rosso', price:500, bg:'linear-gradient(180deg, #450a0a 0%, #991b1b 50%, #450a0a 100%)', border:'#fdba74' },
   { id:'pitch_royal', name:'Campo Reale Viola', price:600, bg:'linear-gradient(180deg, #2e1065 0%, #6b21a8 50%, #2e1065 100%)', border:'#e9d5ff' },
   { id:'pitch_gold', name:'Campo Finale Dorato', price:800, bg:'linear-gradient(180deg, #451a03 0%, #b45309 50%, #451a03 100%)', border:'#fef08a' }
-];
-
-const LADDER_TEAMS = [
-  { name:'1. Occult Junior High', rewardCoins:100, rewardTickets:1, ids:['c11','c21','c13','c18','c09'] },
-  { name:'2. Wild Junior High', rewardCoins:130, rewardTickets:1, ids:['c15','c17','c10','c13','c09'] },
-  { name:'3. Otaku / Inakuni Mix', rewardCoins:160, rewardTickets:1, ids:['c01','c25','c10','c14','b12'] },
-  { name:'4. Raimon Classica', rewardCoins:200, rewardTickets:2, ids:['c01','c22','c06','c07','c09'] },
-  { name:'5. Royal Academy', rewardCoins:250, rewardTickets:2, ids:['b05','c04','c02','c05','b06'] },
-  { name:'6. Alius Academy', rewardCoins:300, rewardTickets:2, ids:['b18','c17','b19','b20','b21'] },
-  { name:'7. Zeus & Campioni', rewardCoins:380, rewardTickets:3, ids:['b05','b26','b03','b04','b01'] },
-  { name:'8. Inazuma All-Stars', rewardCoins:500, rewardTickets:5, ids:['b27','b02','c02','b01','b04'] }
 ];
 
 const CUP_TEAMS = [
@@ -3335,7 +3311,7 @@ function showInitialPackModal(cards) {
 }
 
 
-const arenaOpenModes = { ladder: false, cup: false, boss: false, ogre: false, distorted: false, elemental: false };
+const arenaOpenModes = { cup: false, boss: false, ogre: false, distorted: false, elemental: false };
 
 function toggleArenaModeAccordion(modeKey) {
   AudioEngine.sfxClick();
@@ -3378,25 +3354,6 @@ function renderArenaLobby() {
   document.getElementById('activeSlotSummary').innerHTML =
     `Modulo: <strong>${curSlot.formation}</strong> · Titolari schierati: <strong>${validStarters}/5</strong> · Panchinari: <strong>${curSlot.bench.filter(Boolean).length}/2</strong>`;
 
-  const ladderUnl = Math.min(LADDER_TEAMS.length, userData.ladderUnlocked || 0);
-  const ladderPill = document.getElementById('ladderProgressPill');
-  if (ladderPill) ladderPill.textContent = `${ladderUnl}/${LADDER_TEAMS.length}`;
-  document.getElementById('ladderList').innerHTML = LADDER_TEAMS.map((t, i) => {
-    const isUnlocked = i <= ladderUnl;
-    const isDone = i < ladderUnl;
-    return `
-      <div ` + bindChallengePress('ladder', i) + ` style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
-        <div>
-          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('ladder', i)}</span></div>
-          <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
-        </div>
-        ${isUnlocked
-          ? `<button class="btn-primary" onclick="startMatch('ladder', ${i})">${isDone ? 'Rigioca' : 'Sfida'}</button>`
-          : `<button class="btn-dark" disabled>🔒 Bloccata</button>`}
-      </div>
-    `;
-  }).join('');
-
   const cupUnl = Math.min(CUP_TEAMS.length, userData.cupUnlocked || 0);
   const cupPill = document.getElementById('cupProgressPill');
   if (cupPill) cupPill.textContent = `${cupUnl}/${CUP_TEAMS.length}`;
@@ -3407,7 +3364,7 @@ function renderArenaLobby() {
       <div ` + bindChallengePress('cup', i) + ` style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('cup', i)}</span></div>
-          <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+          <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${getRepeatableChallengeReward('cup', i, t.rewardCoins, t.rewardTickets).coins} 🪙${getRepeatableChallengeReward('cup', i, t.rewardCoins, t.rewardTickets).tickets > 0 ? ` · +${getRepeatableChallengeReward('cup', i, t.rewardCoins, t.rewardTickets).tickets} 🎫` : ''}</div>
         </div>
         ${isUnlocked
           ? `<button class="btn-green" onclick="startMatch('cup', ${i})">${isDone ? 'Rigioca' : 'Gioca'}</button>`
@@ -3426,7 +3383,7 @@ function renderArenaLobby() {
       <div ` + bindChallengePress('boss', i) + ` style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('boss', i)}</span></div>
-          <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
+          <div style="font-size:0.75rem; color:#fde047;">Premio: +${getRepeatableChallengeReward('boss', i, t.rewardCoins, t.rewardTickets).coins} 🪙${getRepeatableChallengeReward('boss', i, t.rewardCoins, t.rewardTickets).tickets > 0 ? ` · +${getRepeatableChallengeReward('boss', i, t.rewardCoins, t.rewardTickets).tickets} 🎫` : ''}</div>
         </div>
         ${isUnlocked
           ? `<button class="btn-danger" onclick="startMatch('boss', ${i})">${isDone ? 'Rigioca' : 'Affronta'}</button>`
@@ -4818,13 +4775,7 @@ function startMatch(mode, index) {
     return;
   }
 
-  if (mode === 'ladder') {
-    const unlocked = userData.ladderUnlocked || 0;
-    if (index > unlocked) {
-      alert('Devi prima vincere la sfida precedente della Scala per sbloccare questa partita!');
-      return;
-    }
-  } else if (mode === 'cup') {
+if (mode === 'cup') {
     const unlocked = userData.cupUnlocked || 0;
     if (index > unlocked) {
       alert('Devi prima vincere la partita precedente della Coppa per sbloccare questa sfida!');
@@ -4911,9 +4862,7 @@ function startMatch(mode, index) {
     rewardTickets = userData.tutorialClaimed ? 0 : 2;
     oppIds = ['c15','c25','c10','c19','c09'];
     aiLevel = 1;
-  } else if (mode === 'ladder') {
-    const t = LADDER_TEAMS[index];
-    title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = Math.min(3, 1 + Math.floor(index/3));
+
   } else if (mode === 'cup') {
     const t = CUP_TEAMS[index];
     title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = 2;
@@ -6651,13 +6600,7 @@ function unlockNextChallengeStageIfWon(playerWon) {
   if (!playerWon || !matchState || !userData) return;
   let idx = typeof matchState.challengeIndex === 'number' ? matchState.challengeIndex : -1;
 
-  if (matchState.mode === 'ladder') {
-    if (idx < 0) idx = LADDER_TEAMS.findIndex(t => t.name === matchState.title);
-    const cur = userData.ladderUnlocked || 0;
-    if (idx >= 0 && idx >= cur && idx + 1 <= LADDER_TEAMS.length) {
-      userData.ladderUnlocked = idx + 1;
-    }
-  } else if (matchState.mode === 'cup') {
+if (matchState.mode === 'cup') {
     if (idx < 0) idx = CUP_TEAMS.findIndex(t => t.name === matchState.title);
     const cur = userData.cupUnlocked || 0;
     if (idx >= 0 && idx >= cur && idx + 1 <= CUP_TEAMS.length) {
@@ -6679,6 +6622,20 @@ function unlockNextChallengeStageIfWon(playerWon) {
 }
 
 
+
+function getRepeatableChallengeReward(mode, index, baseCoins, baseTickets) {
+  const coins = baseCoins || 0;
+  let tickets = 0;
+  if (mode === 'cup') {
+    tickets = (index >= 3) ? (baseTickets || 0) : 0; // dalla 4ª partita (index 3) in poi
+  } else if (mode === 'boss') {
+    tickets = (index >= 1) ? (baseTickets || 0) : 0; // dalla 2ª partita (index 1) in poi
+  } else if (mode === 'elemental') {
+    tickets = baseTickets || 0;
+  }
+  return { coins, tickets };
+}
+
 function getStarChallengeKey() {
   if (!matchState) return null;
   const m = matchState.mode;
@@ -6697,26 +6654,34 @@ function getEarnedStarsForMatch(usrScore, cpuScore) {
 
 function getStarRewardTiers(mode, index, baseCoins, baseTickets) {
   let mult = 1.0;
-  if (mode === 'tutorial') mult = 0.7;
-  else if (mode === 'ladder') mult = 0.8 + (index || 0) * 0.14;
-  else if (mode === 'cup') mult = 1.05 + (index || 0) * 0.16;
-  else if (mode === 'boss') mult = 1.25 + (index || 0) * 0.25; // FFI
-  else if (mode === 'elemental') mult = 1.15 + (index || 0) * 0.2;
-  else if (mode === 'ogre') mult = 1.9;
-  else if (mode === 'distorted') mult = 1.85;
+  if (mode === 'tutorial') mult = 0.65;
+  else if (mode === 'cup') mult = 1.05 + (index || 0) * 0.18;
+  else if (mode === 'boss') mult = 1.35 + (index || 0) * 0.25; // FFI
+  else if (mode === 'elemental') mult = 1.2 + (index || 0) * 0.2;
+  else if (mode === 'ogre') mult = 2.0;
+  else if (mode === 'distorted') mult = 1.9;
 
-  const s1Coins = Math.max(40, Math.round((baseCoins || 100) * 0.45 * mult));
-  const s2ExtraCoins = Math.max(35, Math.round((baseCoins || 100) * 0.35 * mult));
-  const s3ExtraCoins = Math.max(40, Math.round((baseCoins || 100) * 0.25 * mult));
+  const base = Math.max(80, baseCoins || 100);
+  // 1 stella: poche monete, 0 ticket
+  const s1Coins = Math.max(25, Math.round(base * 0.25 * mult));
 
-  const s1Tickets = 0;
-  const s2Tickets = (mode === 'boss' && index >= 1) || mode === 'ogre' ? 1 : 0;
-  const s3Tickets = Math.max(1, Math.round((baseTickets || 1) * (mode === 'ogre' ? 1.5 : 1)));
+  // 2 stelle: solo monete (piu alte di 1 stella) + possibile ticket extra solo su sfide difficili
+  const s2Coins = Math.max(s1Coins + 25, Math.round(base * 0.55 * mult));
+  let s2Tickets = 0;
+  if (mode === 'ogre') s2Tickets = 1;
+  else if (mode === 'distorted') s2Tickets = 1;
+  else if (mode === 'boss' && (index || 0) >= 1) s2Tickets = 1;
+  else if (mode === 'elemental' && (index || 0) >= 2) s2Tickets = 1;
+  else if (mode === 'cup' && (index || 0) >= 4) s2Tickets = 1;
+
+  // 3 stelle: tante monete + ticket sempre
+  const s3Coins = Math.max(s2Coins + 40, Math.round(base * 1.15 * mult));
+  const s3Tickets = Math.max(1, Math.round((baseTickets || 1) * (mode === 'ogre' ? 1.5 : (mode === 'boss' ? 1.2 : 1))));
 
   return {
-    1: { coins: s1Coins, tickets: s1Tickets },
-    2: { coins: s2ExtraCoins, tickets: s2Tickets },
-    3: { coins: s3ExtraCoins, tickets: s3Tickets }
+    1: { coins: s1Coins, tickets: 0 },
+    2: { coins: s2Coins, tickets: s2Tickets },
+    3: { coins: s3Coins, tickets: s3Tickets }
   };
 }
 
@@ -6811,8 +6776,9 @@ function endMatchVictory(playerWon) {
     const earnedStars = getEarnedStarsForMatch(matchState.scoreUsr, matchState.scoreCpu);
     const prevStars = userData.starRecords[starKey] || 0;
     const tiers = getStarRewardTiers(matchState.mode, matchState.challengeIndex || 0, matchState.rewardCoins, matchState.rewardTickets);
-    coins = 0;
-    tickets = 0;
+    const rep = getRepeatableChallengeReward(matchState.mode, matchState.challengeIndex || 0, matchState.rewardCoins, matchState.rewardTickets);
+    coins = rep.coins;
+    tickets = rep.tickets;
     const newlyUnlocked = [];
     for (let s = 1; s <= earnedStars; s++) {
       if (s > prevStars) {
@@ -6906,8 +6872,9 @@ function endMatchByTurnLimit() {
     const earnedStars = getEarnedStarsForMatch(usrScore, cpuScore);
     const prevStars = userData.starRecords[starKey] || 0;
     const tiers = getStarRewardTiers(matchState.mode, matchState.challengeIndex || 0, matchState.rewardCoins, matchState.rewardTickets);
-    coins = 0;
-    tickets = 0;
+    const rep = getRepeatableChallengeReward(matchState.mode, matchState.challengeIndex || 0, matchState.rewardCoins, matchState.rewardTickets);
+    coins = rep.coins;
+    tickets = rep.tickets;
     const newlyUnlocked = [];
     for (let s = 1; s <= earnedStars; s++) {
       if (s > prevStars) {
@@ -7683,10 +7650,7 @@ function openChallengeStarsModal(mode, index) {
   let baseTickets = 1;
   let firstWinBonusTxt = '';
 
-  if (mode === 'ladder') {
-    const t = LADDER_TEAMS[index]; if (!t) return;
-    title = t.name; baseCoins = t.rewardCoins; baseTickets = t.rewardTickets;
-  } else if (mode === 'cup') {
+if (mode === 'cup') {
     const t = CUP_TEAMS[index]; if (!t) return;
     title = t.name; baseCoins = t.rewardCoins; baseTickets = t.rewardTickets;
   } else if (mode === 'boss') {
