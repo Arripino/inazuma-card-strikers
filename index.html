@@ -1066,7 +1066,7 @@ function renderPixelFallback(charObj) {
 const CHARACTERS = [
   // --- BANNER 0: POOL INIZIALE (25 Carte) ---
   // Mark Evans -> Raro (R), stats alte/elevate (max 4-5)
-  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce (E1)', phase:'Parata', bonus:2, pt:20} },
+  { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce', phase:'Parata', bonus:2, pt:20} },
   // Jude Sharp -> SR, stats pro (max 6)
   { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:3, atk:6, def:4, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore N°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
   // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
@@ -7150,7 +7150,8 @@ const TECH_VIDEOS = {
   'Cannonata rovente': { src: './cannonata-rovente.mp4', charId: 'o06' },
   'Rete difensiva': { src: './rete-difensiva.mp4', charId: 'g33' },
   'Colpo di Pegaso': { src: './colpo-di-pegaso.mp4', charId: 'b37' },
-  "Lamine d'oro DD": { src: './lamine-doro-dd.mp4', charIds: ['g01', 'gdr_aoi'] }
+  "Lamine d'oro DD": { src: './lamine-doro-dd.mp4', charIds: ['g01', 'gdr_aoi'] },
+  'Mano di Luce': { src: './mano-di-luce.mp4', charId: 'c01' }
 };
 
 let pendingVideoDoneCallback = null;
