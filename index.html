@@ -2794,7 +2794,7 @@ const MISSIONS_DATA = [
   { id:'m_wins_500', title:'Vinci 500 Partite', stat:'wins', target:500, coins:6000, tickets:15 },
   { id:'m_wins_1000', title:'Vinci 1000 Partite', stat:'wins', target:1000, coins:12000, tickets:30 },
 
-  { id:'m_ogre_3stars', title:'Ottieni 3 stelle nella sfida "Ogre all'attacco"', stat:'ogreStars', target:3, coins:3500, tickets:10 },
+  { id:'m_ogre_3stars', title:'Ottieni 3 stelle nella sfida "Ogre all\'attacco"', stat:'ogreStars', target:3, coins:3500, tickets:10 },
   { id:'m_col_r_5', title:'Ottieni 5 Personaggi Rari (R)', stat:'colR', target:5, coins:900, tickets:2 },
   { id:'m_col_r_10', title:'Ottieni 10 Personaggi Rari (R)', stat:'colR', target:10, coins:2200, tickets:5 },
   { id:'m_col_sr_5', title:'Ottieni 5 Personaggi Super Rari (SR)', stat:'colSR', target:5, coins:2500, tickets:6 },
@@ -7518,6 +7518,12 @@ function openGenericModal(html) {
 function closeGenericModal() {
   document.getElementById('genericModalOverlay').classList.add('hidden');
 }
+
+window.addEventListener('error', (ev) => {
+  if (ev && ev.message && ev.message.includes('SyntaxError')) {
+    console.error('JS SyntaxError:', ev.message, ev.filename, ev.lineno);
+  }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   const inp = document.getElementById('loginEmailInput');
