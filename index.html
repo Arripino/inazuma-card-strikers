@@ -305,7 +305,7 @@
 
       <div class="grid-2">
         <div class="panel">
-          <div class="section-title"><span>🎓 Tutorial Guidato</span><span id="tutorialRewardPill" class="pill">+5 🎫</span></div>
+          <div class="section-title"><span>🎓 Tutorial Guidato</span><span id="tutorialRewardPill" class="pill">+2 🎫 · +200 🪙</span></div>
           <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">
             Partita dimostrativa passo-passo con vittoria e gol guidati per imparare movimento 8×3, passaggi, sostituzioni, scontri a dadi e Super Tecniche.
           </p>
@@ -2230,6 +2230,7 @@ function createNewProfile(email) {
     cupUnlocked: 0,
     bossUnlocked: 0,
     elementalUnlocked: 0,
+    starRecords: {},
     dailyReward: {
       weekKey: '',
       claimedDays: []
@@ -2355,6 +2356,7 @@ function handleLogin() {
     if (typeof userData.bossUnlocked !== 'number') userData.bossUnlocked = 0;
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
     if (typeof userData.ogreChallengeCleared !== 'boolean') userData.ogreChallengeCleared = false;
+    if (!userData.starRecords || typeof userData.starRecords !== 'object') userData.starRecords = {};
     if (!userData.dailyReward || !Array.isArray(userData.dailyReward.claimedDays)) {
       userData.dailyReward = { weekKey: '', claimedDays: [] };
     }
@@ -3179,7 +3181,7 @@ function renderArenaLobby() {
       tutPill.textContent = '✓ Premio già riscattato';
       tutPill.style.color = '#94a3b8';
     } else {
-      tutPill.textContent = '+5 🎫 · +150 🪙 (1ª Volta)';
+      tutPill.textContent = '+2 🎫 · +200 🪙 (1ª Volta)';
       tutPill.style.color = '#4ade80';
     }
   }
@@ -3203,7 +3205,7 @@ function renderArenaLobby() {
     return `
       <div style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
-          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''}</div>
+          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('ladder', i)}</span></div>
           <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
         </div>
         ${isUnlocked
@@ -3222,7 +3224,7 @@ function renderArenaLobby() {
     return `
       <div style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
-          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''}</div>
+          <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('cup', i)}</span></div>
           <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
         </div>
         ${isUnlocked
@@ -3241,7 +3243,7 @@ function renderArenaLobby() {
     return `
       <div style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
-          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${t.formation ? `<span style="font-size:0.72rem; color:#cbd5e1;">(${t.formation})</span>` : ''} ${isDone ? '✅' : ''}</div>
+          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${t.formation ? `<span style="font-size:0.72rem; color:#cbd5e1;">(${t.formation})</span>` : ''} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('boss', i)}</span></div>
           <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
         </div>
         ${isUnlocked
@@ -3267,7 +3269,7 @@ function renderArenaLobby() {
     ogreBox.innerHTML = `
       <div style="background:#1a0f2e; border:1px solid rgba(168,85,247,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <div style="font-weight:900; font-size:0.95rem; color:#e9d5ff;">👹 Ogre all'attacco ${ogreDone ? '✅' : ''}</div>
+          <div style="font-weight:900; font-size:0.95rem; color:#e9d5ff;">👹 Ogre all'attacco ${ogreDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('ogre', 0)}</span></div>
           <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
             Rosa: Lars Luceafar [SR], Jynx Jenkins [R], Escavan Malice [R], Mystral Callous [R], Bash Lancer [SR] (con passive solo in sfida)
           </div>
@@ -3288,7 +3290,7 @@ function renderArenaLobby() {
         <div style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
           <div>
             <div style="font-weight:900; font-size:0.88rem; color:#f8fafc;">
-              ${elemIcon(ec.oppElem)} ${ec.name} ${isCompleted ? '✅' : ''}
+              ${elemIcon(ec.oppElem)} ${ec.name} ${isCompleted ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('elemental', i)}</span>
             </div>
             <div style="font-size:0.74rem; color:#38bdf8; margin-top:2px;">
               Squadra richiesta: <strong>Full ${elemIcon(ec.reqPlayerElem)} ${ec.reqPlayerElem}</strong> (Svantaggio)
@@ -4678,8 +4680,8 @@ function startMatch(mode, index) {
 
   if (mode === 'tutorial') {
     title = '🎓 Tutorial Guidato';
-    rewardCoins = userData.tutorialClaimed ? 0 : 150;
-    rewardTickets = userData.tutorialClaimed ? 0 : 5;
+    rewardCoins = userData.tutorialClaimed ? 0 : 200;
+    rewardTickets = userData.tutorialClaimed ? 0 : 2;
     oppIds = ['c15','c25','c10','c19','c09'];
     aiLevel = 1;
   } else if (mode === 'ladder') {
@@ -6422,6 +6424,53 @@ function unlockNextChallengeStageIfWon(playerWon) {
   }
 }
 
+
+function getStarChallengeKey() {
+  if (!matchState) return null;
+  const m = matchState.mode;
+  if (m === 'tutorial' || m === 'quick' || m === 'local' || m === 'online' || m === 'gauntlet') return null;
+  const idx = typeof matchState.challengeIndex === 'number' ? matchState.challengeIndex : 0;
+  return `${m}_${idx}`;
+}
+
+function getEarnedStarsForMatch(usrScore, cpuScore) {
+  if (usrScore <= cpuScore) return 0;
+  let stars = 1; // 1⭐: vittoria
+  if (cpuScore === 0) stars = 2; // 2⭐: vittoria senza subire gol
+  if (usrScore >= 3 && cpuScore === 0) stars = 3; // 3⭐: vittoria 3 a 0
+  return stars;
+}
+
+function getStarRewardTiers(mode, index, baseCoins, baseTickets) {
+  let mult = 1.0;
+  if (mode === 'tutorial') mult = 0.7;
+  else if (mode === 'ladder') mult = 0.8 + (index || 0) * 0.14;
+  else if (mode === 'cup') mult = 1.05 + (index || 0) * 0.16;
+  else if (mode === 'boss') mult = 1.25 + (index || 0) * 0.25; // FFI
+  else if (mode === 'elemental') mult = 1.15 + (index || 0) * 0.2;
+  else if (mode === 'ogre') mult = 1.9;
+
+  const s1Coins = Math.max(40, Math.round((baseCoins || 100) * 0.45 * mult));
+  const s2ExtraCoins = Math.max(35, Math.round((baseCoins || 100) * 0.35 * mult));
+  const s3ExtraCoins = Math.max(40, Math.round((baseCoins || 100) * 0.25 * mult));
+
+  const s1Tickets = 0;
+  const s2Tickets = (mode === 'boss' && index >= 1) || mode === 'ogre' ? 1 : 0;
+  const s3Tickets = Math.max(1, Math.round((baseTickets || 1) * (mode === 'ogre' ? 1.5 : 1)));
+
+  return {
+    1: { coins: s1Coins, tickets: s1Tickets },
+    2: { coins: s2ExtraCoins, tickets: s2Tickets },
+    3: { coins: s3ExtraCoins, tickets: s3Tickets }
+  };
+}
+
+function getChallengeStarsDisplay(mode, index) {
+  if (!userData || !userData.starRecords) return '';
+  const rec = userData.starRecords[`${mode}_${index}`] || 0;
+  return '⭐'.repeat(rec) + '☆'.repeat(Math.max(0, 3 - rec));
+}
+
 function endMatchVictory(playerWon) {
   if (matchState && matchState.mode === 'gauntlet') {
     const gr = ensureGauntletRunState();
@@ -6495,18 +6544,47 @@ function endMatchVictory(playerWon) {
 
   let coins = playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25);
   let tickets = playerWon ? matchState.rewardTickets : 0;
+  let ogreBonusText = '';
+  let starSummaryText = '';
+  const starKey = getStarChallengeKey();
+
   if (matchState.mode === 'tutorial' && playerWon && !userData.tutorialClaimed) {
     userData.tutorialClaimed = true;
   }
-  let ogreBonusText = '';
+
+  if (starKey && playerWon) {
+    const earnedStars = getEarnedStarsForMatch(matchState.scoreUsr, matchState.scoreCpu);
+    const prevStars = userData.starRecords[starKey] || 0;
+    const tiers = getStarRewardTiers(matchState.mode, matchState.challengeIndex || 0, matchState.rewardCoins, matchState.rewardTickets);
+    coins = 0;
+    tickets = 0;
+    const newlyUnlocked = [];
+    for (let s = 1; s <= earnedStars; s++) {
+      if (s > prevStars) {
+        coins += tiers[s].coins;
+        tickets += tiers[s].tickets;
+        newlyUnlocked.push(`${s}⭐`);
+      }
+    }
+    if (earnedStars > prevStars) {
+      userData.starRecords[starKey] = earnedStars;
+    }
+    const starsVisual = '⭐'.repeat(earnedStars) + '☆'.repeat(Math.max(0, 3 - earnedStars));
+    starSummaryText = newlyUnlocked.length
+      ? ` · Ottenute ${starsVisual} (nuove: ${newlyUnlocked.join(', ')})`
+      : ` · Grado ${starsVisual} (stelle già riscattate)`;
+  }
+
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
       userData.ogreChallengeCleared = true;
       if (!userData.ownedTechs.includes('t_lancia_micidiale')) {
         userData.ownedTechs.push('t_lancia_micidiale');
       }
+      coins = Math.max(coins, 1000);
+      tickets = Math.max(tickets, 16);
       ogreBonusText = ' + ⚡ Lancia micidiale (inventario) & Negozio Ogre sbloccato!';
-    } else {
+    } else if (!starKey) {
       coins = 380;
       tickets = 3;
       ogreBonusText = ' (Completamento successivo)';
@@ -6532,7 +6610,7 @@ function endMatchVictory(playerWon) {
         Risultato Finale: <strong>TU ${matchState.scoreUsr} - ${matchState.scoreCpu} AVV</strong>
       </p>
       <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
-        Ricompense: +${coins} 🪙 · +${tickets} 🎫${ogreBonusText}
+        Ricompense: +${coins} 🪙 · +${tickets} 🎫${ogreBonusText}${starSummaryText}
       </div>
       <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
     </div>
