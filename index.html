@@ -362,7 +362,7 @@
 
       <div class="panel">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('cup')">
-          <span>🔥 Coppa Futsal Frontier (6 Squadre Miste)</span>
+          <span>🏆🇯🇵FF</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="cupProgressPill" class="pill" style="color:#38bdf8;">0/6</span>
             <span id="cupAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -1358,12 +1358,12 @@ const LADDER_TEAMS = [
 ];
 
 const CUP_TEAMS = [
-  { name:'Coppa FF - Girone A: Vento & Terra', rewardCoins:180, rewardTickets:1, ids:['c01','c22','c06','b16','b07'] },
-  { name:'Coppa FF - Girone B: Fuoco & Ghiaccio', rewardCoins:210, rewardTickets:1, ids:['b09','b08','c03','b20','b21'] },
-  { name:'Coppa FF - Ottavi: Cavalieri d’Europa', rewardCoins:250, rewardTickets:2, ids:['b27','b26','b23','b22','b25'] },
-  { name:'Coppa FF - Quarti: Nuova Generazione', rewardCoins:290, rewardTickets:2, ids:['b09','b30','b28','b29','c14'] },
-  { name:'Coppa FF - Semifinale: Ombra Imperiale', rewardCoins:350, rewardTickets:3, ids:['b05','c04','b06','c02','c08'] },
-  { name:'Coppa FF - Finale: Leggende Mondiali', rewardCoins:480, rewardTickets:4, ids:['b27','b02','b03','b01','b04'] }
+  { name:'1. Occult', formation:'1-2-1', rewardCoins:180, rewardTickets:1, ids:['c34','c35','c36','c37','c12'] },
+  { name:'2. Shuriken', formation:'1-2-1', rewardCoins:210, rewardTickets:1, ids:['c28','c30','c31','c29','c13'] },
+  { name:'3. Raimon 1', formation:'1-2-1', rewardCoins:250, rewardTickets:2, ids:['c01','c22','b15','c26','c09'] },
+  { name:'4. Royal Accademy', formation:'1-1-2', rewardCoins:290, rewardTickets:2, ids:['c33','c17','c02','c05','c32'] },
+  { name:'5. Raimon 2', formation:'2-1-1', rewardCoins:350, rewardTickets:3, ids:['c01','b11','c06','c07','b01'] },
+  { name:'6. Raimon 3', formation:'1-2-1', rewardCoins:480, rewardTickets:4, ids:['c01','c22','c27','c02','b01'] }
 ];
 
 const BOSS_TEAMS = [
@@ -3425,7 +3425,7 @@ function renderArenaLobby() {
     return `
       <div style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
-          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${t.formation ? `<span style="font-size:0.72rem; color:#cbd5e1;">(${t.formation})</span>` : ''} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('boss', i)}</span></div>
+          <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('boss', i)}</span></div>
           <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
         </div>
         ${isUnlocked
@@ -3474,12 +3474,12 @@ function renderArenaLobby() {
     distBox.innerHTML = `
       <div style="background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <div style="font-weight:900; font-size:0.95rem; color:#bae6fd;">🌀 Haku-en (1-2-1) ${distDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('distorted', 0)}</span></div>
+          <div style="font-weight:900; font-size:0.95rem; color:#bae6fd;">🌀 Haku-en ${distDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('distorted', 0)}</span></div>
           <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
-            Rosa: Taro Togoro, Nova Hoshino (Muro di Fango), Toma Tokita (Spinta Rocciosa), Aoi Sato (Lamine d'oro DD), Kaito Kuroda (Lamine d'oro DD)
+            Rosa: Taro Togoro, Nova Hoshino, Toma Tokita, Aoi Sato, Kaito Kuroda
           </div>
           <div style="font-size:0.75rem; color:#fbbf24; margin-top:3px;">
-            Premio alto a stelle (base 900 🪙 · 10 🎫) · Sblocca Taro, Aoi, Toma, Nova e Kaito nel Negozio Personaggi Speciali!
+            Premio 900 monete e 10 ticket. Sblocca Taro Togoro, Nova Hoshino, Toma Tokita, Aoi Sato, Kaito Kuroda e la mossa Lamine d'oro DD nel negozio!
           </div>
         </div>
         <button class="btn-primary" onclick="startMatch('distorted', 0)">${distDone ? 'Rigioca' : 'Sfida Haku-en'}</button>
@@ -4327,7 +4327,9 @@ function renderShop() {
           </div>
           <div style="font-size:0.7rem; color:#94a3b8;">In inventario: ${ownedCount}</div>
         </div>
-        <button class="btn-gold" onclick="buyShopTech('${t.id}')">${t.price} 🪙</button>
+        ${(t.id === 't_lamine_oro_dd' && !(userData && userData.distortedRealityCleared))
+          ? `<button class="btn-dark" disabled>🔒 Realtà distorta</button>`
+          : `<button class="btn-gold" onclick="buyShopTech('${t.id}')">${t.price} 🪙</button>`}
       </div>
     `;
   }).join('');
@@ -4452,6 +4454,10 @@ function buySpecialChar(charId, price) {
 
 function buyShopTech(tid) {
   const t = getShopTech(tid);
+  if (tid === 't_lamine_oro_dd' && !userData.distortedRealityCleared) {
+    alert('Completa prima la sfida "Haku-en" nella modalità Realtà distorta per sbloccare Lamine d\'oro DD!');
+    return;
+  }
   if (!t || userData.coins < t.price) {
     alert('Monete insufficienti!');
     return;
@@ -4945,8 +4951,8 @@ function startMatch(mode, index) {
     { r:2, c:2 },
     { r:3, c:1 }
   ];
-  const activeBossTeam = (mode === 'boss') ? BOSS_TEAMS[index] : null;
-  const bossPosDefs = activeBossTeam ? defaultFormationPositions(activeBossTeam.formation || '1-2-1') : null;
+  const activeFormationTeam = (mode === 'boss') ? BOSS_TEAMS[index] : ((mode === 'cup') ? CUP_TEAMS[index] : null);
+  const bossPosDefs = activeFormationTeam ? defaultFormationPositions(activeFormationTeam.formation || '1-2-1') : null;
   oppIds.forEach((cid, idx) => {
     const c = getChar(cid);
     const coord = bossPosDefs
@@ -6890,15 +6896,50 @@ function endMatchByTurnLimit() {
     ? Math.round(matchState.rewardCoins * 0.5)
     : (playerWon ? matchState.rewardCoins : Math.round(matchState.rewardCoins * 0.25));
   let tickets = playerWon ? matchState.rewardTickets : 0;
+  let extraBonusText = '';
+  let starSummaryText = '';
+  const starKey = getStarChallengeKey();
+
+  if (starKey && playerWon) {
+    const earnedStars = getEarnedStarsForMatch(usrScore, cpuScore);
+    const prevStars = userData.starRecords[starKey] || 0;
+    const tiers = getStarRewardTiers(matchState.mode, matchState.challengeIndex || 0, matchState.rewardCoins, matchState.rewardTickets);
+    coins = 0;
+    tickets = 0;
+    const newlyUnlocked = [];
+    for (let s = 1; s <= earnedStars; s++) {
+      if (s > prevStars) {
+        coins += tiers[s].coins;
+        tickets += tiers[s].tickets;
+        newlyUnlocked.push(`${s}⭐`);
+      }
+    }
+    if (earnedStars > prevStars) {
+      userData.starRecords[starKey] = earnedStars;
+    }
+    const starsVisual = '⭐'.repeat(earnedStars) + '☆'.repeat(Math.max(0, 3 - earnedStars));
+    starSummaryText = newlyUnlocked.length
+      ? ` · Ottenute ${starsVisual} (nuove: ${newlyUnlocked.join(', ')})`
+      : ` · Grado ${starsVisual} (stelle già riscattate)`;
+  }
+
+  if (matchState.mode === 'distorted' && playerWon && !userData.distortedRealityCleared) {
+    userData.distortedRealityCleared = true;
+    extraBonusText = ' + Sbloccati Kaito, Nova, Taro, Toma e Aoi in Personaggi Speciali!';
+  }
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
       userData.ogreChallengeCleared = true;
       if (!userData.ownedTechs.includes('t_lancia_micidiale')) {
         userData.ownedTechs.push('t_lancia_micidiale');
       }
-    } else {
+      coins = Math.max(coins, 1000);
+      tickets = Math.max(tickets, 16);
+      extraBonusText = ' + ⚡ Lancia micidiale (inventario) & Negozio Ogre sbloccato!';
+    } else if (!starKey) {
       coins = 380;
       tickets = 3;
+      extraBonusText = ' (Completamento successivo)';
     }
   }
 
@@ -6906,6 +6947,10 @@ function endMatchByTurnLimit() {
     userData.tutorialClaimed = true;
   }
   unlockNextChallengeStageIfWon(playerWon);
+  if (playerWon) {
+    recordMissionStat('wins', 1);
+    if (usrScore >= 3 && cpuScore === 0) recordMissionStat('wins30', 1);
+  }
   userData.coins += coins;
   userData.tickets += tickets;
   userData.savedMatch = null;
@@ -6925,7 +6970,7 @@ function endMatchByTurnLimit() {
         Risultato Finale al 65° Turno: <strong>TU ${usrScore} - ${cpuScore} AVV</strong>
       </p>
       <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
-        Ricompense: +${coins} 🪙 · +${tickets} 🎫
+        Ricompense: +${coins} 🪙 · +${tickets} 🎫${extraBonusText}${starSummaryText}
       </div>
       <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeGenericModal()">Torna all'Arena</button>
     </div>
