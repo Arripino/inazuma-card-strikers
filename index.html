@@ -402,6 +402,19 @@
         </div>
       </div>
 
+      <div class="panel" style="border-color:rgba(56,189,248,0.65); background:linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,58,138,0.35));">
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('distorted')">
+          <span>🌀 Realtà distorta (Sfide Speciali · Sblocca Personaggi Speciali)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="distortedStatusPill" class="pill" style="color:#38bdf8;">0/1</span>
+            <span id="distortedAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="distortedAccordionBody" class="hidden" style="margin-top:12px;">
+          <div id="distortedChallengeBox"></div>
+        </div>
+      </div>
+
       <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('elemental')">
           <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Partite in Ordine · Svantaggio Elementale)</span>
@@ -676,6 +689,7 @@
         <button class="filter-btn" onclick="setShopPhaseFilter('Dribbling', this)">⚡ Dribbling</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Difesa', this)">🛡️ Difesa (incl. Blocco)</button>
         <button class="filter-btn" onclick="setShopPhaseFilter('Parata', this)">🧤 Parata</button>
+        <button class="filter-btn" onclick="setShopPhaseFilter('GDR', this)">🎲 Tecniche GDR</button>
       </div>
       <div class="filter-bar">
         <button class="filter-btn active" onclick="setShopBonusFilter(0, this)">Tutti i Bonus</button>
@@ -1185,7 +1199,10 @@ const SPECIAL_CHARS_DATA = {
   o03: { id:'o03', banner:99, name:'Escavan Malice', roles:['ATT'], elem:'Montagna', realRarity:'R', pt:50, tiro:5, atk:4, def:1, hair:'#581c87', kit:'#3b0764', trim:'#f59e0b', acc:'spiky', passive:'', matchPassiveId:'p07', tech:{name:'Raffica Micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
   o04: { id:'o04', banner:99, name:'Mystral Callous', roles:['ATT'], elem:'Montagna', realRarity:'R', pt:50, tiro:4, atk:4, def:2, hair:'#6b21a8', kit:'#3b0764', trim:'#38bdf8', acc:'none', passive:'', matchPassiveId:'p04', tech:{name:'Triangolo Micidiale', phase:'Tiro', bonus:5, pt:35, combo:{ count:2, roles:['ATT'], sameSideOnly:true, requiredCharIds:['o03','o05'] }} },
   o05: { id:'o05', banner:99, name:'Bash Lancer', roles:['ATT'], elem:'Albero', realRarity:'SR', pt:65, tiro:6, atk:4, def:3, hair:'#311042', kit:'#2e1065', trim:'#fbbf24', acc:'spiky', passive:'', matchPassiveId:'p08', tech:{name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
-  o06: { id:'o06', banner:99, name:'Canon Evans', roles:['ATT'], elem:'Vento', realRarity:'R', pt:50, tiro:4, atk:3, def:1, hair:'#78350f', kit:'#1d4ed8', trim:'#f59e0b', acc:'bandana', passive:'', tech:{name:'Cannonata rovente', phase:'Tiro', bonus:3, pt:30} }
+  o06: { id:'o06', banner:99, name:'Canon Evans', roles:['ATT'], elem:'Vento', realRarity:'R', pt:50, tiro:4, atk:3, def:1, hair:'#78350f', kit:'#1d4ed8', trim:'#f59e0b', acc:'bandana', passive:'', tech:{name:'Cannonata rovente', phase:'Tiro', bonus:3, pt:30} },
+  gdr_taro: { id:'gdr_taro', banner:99, name:'Taro Togoro', roles:['POR'], elem:'Montagna', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#451a03', kit:'#0f172a', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Mano di Luce', phase:'Parata', bonus:2, pt:20} },
+  gdr_aoi: { id:'gdr_aoi', banner:99, name:'Aoi Sato', roles:['CEN'], elem:'Neutro', realRarity:'C', pt:45, tiro:2, atk:3, def:1, hair:'#475569', kit:'#0f172a', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Salto illusorio', phase:'Dribbling', bonus:1, pt:10} },
+  gdr_toma: { id:'gdr_toma', banner:99, name:'Toma Tokita', roles:['CEN'], elem:'Montagna', realRarity:'C', pt:45, tiro:1, atk:3, def:2, hair:'#78350f', kit:'#0f172a', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Schianto Roccioso', phase:'Difesa', canBlock:true, bonus:1, pt:15} }
 };
 
 const SHOP_BUYABLE_CHARS = [
@@ -1199,7 +1216,10 @@ const SHOP_BUYABLE_CHARS = [
 
 const SHOP_SPECIAL_CHARS = [
   { charId:'g01', price:7500, label:'Kaito Kuroda [SR · ATT · Vento]' },
-  { charId:'g02', price:7500, label:'Nova Hoshino [SR · DIF · Vento]' }
+  { charId:'g02', price:7500, label:'Nova Hoshino [SR · DIF · Vento]' },
+  { charId:'gdr_taro', price:1500, label:'Taro Togoro [C · POR · Montagna]' },
+  { charId:'gdr_aoi', price:1500, label:'Aoi Sato [C · CEN · Neutro]' },
+  { charId:'gdr_toma', price:1500, label:'Toma Tokita [C · CEN · Montagna]' }
 ];
 
 const SHOP_TECHNIQUES = [
@@ -1268,7 +1288,10 @@ const SHOP_TECHNIQUES = [
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:60, price:1400 },
   { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:65, price:1520 },
   { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:60, price:1400 },
-  { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200 }
+  { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200 },
+  { id:'t_lamine_oro_dd', name:"Lamine d'oro DD", phase:'Tiro', bonus:4, pt:25, price:1500, category:'GDR', allowedCharIds:['gdr_aoi','g01'], combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['gdr_aoi','g01'] } },
+  { id:'t_muro_fango', name:'Muro di Fango', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450, category:'GDR', hiddenFromShop:true },
+  { id:'t_spinta_rocciosa', name:'Spinta Rocciosa', phase:'Dribbling', bonus:2, pt:20, price:400, category:'GDR', hiddenFromShop:true }
 ];
 
 const SHOP_INABIKARI_BOOSTS = [
@@ -2373,6 +2396,7 @@ function handleLogin() {
     if (typeof userData.bossUnlocked !== 'number') userData.bossUnlocked = 0;
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
     if (typeof userData.ogreChallengeCleared !== 'boolean') userData.ogreChallengeCleared = false;
+    if (typeof userData.distortedRealityCleared !== 'boolean') userData.distortedRealityCleared = false;
     if (!userData.starRecords || typeof userData.starRecords !== 'object') userData.starRecords = {};
     if (!userData.missionStats || typeof userData.missionStats !== 'object') {
       userData.missionStats = { goalsAtt:0, goalsCen:0, blocksDif:0, blocksCen:0, savesPor:0, chainShots:0, longShots:0, wins30:0, passes:0, wins:0 };
@@ -3291,7 +3315,7 @@ function buildCardHTML(ownedOrChar, options = {}) {
 }
 
 function elemIcon(el) {
-  return el === 'Fuoco' ? '🔥' : el === 'Vento' ? '🌪️' : el === 'Albero' ? '🌳' : '⛰️';
+  return el === 'Fuoco' ? '🔥' : el === 'Vento' ? '🌪️' : el === 'Albero' ? '🌳' : el === 'Neutro' ? '⚪' : '⛰️';
 }
 
 function showInitialPackModal(cards) {
@@ -3311,7 +3335,7 @@ function showInitialPackModal(cards) {
 }
 
 
-const arenaOpenModes = { ladder: false, cup: false, boss: false, ogre: false, elemental: false };
+const arenaOpenModes = { ladder: false, cup: false, boss: false, ogre: false, distorted: false, elemental: false };
 
 function toggleArenaModeAccordion(modeKey) {
   AudioEngine.sfxClick();
@@ -3436,6 +3460,29 @@ function renderArenaLobby() {
           </div>
         </div>
         <button class="btn-purple" onclick="startMatch('ogre', 0)">${ogreDone ? 'Rigioca' : 'Affronta Ogre'}</button>
+      </div>
+    `;
+  }
+  const distPill = document.getElementById('distortedStatusPill');
+  const distBox = document.getElementById('distortedChallengeBox');
+  const distDone = !!(userData && userData.distortedRealityCleared);
+  if (distPill) {
+    distPill.textContent = distDone ? '✅ 1/1' : '0/1';
+    distPill.style.color = distDone ? '#4ade80' : '#38bdf8';
+  }
+  if (distBox) {
+    distBox.innerHTML = `
+      <div style="background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:900; font-size:0.95rem; color:#bae6fd;">🌀 Haku-en (1-2-1) ${distDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('distorted', 0)}</span></div>
+          <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
+            Rosa: Taro Togoro, Nova Hoshino (Muro di Fango), Toma Tokita (Spinta Rocciosa), Aoi Sato (Lamine d'oro DD), Kaito Kuroda (Lamine d'oro DD)
+          </div>
+          <div style="font-size:0.75rem; color:#fbbf24; margin-top:3px;">
+            Premio alto a stelle (base 900 🪙 · 10 🎫) · Sblocca Taro, Aoi, Toma, Nova e Kaito nel Negozio Personaggi Speciali!
+          </div>
+        </div>
+        <button class="btn-primary" onclick="startMatch('distorted', 0)">${distDone ? 'Rigioca' : 'Sfida Haku-en'}</button>
       </div>
     `;
   }
@@ -3869,6 +3916,12 @@ function equipTechToCard(uid, slotNum = 1) {
   const tid = document.getElementById('equipTechSelect').value;
   if (!tid) return;
   const oc = getOwnedCard(uid);
+  const techToEquip = getShopTech(tid);
+  if (techToEquip && Array.isArray(techToEquip.allowedCharIds) && !techToEquip.allowedCharIds.includes(oc.charId)) {
+    const allowedNames = techToEquip.allowedCharIds.map(id => getChar(id)?.name || id).join(' o ');
+    alert(`La tecnica "${techToEquip.name}" può essere insegnata solo a: ${allowedNames}!`);
+    return;
+  }
   const field = slotNum === 2 ? 'extraTechId2' : 'extraTechId';
   const prevTid = oc[field];
   if (prevTid) {
@@ -4235,24 +4288,30 @@ function renderShop() {
     }).join('');
   }
 
+  const distortedDone = !!(userData && userData.distortedRealityCleared);
   document.getElementById('shopSpecialCharsGrid').innerHTML = SHOP_SPECIAL_CHARS.map(sp => {
     const ch = getChar(sp.charId);
     const alreadyOwned = userData.collection.some(oc => oc.charId === sp.charId);
     return `
-      <div style="background:#1c1607; border:2px solid #f59e0b; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+      <div style="background:#1c1607; border:2px solid ${distortedDone ? '#f59e0b' : '#475569'}; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; ${!distortedDone ? 'opacity:0.65;' : ''}">
         ${buildCardHTML(ch)}
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:0.8rem; color:#fde68a; font-weight:800;">Pezzo Unico SR</span>
+          <span style="font-size:0.8rem; color:#fde68a; font-weight:800;">${ch.realRarity} · Speciale</span>
           ${alreadyOwned
             ? `<span class="pill" style="color:#4ade80;">Già in Collezione</span>`
-            : `<button class="btn-gold" onclick="buySpecialChar('${sp.charId}', ${sp.price})">${sp.price} 🪙</button>`}
+            : (distortedDone
+              ? `<button class="btn-gold" onclick="buySpecialChar('${sp.charId}', ${sp.price})">${sp.price} 🪙</button>`
+              : `<button class="btn-dark" disabled>🔒 Realtà distorta</button>`)}
         </div>
       </div>
     `;
   }).join('');
 
   const techs = SHOP_TECHNIQUES.filter(t => {
-    if (shopPhaseFilter !== 'ALL' && t.phase !== shopPhaseFilter) return false;
+    if (t.hiddenFromShop) return false;
+    if (shopPhaseFilter === 'GDR') {
+      if (t.category !== 'GDR') return false;
+    } else if (shopPhaseFilter !== 'ALL' && t.phase !== shopPhaseFilter) return false;
     if (shopBonusFilter !== 0 && t.bonus !== shopBonusFilter) return false;
     return true;
   });
@@ -4366,6 +4425,10 @@ function buyLockedOgreChar(charId, price) {
 }
 
 function buySpecialChar(charId, price) {
+  if (!userData.distortedRealityCleared) {
+    alert('Completa prima la sfida "Haku-en" nella modalità Realtà distorta per sbloccare questi personaggi!');
+    return;
+  }
   if (userData.collection.some(oc => oc.charId === charId)) {
     alert('Hai già questo personaggio speciale nella tua collezione!');
     return;
@@ -4853,6 +4916,8 @@ function startMatch(mode, index) {
     title = t.name; rewardCoins = t.rewardCoins; rewardTickets = t.rewardTickets; oppIds = t.ids; aiLevel = 3;
   } else if (mode === 'ogre') {
     title = "👹 Ogre all'attacco"; rewardCoins = 1000; rewardTickets = 16; oppIds = ['o01','o02','o03','o04','o05']; aiLevel = 3;
+  } else if (mode === 'distorted') {
+    title = "🌀 Realtà distorta: Haku-en"; rewardCoins = 900; rewardTickets = 10; oppIds = ['gdr_taro','g02','gdr_toma','gdr_aoi','g01']; aiLevel = 3;
   } else if (mode === 'elemental') {
     const ec = ELEMENTAL_CHALLENGES[index];
     title = ec.name; rewardCoins = ec.rewardCoins; rewardTickets = ec.rewardTickets; oppIds = ec.ids; aiLevel = 2;
@@ -4903,7 +4968,7 @@ function startMatch(mode, index) {
       atk: c.atk,
       def: c.def,
       tech: c.tech,
-      extraTech: null,
+      extraTech: (mode === 'distorted' && (cid === 'g01' || cid === 'gdr_aoi')) ? getShopTech('t_lamine_oro_dd') : (mode === 'distorted' && cid === 'g02' ? getShopTech('t_muro_fango') : (mode === 'distorted' && cid === 'gdr_toma' ? getShopTech('t_spinta_rocciosa') : null)),
       ownedPassiveId: tempPassive,
       frameId: (mode === 'boss' || mode === 'ogre') ? 'frame-crimson' : null,
       r: coord.r,
@@ -6029,6 +6094,15 @@ function getComboPartnersForTech(unit, tech) {
   const side = unit.side;
   if (reqIds && reqIds.length) {
     const partners = [];
+    if (tech.id === 't_lamine_oro_dd') {
+      const otherId = unit.charId === 'g01' ? 'gdr_aoi' : (unit.charId === 'gdr_aoi' ? 'g01' : null);
+      if (!otherId) return [];
+      const found = matchState.units.find(u =>
+        u.uid !== unit.uid && u.side === side && !u.onBench && u.koTurns === 0 &&
+        u.charId === otherId && u.pt >= getEffectiveTechPtCost(u, tech)
+      );
+      return found ? [found] : [];
+    }
     for (const reqCid of reqIds) {
       const found = matchState.units.find(u =>
         u.uid !== unit.uid &&
@@ -6623,6 +6697,7 @@ function getStarRewardTiers(mode, index, baseCoins, baseTickets) {
   else if (mode === 'boss') mult = 1.25 + (index || 0) * 0.25; // FFI
   else if (mode === 'elemental') mult = 1.15 + (index || 0) * 0.2;
   else if (mode === 'ogre') mult = 1.9;
+  else if (mode === 'distorted') mult = 1.85;
 
   const s1Coins = Math.max(40, Math.round((baseCoins || 100) * 0.45 * mult));
   const s2ExtraCoins = Math.max(35, Math.round((baseCoins || 100) * 0.35 * mult));
@@ -6749,6 +6824,10 @@ function endMatchVictory(playerWon) {
       : ` · Grado ${starsVisual} (stelle già riscattate)`;
   }
 
+  if (matchState.mode === 'distorted' && playerWon && !userData.distortedRealityCleared) {
+    userData.distortedRealityCleared = true;
+    ogreBonusText = ' + Sbloccati Kaito, Nova, Taro, Toma e Aoi in Personaggi Speciali!';
+  }
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
       userData.ogreChallengeCleared = true;
@@ -7025,14 +7104,15 @@ const TECH_VIDEOS = {
   'Raffica Micidiale': { src: './raffica-micidiale.mp4', charId: 'o03' },
   'Cannonata rovente': { src: './cannonata-rovente.mp4', charId: 'o06' },
   'Rete difensiva': { src: './rete-difensiva.mp4', charId: 'g33' },
-  'Colpo di Pegaso': { src: './colpo-di-pegaso.mp4', charId: 'b37' }
+  'Colpo di Pegaso': { src: './colpo-di-pegaso.mp4', charId: 'b37' },
+  "Lamine d'oro DD": { src: './lamine-doro-dd.mp4', charIds: ['g01', 'gdr_aoi'] }
 };
 
 let pendingVideoDoneCallback = null;
 
 function playTechniqueVideoIfAny(tech, onDone, unit = null) {
   const entry = tech && tech.name ? TECH_VIDEOS[tech.name] : null;
-  const src = (entry && (!entry.charId || (unit && unit.charId === entry.charId))) ? entry.src : null;
+  const src = (entry && ((!entry.charId && !entry.charIds) || (unit && ((entry.charId && unit.charId === entry.charId) || (Array.isArray(entry.charIds) && entry.charIds.includes(unit.charId)))))) ? entry.src : null;
   if (!src) {
     if (typeof onDone === 'function') onDone();
     return;
