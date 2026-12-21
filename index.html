@@ -3385,7 +3385,7 @@ function renderArenaLobby() {
     const isUnlocked = i <= ladderUnl;
     const isDone = i < ladderUnl;
     return `
-      <div style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+      <div ${bindChallengePress('ladder', ${i})} style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('ladder', i)}</span></div>
           <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
@@ -3404,7 +3404,7 @@ function renderArenaLobby() {
     const isUnlocked = i <= cupUnl;
     const isDone = i < cupUnl;
     return `
-      <div style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+      <div ${bindChallengePress('cup', ${i})} style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('cup', i)}</span></div>
           <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
@@ -3423,7 +3423,7 @@ function renderArenaLobby() {
     const isUnlocked = i <= bossUnl;
     const isDone = i < bossUnl;
     return `
-      <div style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+      <div ${bindChallengePress('boss', ${i})} style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('boss', i)}</span></div>
           <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
@@ -3449,7 +3449,7 @@ function renderArenaLobby() {
   }
   if (ogreBox) {
     ogreBox.innerHTML = `
-      <div style="background:#1a0f2e; border:1px solid rgba(168,85,247,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div ${bindChallengePress('ogre', 0)} style="background:#1a0f2e; border:1px solid rgba(168,85,247,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <div style="font-weight:900; font-size:0.95rem; color:#e9d5ff;">👹 Ogre all'attacco ${ogreDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('ogre', 0)}</span></div>
           <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
@@ -3472,7 +3472,7 @@ function renderArenaLobby() {
   }
   if (distBox) {
     distBox.innerHTML = `
-      <div style="background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div ${bindChallengePress('distorted', 0)} style="background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <div style="font-weight:900; font-size:0.95rem; color:#bae6fd;">🌀 Haku-en ${distDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('distorted', 0)}</span></div>
           <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
@@ -3492,7 +3492,7 @@ function renderArenaLobby() {
       const isUnlocked = i <= unlockedCount;
       const isCompleted = i < unlockedCount;
       return `
-        <div style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+        <div ${bindChallengePress('elemental', ${i})} style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
           <div>
             <div style="font-weight:900; font-size:0.88rem; color:#f8fafc;">
               ${elemIcon(ec.oppElem)} ${ec.name} ${isCompleted ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('elemental', i)}</span>
@@ -6832,7 +6832,9 @@ function endMatchVictory(playerWon) {
 
   if (matchState.mode === 'distorted' && playerWon && !userData.distortedRealityCleared) {
     userData.distortedRealityCleared = true;
-    ogreBonusText = ' + Sbloccati Kaito, Nova, Taro, Toma e Aoi in Personaggi Speciali!';
+    coins += 900;
+    tickets += 10;
+    ogreBonusText = ' + Bonus 1ª vittoria: +900 🪙 · +10 🎫 & Sblocco Speciali + Lamine d\'oro DD!';
   }
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
@@ -6925,7 +6927,9 @@ function endMatchByTurnLimit() {
 
   if (matchState.mode === 'distorted' && playerWon && !userData.distortedRealityCleared) {
     userData.distortedRealityCleared = true;
-    extraBonusText = ' + Sbloccati Kaito, Nova, Taro, Toma e Aoi in Personaggi Speciali!';
+    coins += 900;
+    tickets += 10;
+    extraBonusText = ' + Bonus 1ª vittoria: +900 🪙 · +10 🎫 & Sblocco Speciali + Lamine d\'oro DD!';
   }
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
@@ -7635,6 +7639,106 @@ function startGauntletStageMatch() {
   document.getElementById('arenaLobby').classList.add('hidden');
   document.getElementById('matchScreen').classList.remove('hidden');
   renderMatchPitch();
+}
+
+
+let challengeLongPressTimer = null;
+let challengeLongPressFired = false;
+let challengePointerStart = null;
+
+function bindChallengePress(mode, index) {
+  return `
+    onpointerdown="startChallengeLongPress(event, '${mode}', ${index})"
+    onpointermove="moveChallengeLongPress(event)"
+    onpointerup="cancelChallengeLongPress()"
+    onpointerleave="cancelChallengeLongPress()"
+    onpointercancel="cancelChallengeLongPress()"
+    oncontextmenu="event.preventDefault(); openChallengeStarsModal('${mode}', ${index}); return false;"
+  `;
+}
+function startChallengeLongPress(ev, mode, index) {
+  challengeLongPressFired = false;
+  challengePointerStart = { x: ev.clientX || 0, y: ev.clientY || 0 };
+  clearTimeout(challengeLongPressTimer);
+  challengeLongPressTimer = setTimeout(() => {
+    challengeLongPressFired = true;
+    AudioEngine.sfxClick();
+    openChallengeStarsModal(mode, index);
+  }, 460);
+}
+function moveChallengeLongPress(ev) {
+  if (!challengePointerStart) return;
+  if (Math.abs((ev.clientX || 0) - challengePointerStart.x) > 10 || Math.abs((ev.clientY || 0) - challengePointerStart.y) > 10) {
+    clearTimeout(challengeLongPressTimer);
+  }
+}
+function cancelChallengeLongPress() {
+  clearTimeout(challengeLongPressTimer);
+  challengePointerStart = null;
+}
+function openChallengeStarsModal(mode, index) {
+  if (!userData) return;
+  let title = '';
+  let baseCoins = 100;
+  let baseTickets = 1;
+  let firstWinBonusTxt = '';
+
+  if (mode === 'ladder') {
+    const t = LADDER_TEAMS[index]; if (!t) return;
+    title = t.name; baseCoins = t.rewardCoins; baseTickets = t.rewardTickets;
+  } else if (mode === 'cup') {
+    const t = CUP_TEAMS[index]; if (!t) return;
+    title = t.name; baseCoins = t.rewardCoins; baseTickets = t.rewardTickets;
+  } else if (mode === 'boss') {
+    const t = BOSS_TEAMS[index]; if (!t) return;
+    title = t.name; baseCoins = t.rewardCoins; baseTickets = t.rewardTickets;
+  } else if (mode === 'ogre') {
+    title = "👹 Ogre all'attacco"; baseCoins = 1000; baseTickets = 16;
+    firstWinBonusTxt = '1ª vittoria: +1.000 🪙 · +16 🎫 · ⚡ Lancia micidiale · Negozio Ogre';
+  } else if (mode === 'distorted') {
+    title = "🌀 Haku-en (Realtà distorta)"; baseCoins = 900; baseTickets = 10;
+    firstWinBonusTxt = '1ª vittoria: +900 🪙 · +10 🎫 + Sblocco Speciali & Lamine d\'oro DD';
+  } else if (mode === 'elemental') {
+    const ec = ELEMENTAL_CHALLENGES[index]; if (!ec) return;
+    title = ec.name; baseCoins = ec.rewardCoins; baseTickets = ec.rewardTickets;
+  } else {
+    return;
+  }
+
+  const key = `${mode}_${index}`;
+  const earned = (userData.starRecords && userData.starRecords[key]) || 0;
+  const tiers = getStarRewardTiers(mode, index, baseCoins, baseTickets);
+  const rows = [
+    { s: 1, req: 'Vinci la partita', r: tiers[1] },
+    { s: 2, req: 'Vinci senza subire gol (0 gol avversari)', r: tiers[2] },
+    { s: 3, req: 'Vinci 3 a 0', r: tiers[3] }
+  ];
+
+  const html = `
+    <div style="text-align:center;">
+      <h3 style="color:#fbbf24; font-weight:900; margin-bottom:4px;">⭐ ${title}</h3>
+      <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;">
+        Stelle ottenute: <strong style="color:#fbbf24;">${'⭐'.repeat(earned)}${'☆'.repeat(3 - earned)} (${earned}/3)</strong>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px; text-align:left;">
+        ${rows.map(row => {
+          const done = earned >= row.s;
+          return `
+            <div style="background:#0f172a; border:1px solid ${done ? 'rgba(16,185,129,0.55)' : 'rgba(255,255,255,0.12)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div style="font-weight:900; color:${done ? '#4ade80' : '#fbbf24'};">${'⭐'.repeat(row.s)} · ${row.req}</div>
+                <div style="font-size:0.75rem; color:#94a3b8;">${done ? '✅ Completata' : 'Da completare'}</div>
+              </div>
+              <div style="font-weight:800; font-size:0.82rem; color:#fde047; white-space:nowrap;">+${row.r.coins} 🪙 · +${row.r.tickets} 🎫</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      ${firstWinBonusTxt ? `<div style="background:rgba(56,189,248,0.14); border:1px solid #38bdf8; border-radius:10px; padding:8px; font-size:0.8rem; color:#bae6fd; margin-bottom:12px;">🎁 ${firstWinBonusTxt}</div>` : ''}
+      <button class="btn-dark" style="width:100%;" onclick="closeGenericModal()">Chiudi</button>
+    </div>
+  `;
+  openGenericModal(html);
 }
 
 function openGenericModal(html) {
