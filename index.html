@@ -3385,7 +3385,7 @@ function renderArenaLobby() {
     const isUnlocked = i <= ladderUnl;
     const isDone = i < ladderUnl;
     return `
-      <div ${bindChallengePress('ladder', ${i})} style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+      <div ` + bindChallengePress('ladder', i) + ` style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('ladder', i)}</span></div>
           <div style="font-size:0.75rem; color:#fbbf24;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
@@ -3404,7 +3404,7 @@ function renderArenaLobby() {
     const isUnlocked = i <= cupUnl;
     const isDone = i < cupUnl;
     return `
-      <div ${bindChallengePress('cup', ${i})} style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+      <div ` + bindChallengePress('cup', i) + ` style="background:#0f172a; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('cup', i)}</span></div>
           <div style="font-size:0.75rem; color:#38bdf8;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
@@ -3423,7 +3423,7 @@ function renderArenaLobby() {
     const isUnlocked = i <= bossUnl;
     const isDone = i < bossUnl;
     return `
-      <div ${bindChallengePress('boss', ${i})} style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+      <div ` + bindChallengePress('boss', i) + ` style="background:#1c1218; border:1px solid ${isDone ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.35)'}; border-radius:12px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
         <div>
           <div style="font-weight:800; font-size:0.88rem; color:#fda4af;">${t.name} ${isDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('boss', i)}</span></div>
           <div style="font-size:0.75rem; color:#fde047;">Premio: +${t.rewardCoins} 🪙 · +${t.rewardTickets} 🎫</div>
@@ -3449,7 +3449,7 @@ function renderArenaLobby() {
   }
   if (ogreBox) {
     ogreBox.innerHTML = `
-      <div ${bindChallengePress('ogre', 0)} style="background:#1a0f2e; border:1px solid rgba(168,85,247,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div ` + bindChallengePress('ogre', 0) + ` style="background:#1a0f2e; border:1px solid rgba(168,85,247,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <div style="font-weight:900; font-size:0.95rem; color:#e9d5ff;">👹 Ogre all'attacco ${ogreDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('ogre', 0)}</span></div>
           <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
@@ -3472,7 +3472,7 @@ function renderArenaLobby() {
   }
   if (distBox) {
     distBox.innerHTML = `
-      <div ${bindChallengePress('distorted', 0)} style="background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div ` + bindChallengePress('distorted', 0) + ` style="background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <div style="font-weight:900; font-size:0.95rem; color:#bae6fd;">🌀 Haku-en ${distDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('distorted', 0)}</span></div>
           <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
@@ -3492,7 +3492,7 @@ function renderArenaLobby() {
       const isUnlocked = i <= unlockedCount;
       const isCompleted = i < unlockedCount;
       return `
-        <div ${bindChallengePress('elemental', ${i})} style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+        <div ` + bindChallengePress('elemental', i) + ` style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
           <div>
             <div style="font-weight:900; font-size:0.88rem; color:#f8fafc;">
               ${elemIcon(ec.oppElem)} ${ec.name} ${isCompleted ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('elemental', i)}</span>
