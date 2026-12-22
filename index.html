@@ -1096,13 +1096,14 @@ const CHARACTERS = [
   { id:'c36', banner:0, name:'Troy Moon "Lupone"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:35, tiro:1, atk:2, def:0, hair:'#7f1d1d', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c37', banner:0, name:'Burt Wolf "Sanguin"', roles:['ATT','CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:1, def:0, hair:'#451a03', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c26', banner:0, name:'Steve Grim', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rovesciata Volante', phase:'Tiro', bonus:1, pt:10} },
+  { id:'c38', banner:0, name:'Paul Siddon "Poseidon"', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:45, par:4, tiro:0, atk:0, def:0, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Barriera Gigante', phase:'Parata', bonus:3, pt:30} },
 
   // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
   // SR -> stats pro (max 6)
   { id:'b01', banner:0, name:'Axel Blaze', roles:['ATT'], elem:'Fuoco', rarity:'SR', realRarity:'SR', pt:60, tiro:6, atk:5, def:2, hair:'#fef08a', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Tornado di Fuoco', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
   { id:'b02', banner:1, name:'Shawn Froste', roles:['ATT','DIF'], elem:'Vento', realRarity:'SR', pt:60, tiro:4, atk:4, def:4, hair:'#e0f2fe', kit:'#1d4ed8', trim:'#facc15', acc:'scarf', passive:'', tech:{name:'Tormenta Glaciale', phase:'Tiro', bonus:3, pt:30} },
   // R -> stats alte (<=4) ed elevate (<=5)
-  { id:'b03', banner:0, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:30} },
+  { id:'b03', banner:0, name:'Byron Love "Aphrodite"', roles:['CEN'], elem:'Vento', realRarity:'R', pt:55, tiro:4, atk:4, def:2, hair:'#fef08a', kit:'#f8fafc', trim:'#f59e0b', acc:'wings', passive:'', tech:{name:'Colpo supremo', phase:'Tiro', bonus:3, pt:30} },
   { id:'b04', banner:1, name:'Xavier Foster', roles:['ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#dc2626', kit:'#312e81', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Meteora Dirompente', phase:'Tiro', bonus:3, pt:30} },
   { id:'b05', banner:1, name:'Joseph King', roles:['POR'], elem:'Fuoco', realRarity:'R', pt:50, par:5, tiro:0, atk:2, def:4, hair:'#78350f', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Muraglia Infinita', phase:'Parata', bonus:4, pt:25, reqDefenders:2} },
   // C -> misto basse (<=2) e medie (<=3)
@@ -1167,7 +1168,7 @@ const CHARACTERS = [
   { id:'b33', banner:1, name:'Angelo Gabrini', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:3, def:2, hair:'#78350f', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', customTechSlots:1, tech:null },
   { id:'b34', banner:1, name:'Marco Maserati', roles:['DIF'], elem:'Montagna', rarity:'C', realRarity:'C', pt:45, tiro:0, atk:3, def:3, hair:'#334155', kit:'#2563eb', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Blocco acrobatico', phase:'Difesa', bonus:3, pt:20, combo:{ count:1, roles:['DIF','CEN'], sameSideOnly:true }} },
   { id:'b35', banner:1, name:'Billy Dash', roles:['POR'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, par:3, tiro:0, atk:1, def:2, hair:'#15803d', kit:'#166534', trim:'#facc15', acc:'none', passive:'', tech:{name:'Colpo di Luce', phase:'Parata', bonus:2, pt:20} },
-  { id:'b36', banner:1, name:'Bob Shearer', roles:['DIF'], elem:'Albero', rarity:'R', realRarity:'R', pt:50, tiro:1, atk:3, def:5, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tuono del vulcano', phase:'Difesa', canBlock:true, bonus:3, pt:30} },
+  { id:'b36', banner:1, name:'Bob Shearer', roles:['DIF'], elem:'Albero', rarity:'R', realRarity:'R', pt:50, tiro:1, atk:3, def:5, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tuono del vulcano', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   { id:'b37', banner:1, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'SR', realRarity:'SR', pt:55, tiro:4, atk:6, def:3, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Colpo di Pegaso', phase:'Tiro', bonus:3, pt:30} },
   { id:'b38', banner:1, name:'Changsu Choi', roles:['CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#1e293b', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Furia del drago', phase:'Tiro', bonus:2, pt:20} },
   { id:'b39', banner:1, name:'Leone Balone', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:0, hair:'#ea580c', kit:'#dc2626', trim:'#facc15', acc:'none', passive:'', tech:{name:'Palla di fuoco', phase:'Tiro', bonus:2, pt:20} },
@@ -3961,7 +3962,7 @@ const BANNERS = [
     desc: 'Il set classico con i protagonisti della Raimon, Royal Academy e premi extra in Monete e Ticket.',
     ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
-    featuredIds: ['b01', 'c02', 'b03', 'c01', 'c04', 'b12']
+    featuredIds: ['c02', 'b01']
   },
   {
     id: 1,
@@ -3969,7 +3970,7 @@ const BANNERS = [
     desc: 'Banner con Shawn Froste [SR], Hector Helio [SR], Byron Love [R], Xavier Foster [R], Paolo Bianchi [R], Edgar Partinus [R], Thiago Torres [R] e premi extra!',
     ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
-    featuredIds: ['b02', 'b27', 'b04', 'b22', 'b25', 'b26']
+    featuredIds: ['b02', 'b27', 'b37']
   },
   {
     id: 2,
@@ -3977,7 +3978,7 @@ const BANNERS = [
     desc: 'Include Heath Moore [SR], Sol Daystar, Bailong, i talenti GO & Ares e premi extra in Monete e Ticket!',
     ratesText: 'Probabilità: SR 0.5% · R 2.0% · C 83.0% · 🪙 (100-500) 12.0% · 🎫 (1-3) 2.5%',
     srRate: 0.005, rRate: 0.020, coinRate: 0.120, ticketRate: 0.025,
-    featuredIds: ['g18', 'g04', 'g05', 'g10', 'c08', 'c14']
+    featuredIds: ['g18', 'g33']
   }
 ];
 
@@ -4002,7 +4003,15 @@ function renderGachaBanner() {
 
 function openBannerInfoModal(roleFilter = 'ALL') {
   const b = BANNERS[selectedBannerIdx];
-  const cards = CHARACTERS.filter(c => c.banner === b.id && (roleFilter === 'ALL' || c.roles.includes(roleFilter)));
+  const rarityOrder = { SR: 0, R: 1, C: 2 };
+  const cards = CHARACTERS
+    .filter(c => c.banner === b.id && (roleFilter === 'ALL' || c.roles.includes(roleFilter)))
+    .sort((a, bCard) => {
+      const ra = rarityOrder[a.realRarity] ?? 9;
+      const rb = rarityOrder[bCard.realRarity] ?? 9;
+      if (ra !== rb) return ra - rb;
+      return a.name.localeCompare(bCard.name, 'it');
+    });
   const html = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:4px;">
       <h3 style="color:#fbbf24; font-weight:900; margin:0;">${b.title} — Database & Probabilità</h3>
@@ -7152,7 +7161,11 @@ const TECH_VIDEOS = {
   'Colpo di samba': { src: './colpo-di-samba.mp4', charId: 'b43' },
   'Calcio impavido': { src: './calcio-impavido.mp4', charId: 'b31' },
   'Guardia del Colosseo': { src: './guardia-del-colosseo.mp4', charId: 'b32' },
-  'Meteora Dirompente': { src: './meteora-dirompente.mp4', charId: 'b04' }
+  'Meteora Dirompente': { src: './meteora-dirompente.mp4', charId: 'b04' },
+  'Taglio roteante': { src: './taglio-roteante.mp4', charId: 'c04' },
+  'Tuono del vulcano': { src: './tuono-del-vulcano.mp4', charId: 'b36' },
+  'Colpo supremo': { src: './colpo-supremo.mp4', charId: 'b03' },
+  'Barriera Gigante': { src: './barriera-gigante.mp4', charId: 'c38' }
 };
 
 let pendingVideoDoneCallback = null;
