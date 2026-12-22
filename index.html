@@ -1176,6 +1176,7 @@ const CHARACTERS = [
   { id:'b42', banner:1, name:'Enrique Caroso', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:3, def:2, hair:'#0284c7', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Occhi di fuoco', phase:'Dribbling', bonus:2, pt:20} },
   { id:'b43', banner:1, name:'Mac Robingo', roles:['ATT'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:55, tiro:5, atk:4, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Colpo di samba', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
   { id:'g33', banner:2, name:'Acker Reese', roles:['DIF'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:1, atk:4, def:6, hair:'#38bdf8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete difensiva', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
+  { id:'g34', banner:2, name:'Njord Snio', roles:['ATT','CEN'], elem:'Vento', rarity:'R', realRarity:'R', pt:50, tiro:4, atk:3, def:1, hair:'#bae6fd', kit:'#1e3a8a', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
 ];
 
 const SPECIAL_CHARS_DATA = {
@@ -7130,7 +7131,7 @@ function runCpuSingleAction() {
 const TECH_VIDEOS = {
   'Tornado di Fuoco': { src: './tornado-fuoco.mp4', charId: 'b01' },
   'Pinguino Imperatore N°2': { src: './pinguino-imperatore-2.mp4', charId: 'c02' },
-  'Leopardo delle Nevi': { src: './leopardo-delle-nevi.mp4', charId: 'g01' },
+  'Leopardo delle Nevi': { byCharId: { g01: './leopardo-delle-nevi.mp4', g34: './leopardo-delle-nevi-njord.mp4' } },
   'Tiro del Tridente': { src: './tiro-del-tridente.mp4', charId: 'g18' },
   'Mano di Luce X': { src: './mano-di-luce-x.mp4', charId: 'b27' },
   'Tormenta Glaciale': { src: './tormenta-glaciale.mp4', charId: 'b02' },
@@ -7150,14 +7151,22 @@ const TECH_VIDEOS = {
   'Excalibur': { src: './excalibur.mp4', charId: 'b25' },
   'Colpo di samba': { src: './colpo-di-samba.mp4', charId: 'b43' },
   'Calcio impavido': { src: './calcio-impavido.mp4', charId: 'b31' },
-  'Guardia del Colosseo': { src: './guardia-del-colosseo.mp4', charId: 'b32' }
+  'Guardia del Colosseo': { src: './guardia-del-colosseo.mp4', charId: 'b32' },
+  'Meteora Dirompente': { src: './meteora-dirompente.mp4', charId: 'b04' }
 };
 
 let pendingVideoDoneCallback = null;
 
 function playTechniqueVideoIfAny(tech, onDone, unit = null) {
   const entry = tech && tech.name ? TECH_VIDEOS[tech.name] : null;
-  const src = (entry && ((!entry.charId && !entry.charIds) || (unit && ((entry.charId && unit.charId === entry.charId) || (Array.isArray(entry.charIds) && entry.charIds.includes(unit.charId)))))) ? entry.src : null;
+  let src = null;
+  if (entry) {
+    if (entry.byCharId && unit && entry.byCharId[unit.charId]) {
+      src = entry.byCharId[unit.charId];
+    } else if (!entry.byCharId && ((!entry.charId && !entry.charIds) || (unit && ((entry.charId && unit.charId === entry.charId) || (Array.isArray(entry.charIds) && entry.charIds.includes(unit.charId)))))) {
+      src = entry.src;
+    }
+  }
   if (!src) {
     if (typeof onDone === 'function') onDone();
     return;
