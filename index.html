@@ -1096,7 +1096,7 @@ const CHARACTERS = [
   { id:'c36', banner:0, name:'Troy Moon "Lupone"', roles:['ATT','CEN'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:35, tiro:1, atk:2, def:0, hair:'#7f1d1d', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c37', banner:0, name:'Burt Wolf "Sanguin"', roles:['ATT','CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:1, def:0, hair:'#451a03', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c26', banner:0, name:'Steve Grim', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rovesciata Volante', phase:'Tiro', bonus:1, pt:10} },
-  { id:'c38', banner:0, name:'Paul Siddon "Poseidon"', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:45, par:4, tiro:0, atk:0, def:0, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Barriera Gigante', phase:'Parata', bonus:3, pt:30} },
+  { id:'c38', banner:0, name:'Paul Siddon "Poseidon"', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:55, par:4, tiro:0, atk:0, def:0, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Barriera Gigante', phase:'Parata', bonus:3, pt:30} },
 
   // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
   // SR -> stats pro (max 6)
@@ -3282,10 +3282,10 @@ function buildCardHTML(ownedOrChar, options = {}) {
       <div class="card-stats">${statsHTML}</div>
       ${c.tech
         ? `<div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${getTechPhaseDisplay(c.tech)} +${c.tech.bonus} · -${c.tech.pt}PT]</div>`
-        : `<div class="tech-chip extra">${extraTech ? `★1 ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]` : '★ Slot Tecnica #1 Vuoto'}</div>`}
+        : (extraTech ? `<div class="tech-chip extra">★1 ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : '')}
       ${c.tech
         ? (extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : '')
-        : `<div class="tech-chip extra">${(isOwned && ownedOrChar.extraTechId2 && getShopTech(ownedOrChar.extraTechId2)) ? `★2 ${getShopTech(ownedOrChar.extraTechId2).name} [${getTechPhaseDisplay(getShopTech(ownedOrChar.extraTechId2))} +${getShopTech(ownedOrChar.extraTechId2).bonus} · -${getShopTech(ownedOrChar.extraTechId2).pt}PT]` : '★ Slot Tecnica #2 Vuoto'}</div>`}
+        : ((isOwned && ownedOrChar.extraTechId2 && getShopTech(ownedOrChar.extraTechId2)) ? `<div class="tech-chip extra">★2 ${getShopTech(ownedOrChar.extraTechId2).name} [${getTechPhaseDisplay(getShopTech(ownedOrChar.extraTechId2))} +${getShopTech(ownedOrChar.extraTechId2).bonus} · -${getShopTech(ownedOrChar.extraTechId2).pt}PT]</div>` : '')}
       ${ibObj ? `<div class="tech-chip extra" style="background:rgba(16,185,129,0.18); border-color:rgba(16,185,129,0.5); color:#6ee7b7;">🔥 ${ibObj.label} +1 (Inabikari)</div>` : ''}
       ${options.footer ? `<div style="margin-top:2px;">${options.footer}</div>` : ''}
     </div>
