@@ -2408,10 +2408,14 @@ const PERSONAL_ONE_TIME_GIFTS = {
     { charId: 'b02', label: 'Shawn Froste', frameId: 'frame-ice' },
     { charId: 'b27', label: 'Hector Helio', frameId: 'frame-crimson' },
     { coins: 1000000, label: '1.000.000 Monete (🪙)', giftId: 'coins_1000000' },
-    { friendshipGift: true, giftName: 'Regalo amicizia', coins: 7500, pickOneRare: true }
+    { friendshipGift: true, giftName: 'Regalo amicizia', coins: 7500, pickOneRare: true },
+    { charId: 'g34', label: 'Regalo di Natale: Njord Snio' },
+    { tickets: 25, label: 'Regalo di Natale: 25 Ticket (🎫)', giftId: 'xmas_2026_tickets_25' }
   ],
   'cleysaikou@gmail.com': [
-    { friendshipGift: true, giftName: 'Regalo amicizia', coins: 7500, pickOneRare: true }
+    { friendshipGift: true, giftName: 'Regalo amicizia', coins: 7500, pickOneRare: true },
+    { charId: 'g34', label: 'Regalo di Natale: Njord Snio' },
+    { tickets: 25, label: 'Regalo di Natale: 25 Ticket (🎫)', giftId: 'xmas_2026_tickets_25' }
   ]
 };
 
@@ -2535,6 +2539,14 @@ function claimPersonalGiftIfEligible(email) {
       userData.coins = (userData.coins || 0) + gift.coins;
       userData.claimedPersonalGifts.push(coinKey);
       newlyClaimed.push(gift.label || (`+${gift.coins} Monete (🪙)`));
+      return;
+    }
+    if (gift.tickets) {
+      const ticketKey = `${normEmail}:${gift.giftId || ('tickets_' + gift.tickets)}`;
+      if (userData.claimedPersonalGifts.includes(ticketKey)) return;
+      userData.tickets = (userData.tickets || 0) + gift.tickets;
+      userData.claimedPersonalGifts.push(ticketKey);
+      newlyClaimed.push(gift.label || (`+${gift.tickets} Ticket (🎫)`));
       return;
     }
     if (!gift.charId) return;
