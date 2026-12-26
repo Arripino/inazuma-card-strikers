@@ -5399,6 +5399,7 @@ function renderMatchPitch() {
 
       const tileUnits = matchState.units.filter(u => {
         if (u.onBench) return false;
+        if (u.r !== r || u.c !== c) return false;
         const isGkTilePos = (r === 0 && c === 1) || (r === 7 && c === 1);
         const isGkUnit = u.roles && u.roles.includes('POR');
         if (isGkTilePos && !isGkUnit) {
@@ -5406,7 +5407,7 @@ function renderMatchPitch() {
           u.c = 1;
           return false;
         }
-        return u.r === r && u.c === c;
+        return true;
       });
       tileUnits.sort((a, b) => a.koTurns - b.koTurns);
 
@@ -6704,6 +6705,7 @@ function handleGoalScored(scoringSide, scorerName) {
   const concedingSide = scoringSide === 'usr' ? 'cpu' : 'usr';
   const usrCoords = [{r:7,c:1},{r:6,c:1},{r:5,c:0},{r:5,c:2},{r:4,c:1}];
   const cpuCoords = [{r:0,c:1},{r:1,c:1},{r:2,c:0},{r:2,c:2},{r:3,c:1}];
+  const occupiedReset = { usr: new Set(), cpu: new Set() };
   let uIdx = 0, cIdx = 0;
 
   matchState.units.forEach(u => {
@@ -6716,21 +6718,33 @@ function handleGoalScored(scoringSide, scorerName) {
       return;
     }
     const isGkUnit = u.roles && u.roles.includes('POR') && u.roles.length === 1;
-    if (typeof u.initR === 'number' && typeof u.initC === 'number') {
-      if (!isGkUnit && isGkTile(u.initR, u.initC)) {
-        u.r = u.side === 'usr' ? 6 : 1;
-        u.c = 1;
-      } else {
-        u.r = u.initR;
-        u.c = u.initC;
-      }
-    } else if (u.side === 'usr') {
-      const p = usrCoords[uIdx++] || {r:5,c:1};
-      u.r = p.r; u.c = p.c;
+    const sideCoords = u.side === 'usr' ? usrCoords : cpuCoords;
+    const usedSet = occupiedReset[u.side];
+    let targetR, targetC;
+
+    if (isGkUnit) {
+      targetR = u.side === 'usr' ? 7 : 0;
+      targetC = 1;
+    } else if (typeof u.initR === 'number' && typeof u.initC === 'number' && !isGkTile(u.initR, u.initC)) {
+      targetR = u.initR;
+      targetC = u.initC;
     } else {
-      const p = cpuCoords[cIdx++] || {r:2,c:1};
-      u.r = p.r; u.c = p.c;
+      const fallback = sideCoords.find((p, i) => i > 0 && !usedSet.has(`${p.r},${p.c}`)) || { r: u.side === 'usr' ? 5 : 2, c: 1 };
+      targetR = fallback.r;
+      targetC = fallback.c;
     }
+
+    if (usedSet.has(`${targetR},${targetC}`)) {
+      const freeSlot = sideCoords.find((p, i) => (isGkUnit ? i === 0 : i > 0) && !usedSet.has(`${p.r},${p.c}`));
+      if (freeSlot) {
+        targetR = freeSlot.r;
+        targetC = freeSlot.c;
+      }
+    }
+
+    usedSet.add(`${targetR},${targetC}`);
+    u.r = targetR;
+    u.c = targetC;
   });
 
   const kickoffUnit = matchState.units.filter(u => u.side === concedingSide && !u.onBench).pop();
