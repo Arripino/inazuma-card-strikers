@@ -420,7 +420,7 @@
 
       <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('elemental')">
-          <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Partite in Ordine · Svantaggio Elementale)</span>
+          <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Sfide Estreme · Svantaggio Elementale)</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="elementalProgressPill" class="pill" style="color:#38bdf8;">0/4 Completate</span>
             <span id="elementalAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -428,7 +428,7 @@
         </div>
         <div id="elementalAccordionBody" class="hidden" style="margin-top:12px;">
           <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
-            Affronta in ordine 4 squadre monoelemento (Vento → Montagna → Fuoco → Albero). Per partecipare devi schierare <strong>tutti i 5 titolari (e gli eventuali panchinari)</strong> dell'elemento in <strong>Svantaggio</strong> rispetto alla squadra avversaria!
+            Tutte e 4 le sfide sono già sbloccate! Affronta squadre monoelemento di <strong>rarità alta (R/SR, senza Personaggi Speciali)</strong>. Per partecipare devi schierare <strong>tutti i 5 titolari (e gli eventuali panchinari)</strong> dell'elemento in <strong>Svantaggio</strong> rispetto alla squadra avversaria. Alla <strong>1ª vittoria</strong> di ogni sfida ottieni una <strong>Inabikari Special</strong> dedicata!
           </p>
           <div id="elementalList" class="grid-2"></div>
         </div>
@@ -626,7 +626,7 @@
       <div class="filter-bar">
         <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (38 Carte)</button>
         <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
-        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (33 Carte)</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (34 Carte)</button>
       </div>
 
       <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
@@ -1197,6 +1197,7 @@ const CHARACTERS = [
   { id:'g35', banner:2, name:'Albion Lumina', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:0, def:0, hair:'#e2e8f0', kit:'#1e293b', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Morso del serpente', phase:'Parata', bonus:3, pt:30} },
   { id:'g36', banner:2, name:'Dwight Whittaker', roles:['DIF'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, tiro:1, atk:2, def:5, hair:'#475569', kit:'#1e293b', trim:'#f8fafc', acc:'none', passive:'', customTechSlots:2, tech:null },
   { id:'g37', banner:2, name:'Tynan Crowe', roles:['CEN'], elem:'Albero', rarity:'R', realRarity:'R', pt:50, tiro:3, atk:3, def:3, hair:'#1e293b', kit:'#0f172a', trim:'#f8fafc', acc:'none', passive:'', customTechSlots:2, tech:null },
+  { id:'g38', banner:2, name:'Zanark Avalonic', roles:['ATT'], elem:'Montagna', rarity:'SR', realRarity:'SR', pt:60, tiro:6, atk:5, def:2, hair:'#eab308', kit:'#1e293b', trim:'#f59e0b', acc:'spiky', passive:'', tech:{name:'Tiro catastrofico', phase:'Tiro', bonus:3, pt:30} },
 ];
 
 const SPECIAL_CHARS_DATA = {
@@ -1377,33 +1378,41 @@ const ELEMENTAL_CHALLENGES = [
     name: '1. Tempesta Vento (Full Vento)',
     oppElem: 'Vento',
     reqPlayerElem: 'Montagna',
-    rewardCoins: 240,
-    rewardTickets: 1,
-    ids: ['g28', 'c06', 'b03', 'b28', 'b20']
+    rewardCoins: 450,
+    rewardTickets: 3,
+    firstWinInabikariId: 'ib_atk',
+    firstWinInabikariLabel: 'Boost Dribbling',
+    ids: ['b32', 'b02', 'b03', 'g05', 'g34']
   },
   {
     name: '2. Fortezza Montagna (Full Montagna)',
     oppElem: 'Montagna',
     reqPlayerElem: 'Fuoco',
-    rewardCoins: 280,
-    rewardTickets: 1,
-    ids: ['c01', 'c22', 'b17', 'g07', 'c20']
+    rewardCoins: 450,
+    rewardTickets: 3,
+    firstWinInabikariId: 'ib_def',
+    firstWinInabikariLabel: 'Boost Difesa',
+    ids: ['c38', 'b26', 'g36', 'b31', 'g38']
   },
   {
     name: '3. Fiamma Ardente (Full Fuoco)',
     oppElem: 'Fuoco',
     reqPlayerElem: 'Albero',
-    rewardCoins: 320,
-    rewardTickets: 2,
-    ids: ['b05', 'c04', 'b06', 'c14', 'b21']
+    rewardCoins: 450,
+    rewardTickets: 3,
+    firstWinInabikariId: 'ib_tiro',
+    firstWinInabikariLabel: 'Boost Tiro',
+    ids: ['b05', 'c04', 'g04', 'b04', 'b01']
   },
   {
     name: '4. Foresta Millenaria (Full Albero)',
     oppElem: 'Albero',
     reqPlayerElem: 'Vento',
-    rewardCoins: 380,
+    rewardCoins: 450,
     rewardTickets: 3,
-    ids: ['g19', 'c21', 'b19', 'c05', 'g09']
+    firstWinInabikariId: 'ib_pt',
+    firstWinInabikariLabel: 'Boost Energia',
+    ids: ['g19', 'b36', 'b37', 'b22', 'b25']
   }
 ];
 
@@ -2395,6 +2404,7 @@ function handleLogin() {
     if (typeof userData.cupUnlocked !== 'number') userData.cupUnlocked = 0;
     if (typeof userData.bossUnlocked !== 'number') userData.bossUnlocked = 0;
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
+    if (!Array.isArray(userData.elementalClearedIds)) userData.elementalClearedIds = [];
     if (typeof userData.ogreChallengeCleared !== 'boolean') userData.ogreChallengeCleared = false;
     if (typeof userData.distortedRealityCleared !== 'boolean') userData.distortedRealityCleared = false;
     if (typeof userData.teamZeroChallengeCleared !== 'boolean') userData.teamZeroChallengeCleared = false;
@@ -3441,9 +3451,10 @@ function renderArenaLobby() {
     `;
   }).join('');
 
-  const unlockedCount = Math.min(4, userData.elementalUnlocked || 0);
+  if (!Array.isArray(userData.elementalClearedIds)) userData.elementalClearedIds = [];
+  const clearedCount = userData.elementalClearedIds.length;
   const progPill = document.getElementById('elementalProgressPill');
-  if (progPill) progPill.textContent = `${unlockedCount}/4 Completate`;
+  if (progPill) progPill.textContent = `${clearedCount}/4 Completate`;
 
   renderGauntletPanel();
   const ogrePill = document.getElementById('ogreStatusPill');
@@ -3518,10 +3529,9 @@ function renderArenaLobby() {
   const elemListEl = document.getElementById('elementalList');
   if (elemListEl) {
     elemListEl.innerHTML = ELEMENTAL_CHALLENGES.map((ec, i) => {
-      const isUnlocked = i <= unlockedCount;
-      const isCompleted = i < unlockedCount;
+      const isCompleted = userData.elementalClearedIds.includes(i);
       return `
-        <div ` + bindChallengePress('elemental', i) + ` style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : isUnlocked ? 'rgba(56,189,248,0.45)' : 'rgba(255,255,255,0.08)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; ${!isUnlocked ? 'opacity:0.55;' : ''}">
+        <div ` + bindChallengePress('elemental', i) + ` style="background:#0f172a; border:1px solid ${isCompleted ? 'rgba(16,185,129,0.5)' : 'rgba(56,189,248,0.45)'}; border-radius:12px; padding:11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <div style="font-weight:900; font-size:0.88rem; color:#f8fafc;">
               ${elemIcon(ec.oppElem)} ${ec.name} ${isCompleted ? '✅' : ''} <span style="color:#fbbf24; font-size:0.78rem;">${getChallengeStarsDisplay('elemental', i)}</span>
@@ -3532,10 +3542,11 @@ function renderArenaLobby() {
             <div style="font-size:0.73rem; color:#fde047; margin-top:2px;">
               Premio: +${ec.rewardCoins} 🪙 · +${ec.rewardTickets} 🎫
             </div>
+            <div style="font-size:0.72rem; color:${isCompleted ? '#94a3b8' : '#6ee7b7'}; margin-top:2px;">
+              1ª vittoria: ${isCompleted ? '✓ ' : '⚡ '}<strong>${ec.firstWinInabikariLabel}</strong>${isCompleted ? ' (già ottenuta)' : ' (Inabikari)'}
+            </div>
           </div>
-          ${isUnlocked
-            ? `<button class="btn-primary" onclick="startMatch('elemental', ${i})">${isCompleted ? 'Rigioca' : 'Sfida'}</button>`
-            : `<button class="btn-dark" disabled>🔒 Bloccata</button>`}
+          <button class="btn-primary" onclick="startMatch('elemental', ${i})">${isCompleted ? 'Rigioca' : 'Sfida'}</button>
         </div>
       `;
     }).join('');
@@ -4875,11 +4886,6 @@ if (mode === 'cup') {
       return;
     }
   } else if (mode === 'elemental') {
-    const unlocked = userData.elementalUnlocked || 0;
-    if (index > unlocked) {
-      alert('Devi prima vincere la sfida elementale precedente per sbloccare questa partita!');
-      return;
-    }
     const ec = ELEMENTAL_CHALLENGES[index];
     const reqElem = ec.reqPlayerElem;
     const starterChars = slot.starters.filter(Boolean).map(uid => getChar(getOwnedCard(uid).charId));
@@ -6942,6 +6948,32 @@ function endMatchVictory(playerWon) {
       ogreBonusText = ' (Completamento successivo)';
     }
   }
+  if (matchState.mode === 'elemental' && playerWon) {
+    const eIdx = typeof matchState.challengeIndex === 'number' ? matchState.challengeIndex : 0;
+    if (!Array.isArray(userData.elementalClearedIds)) userData.elementalClearedIds = [];
+    if (!userData.elementalClearedIds.includes(eIdx)) {
+      userData.elementalClearedIds.push(eIdx);
+      const ec = ELEMENTAL_CHALLENGES[eIdx];
+      if (ec && ec.firstWinInabikariId) {
+        if (!Array.isArray(userData.ownedInabikari)) userData.ownedInabikari = [];
+        userData.ownedInabikari.push(ec.firstWinInabikariId);
+        ogreBonusText = ` + ⚡ ${ec.firstWinInabikariLabel} (Inabikari 1ª vittoria!)`;
+      }
+    }
+  }
+  if (matchState.mode === 'elemental' && playerWon) {
+    const eIdx = typeof matchState.challengeIndex === 'number' ? matchState.challengeIndex : 0;
+    if (!Array.isArray(userData.elementalClearedIds)) userData.elementalClearedIds = [];
+    if (!userData.elementalClearedIds.includes(eIdx)) {
+      userData.elementalClearedIds.push(eIdx);
+      const ec = ELEMENTAL_CHALLENGES[eIdx];
+      if (ec && ec.firstWinInabikariId) {
+        if (!Array.isArray(userData.ownedInabikari)) userData.ownedInabikari = [];
+        userData.ownedInabikari.push(ec.firstWinInabikariId);
+        extraBonusText = ` + ⚡ ${ec.firstWinInabikariLabel} (Inabikari 1ª vittoria!)`;
+      }
+    }
+  }
   unlockNextChallengeStageIfWon(playerWon);
   if (playerWon) {
     recordMissionStat('wins', 1);
@@ -7277,7 +7309,8 @@ const TECH_VIDEOS = {
   'Barriera Gigante': { src: './barriera-gigante.mp4', charId: 'c38' },
   'Morso del serpente': { src: './morso-del-serpente.mp4', charId: 'g35' },
   'Uragano Bianco': { src: './uragano-bianco.mp4', charId: 'g05' },
-  'Cenere Nera': { src: './cenere-nera.mp4', charId: 'g10' }
+  'Cenere Nera': { src: './cenere-nera.mp4', charId: 'g10' },
+  'Tiro catastrofico': { src: './tiro-catastrofico.mp4', charId: 'g38' }
 };
 
 let pendingVideoDoneCallback = null;
