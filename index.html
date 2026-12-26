@@ -362,7 +362,7 @@
 
       <div class="panel">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('boss')">
-          <span>🏆🌏FFI (Torneo · 3 Sfide)</span>
+          <span>🏆🌏FFI</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="bossProgressPill" class="pill" style="color:#fda4af;">0/3</span>
             <span id="bossAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -375,7 +375,7 @@
 
       <div class="panel" style="border-color:rgba(168,85,247,0.65); background:linear-gradient(135deg, rgba(88,28,135,0.28), rgba(15,23,42,0.96));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('ogre')">
-          <span>👹 Ogre all'attacco (Sfida Estrema · Sblocca Ogre in Negozio)</span>
+          <span>👹 Ogre all'attacco</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="ogreStatusPill" class="pill" style="color:#e9d5ff;">Da completare</span>
             <span id="ogreAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -391,7 +391,7 @@
 
       <div class="panel" style="border-color:rgba(56,189,248,0.65); background:linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,58,138,0.35));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('distorted')">
-          <span>🌀 Realtà distorta (Sfide Speciali · Sblocca Personaggi Speciali)</span>
+          <span>🌀 Realtà distorta</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="distortedStatusPill" class="pill" style="color:#38bdf8;">0/1</span>
             <span id="distortedAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -420,7 +420,7 @@
 
       <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('elemental')">
-          <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Sfide Estreme · Svantaggio Elementale)</span>
+          <span>🌪️⛰️🔥🌳 Sfide Elementali</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span id="elementalProgressPill" class="pill" style="color:#38bdf8;">0/4 Completate</span>
             <span id="elementalAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
@@ -611,11 +611,21 @@
           <button class="filter-btn" onclick="setColRoleFilter('CEN', this)">⚡ CEN</button>
           <button class="filter-btn" onclick="setColRoleFilter('ATT', this)">🔥 ATT</button>
         </div>
-        <select id="colRaritySortSelect" style="width:auto; min-width:195px; padding:6px 10px; font-size:0.8rem;" onchange="setColRaritySort(this.value)">
-          <option value="DEFAULT">Ordine: Predefinito</option>
-          <option value="RARITY_DESC">Rarità: Decrescente (SR → R → C)</option>
-          <option value="RARITY_ASC">Rarità: Crescente (C → R → SR)</option>
-        </select>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="colElemFilterSelect" style="width:auto; min-width:165px; padding:6px 10px; font-size:0.8rem;" onchange="setColElemFilter(this.value)">
+            <option value="ALL">Elemento: Tutti</option>
+            <option value="Fuoco">🔥 Fuoco</option>
+            <option value="Vento">🌪️ Vento</option>
+            <option value="Montagna">⛰️ Montagna</option>
+            <option value="Albero">🌳 Albero</option>
+            <option value="Neutro">⚪ Neutro</option>
+          </select>
+          <select id="colRaritySortSelect" style="width:auto; min-width:195px; padding:6px 10px; font-size:0.8rem;" onchange="setColRaritySort(this.value)">
+            <option value="DEFAULT">Ordine: Predefinito</option>
+            <option value="RARITY_DESC">Rarità: Decrescente (SR → R → C)</option>
+            <option value="RARITY_ASC">Rarità: Crescente (C → R → SR)</option>
+          </select>
+        </div>
       </div>
       <div id="collectionGrid" class="card-grid"></div>
     </div>
@@ -624,9 +634,9 @@
   <section id="tab-gacha" class="hidden">
     <div class="panel">
       <div class="filter-bar">
-        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (38 Carte)</button>
-        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
-        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (34 Carte)</button>
+        <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale</button>
+        <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle</button>
       </div>
 
       <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
@@ -1282,7 +1292,7 @@ const SHOP_TECHNIQUES = [
   { id:'t45', name:'Mano di Luce V2', phase:'Parata', bonus:4, pt:40, price:800 },
   { id:'t46', name:'Scudo di Forza Suprema', phase:'Parata', bonus:4, pt:40, price:800 },
 
-  { id:'t47', name:'Scarica Stellare', phase:'Tiro', bonus:5, pt:55, price:1200 },
+  { id:'t47', name:'Scarica Stellare', phase:'Tiro', bonus:5, pt:50, price:1200 },
   { id:'t48', name:'Grande Caos', phase:'Tiro', bonus:5, pt:30, price:1280, allowedCharIds:['b03','b21','b20'], combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['b03','b21','b20'] } },
   { id:'t49', name:'Furia del Tuono', phase:'Dribbling', bonus:5, pt:50, price:1100 },
   { id:'t50', name:'Passo Dimensionale', phase:'Dribbling', bonus:5, pt:50, price:1100 },
@@ -1291,13 +1301,13 @@ const SHOP_TECHNIQUES = [
   { id:'t53', name:'Mano Dimensionale', phase:'Parata', bonus:5, pt:50, price:1100 },
   { id:'t54', name:'Presa Divina', phase:'Parata', bonus:5, pt:50, price:1100 },
 
-  { id:'t55', name:'Ultima Risorsa', phase:'Tiro', bonus:6, pt:65, price:1520 },
+  { id:'t55', name:'Ultima Risorsa', phase:'Tiro', bonus:6, pt:60, price:1520 },
   { id:'t56', name:'Aurora', phase:'Tiro', bonus:5, pt:30, price:1600, allowedCharIds:['b02','b04','b03','g10'], combo:{ count:1, roles:['ATT','CEN','DIF'], sameSideOnly:true, requiredCharIds:['b02','b04','b03','g10'] } },
   { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:60, price:1400 },
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:60, price:1400 },
   { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:65, price:1520 },
   { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:60, price:1400 },
-  { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200 },
+  { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200, hiddenFromShop:true },
   { id:'t_lamine_oro_dd', name:"Lamine d'oro DD", phase:'Tiro', bonus:4, pt:25, price:1500, category:'GDR', allowedCharIds:['gdr_aoi','g01'], combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['gdr_aoi','g01'] } },
   { id:'t_muro_fango', name:'Muro di Fango', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450, category:'GDR', hiddenFromShop:true },
   { id:'t_spinta_rocciosa', name:'Spinta Rocciosa', phase:'Dribbling', bonus:2, pt:20, price:400, category:'GDR', hiddenFromShop:true },
@@ -1369,8 +1379,8 @@ const CUP_TEAMS = [
 
 const BOSS_TEAMS = [
   { name:'1. Argentina', formation:'2-1-1', rewardCoins:200, rewardTickets:1, ids:['b41','b26','b40','b42','b39'] },
-  { name:'2. America', formation:'1-2-1', rewardCoins:250, rewardTickets:1, ids:['b35','b36','b23','b37','b24'] },
-  { name:'3. Italia', formation:'1-2-1', rewardCoins:250, rewardTickets:2, ids:['b32','b34','b33','b31','b22'] }
+  { name:'2. America', formation:'1-2-1', rewardCoins:300, rewardTickets:2, ids:['b35','b36','b23','b37','b24'] },
+  { name:'3. Italia', formation:'1-2-1', rewardCoins:380, rewardTickets:2, ids:['b32','b34','b33','b31','b22'] }
 ];
 
 const ELEMENTAL_CHALLENGES = [
@@ -3339,10 +3349,9 @@ function buildCardHTML(ownedOrChar, options = {}) {
       <div class="card-stats">${statsHTML}</div>
       ${c.tech
         ? `<div class="tech-chip" title="${c.tech.name} (${c.tech.phase} +${c.tech.bonus} · -${c.tech.pt} PT)">⚡ ${c.tech.name} [${getTechPhaseDisplay(c.tech)} +${c.tech.bonus} · -${c.tech.pt}PT]</div>`
-        : (extraTech ? `<div class="tech-chip extra">★1 ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : '')}
-      ${c.tech
-        ? (extraTech ? `<div class="tech-chip extra">★ ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : '')
-        : ((isOwned && ownedOrChar.extraTechId2 && getShopTech(ownedOrChar.extraTechId2)) ? `<div class="tech-chip extra">★2 ${getShopTech(ownedOrChar.extraTechId2).name} [${getTechPhaseDisplay(getShopTech(ownedOrChar.extraTechId2))} +${getShopTech(ownedOrChar.extraTechId2).bonus} · -${getShopTech(ownedOrChar.extraTechId2).pt}PT]</div>` : '')}
+        : ''}
+      ${extraTech ? `<div class="tech-chip extra" title="${extraTech.name}">★1 ${extraTech.name} [${getTechPhaseDisplay(extraTech)} +${extraTech.bonus} · -${extraTech.pt}PT]</div>` : ''}
+      ${(isOwned && ownedOrChar.extraTechId2 && getShopTech(ownedOrChar.extraTechId2)) ? `<div class="tech-chip extra" title="${getShopTech(ownedOrChar.extraTechId2).name}">★2 ${getShopTech(ownedOrChar.extraTechId2).name} [${getTechPhaseDisplay(getShopTech(ownedOrChar.extraTechId2))} +${getShopTech(ownedOrChar.extraTechId2).bonus} · -${getShopTech(ownedOrChar.extraTechId2).pt}PT]</div>` : ''}
       ${ibObj ? `<div class="tech-chip extra" style="background:rgba(16,185,129,0.18); border-color:rgba(16,185,129,0.5); color:#6ee7b7;">🔥 ${ibObj.label} +1 (Inabikari)</div>` : ''}
       ${options.footer ? `<div style="margin-top:2px;">${options.footer}</div>` : ''}
     </div>
@@ -3496,7 +3505,7 @@ function renderArenaLobby() {
             Rosa: Taro Togoro, Nova Hoshino, Toma Tokita, Aoi Sato, Kaito Kuroda
           </div>
           <div style="font-size:0.75rem; color:#fbbf24; margin-top:3px;">
-            Premio 900 monete e 10 ticket. Sblocca Taro Togoro, Nova Hoshino, Toma Tokita, Aoi Sato, Kaito Kuroda e la mossa Lamine d'oro DD nel negozio!
+            1ª vittoria: +900 🪙 · +10 🎫 · Sblocca Speciali & Lamine d'oro DD · Rigioca: +380 🪙 · +1 🎫
           </div>
         </div>
         <button class="btn-primary" onclick="startMatch('distorted', 0)">${distDone ? 'Rigioca' : 'Sfida Haku-en'}</button>
@@ -3630,8 +3639,9 @@ function renderTeamAndCollection() {
   let filtered = userData.collection.filter(oc => {
     const ch = getChar(oc.charId);
     if (!ch || !ch.roles) return false;
-    if (colRoleFilter === 'ALL') return true;
-    return ch.roles.includes(colRoleFilter);
+    if (colRoleFilter !== 'ALL' && !ch.roles.includes(colRoleFilter)) return false;
+    if (typeof colElemFilter !== 'undefined' && colElemFilter !== 'ALL' && ch.elem !== colElemFilter) return false;
+    return true;
   });
   if (typeof colRaritySort !== 'undefined' && colRaritySort !== 'DEFAULT') {
     const rankMap = { SR: 3, R: 2, C: 1 };
@@ -3673,6 +3683,13 @@ function changeSlotFormation(form) {
   renderTeamAndCollection();
 }
 let colRaritySort = 'DEFAULT';
+
+let colElemFilter = 'ALL';
+
+function setColElemFilter(elem) {
+  colElemFilter = elem || 'ALL';
+  renderTeamAndCollection();
+}
 
 function setColRaritySort(mode) {
   colRaritySort = mode || 'DEFAULT';
@@ -5633,7 +5650,8 @@ function attemptShoot() {
     chainUnitUid: null,
     chainTech: null,
     chainBonusTotal: 0,
-    shotPowerPenalty: 0
+    shotPowerPenalty: 0,
+    _playedVideos: []
   };
 
   // Step 1: If shooter is controlled by human player (not CPU AI), let them pick Tiro Super Technique first
@@ -5946,7 +5964,11 @@ function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
       ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
       chainBonusTotal: ctx.chainBonusTotal || 0,
       chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
-      shotPowerPenalty: ctx.shotPowerPenalty || 0
+      shotPowerPenalty: ctx.shotPowerPenalty || 0,
+      _playedVideos: [
+        ...(ctx._playedVideos || []),
+        ...(ctx.shooterTech ? [`${ctx.shooterTech.name}:${shooter.charId}`] : [])
+      ]
     };
     if (matchState.mode === 'online') {
       sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
@@ -5962,7 +5984,11 @@ function resolveBlockPopupChoice(shooterUid, blockerUid, gkUid, useBlock) {
       ignoreDistanceMalus: !!ctx.ignoreDistanceMalus,
       chainBonusTotal: ctx.chainBonusTotal || 0,
       chainSummary: ctx.chainUsed ? `${matchState.units.find(u => u.uid === ctx.chainUnitUid)?.name || 'Compagno'} (${ctx.chainTech?.name})` : null,
-      shotPowerPenalty: ctx.shotPowerPenalty || 0
+      shotPowerPenalty: ctx.shotPowerPenalty || 0,
+      _playedVideos: [
+        ...(ctx._playedVideos || []),
+        ...(ctx.shooterTech ? [`${ctx.shooterTech.name}:${shooter.charId}`] : [])
+      ]
     };
     if (matchState.mode === 'online') {
       sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: clashCfg });
@@ -6037,6 +6063,8 @@ function startClash(cfg, fromNetwork = false) {
 
   const hasPreselectedAtkTech = (cfg.preselectedAttackerTech !== undefined);
   if (hasPreselectedAtkTech && cfg.preselectedAttackerTech) {
+    const preKey = `${cfg.preselectedAttackerTech.name}:${liveAttacker.charId}`;
+    if (!pendingClash._playedVideos.includes(preKey)) pendingClash._playedVideos.push(preKey);
     if (liveAttacker.side === usrUnit.side) {
       pendingClash.usrTechChosen = cfg.preselectedAttackerTech;
       if (cfg.preselectedAttackerTech.shotType === 'long') pendingClash.ignoreDistanceMalus = true;
@@ -6084,15 +6112,20 @@ function startClash(cfg, fromNetwork = false) {
 
   const usrOwned = getOwnedCard ? getOwnedCard(usrUnit.uid) : null;
   const cpuOwned = getOwnedCard ? getOwnedCard(cpuUnit.uid) : null;
+  const usrExtraTechId = usrUnit.extraTech ? usrUnit.extraTech.id : (usrOwned ? usrOwned.extraTechId : null);
+  const usrExtraTechId2 = usrUnit.extraTech2 ? usrUnit.extraTech2.id : (usrOwned ? usrOwned.extraTechId2 : null);
+  const cpuExtraTechId = cpuUnit.extraTech ? cpuUnit.extraTech.id : (cpuOwned ? cpuOwned.extraTechId : null);
+  const cpuExtraTechId2 = cpuUnit.extraTech2 ? cpuUnit.extraTech2.id : (cpuOwned ? cpuOwned.extraTechId2 : null);
+
   const usrCardPayload = usrOwned
-    ? { ...usrOwned, inabikariBoostId: usrOwned.inabikariBoostId || usrUnit.inabikariBoostId || null, ownedPassiveId: usrOwned.ownedPassiveId || usrUnit.ownedPassiveId || null, frameId: usrUnit.frameId || usrOwned.frameId || null }
-    : (usrUnit.inabikariBoostId || usrUnit.ownedPassiveId || usrUnit.frameId
-      ? { uid: usrUnit.uid, charId: usrUnit.charId, inabikariBoostId: usrUnit.inabikariBoostId || null, ownedPassiveId: usrUnit.ownedPassiveId || null, frameId: usrUnit.frameId || null }
+    ? { ...usrOwned, extraTechId: usrExtraTechId || null, extraTechId2: usrExtraTechId2 || null, inabikariBoostId: usrOwned.inabikariBoostId || usrUnit.inabikariBoostId || null, ownedPassiveId: usrOwned.ownedPassiveId || usrUnit.ownedPassiveId || null, frameId: usrUnit.frameId || usrOwned.frameId || null }
+    : (usrUnit.inabikariBoostId || usrUnit.ownedPassiveId || usrUnit.frameId || usrExtraTechId || usrExtraTechId2
+      ? { uid: usrUnit.uid, charId: usrUnit.charId, extraTechId: usrExtraTechId || null, extraTechId2: usrExtraTechId2 || null, inabikariBoostId: usrUnit.inabikariBoostId || null, ownedPassiveId: usrUnit.ownedPassiveId || null, frameId: usrUnit.frameId || null }
       : getChar(usrUnit.charId));
   const cpuCardPayload = cpuOwned
-    ? { ...cpuOwned, inabikariBoostId: cpuOwned.inabikariBoostId || cpuUnit.inabikariBoostId || null, ownedPassiveId: cpuOwned.ownedPassiveId || usrUnit.ownedPassiveId || null, frameId: cpuUnit.frameId || cpuOwned.frameId || null }
-    : (cpuUnit.inabikariBoostId || cpuUnit.ownedPassiveId || cpuUnit.frameId
-      ? { uid: cpuUnit.uid, charId: cpuUnit.charId, inabikariBoostId: cpuUnit.inabikariBoostId || null, ownedPassiveId: cpuUnit.ownedPassiveId || null, frameId: cpuUnit.frameId || null }
+    ? { ...cpuOwned, extraTechId: cpuExtraTechId || null, extraTechId2: cpuExtraTechId2 || null, inabikariBoostId: cpuOwned.inabikariBoostId || cpuUnit.inabikariBoostId || null, ownedPassiveId: cpuOwned.ownedPassiveId || cpuUnit.ownedPassiveId || null, frameId: cpuUnit.frameId || cpuOwned.frameId || null }
+    : (cpuUnit.inabikariBoostId || cpuUnit.ownedPassiveId || cpuUnit.frameId || cpuExtraTechId || cpuExtraTechId2
+      ? { uid: cpuUnit.uid, charId: cpuUnit.charId, extraTechId: cpuExtraTechId || null, extraTechId2: cpuExtraTechId2 || null, inabikariBoostId: cpuUnit.inabikariBoostId || null, ownedPassiveId: cpuUnit.ownedPassiveId || null, frameId: cpuUnit.frameId || null }
       : getChar(cpuUnit.charId));
   document.getElementById('clashUsrCard').innerHTML = buildCardHTML(usrCardPayload);
   document.getElementById('clashCpuCard').innerHTML = buildCardHTML(cpuCardPayload);
@@ -6812,6 +6845,8 @@ function getRepeatableChallengeReward(mode, index, baseCoins, baseTickets) {
     tickets = baseTickets || 0;
   } else if (mode === 'teamzero') {
     return { coins: (userData && userData.teamZeroChallengeCleared) ? 450 : 850, tickets: (userData && userData.teamZeroChallengeCleared) ? 2 : 16 };
+  } else if (mode === 'distorted') {
+    return { coins: (userData && userData.distortedRealityCleared) ? 380 : 900, tickets: (userData && userData.distortedRealityCleared) ? 1 : 10 };
   }
   return { coins, tickets };
 }
@@ -6976,11 +7011,19 @@ function endMatchVictory(playerWon) {
       : ` · Grado ${starsVisual} (stelle già riscattate)`;
   }
 
-  if (matchState.mode === 'distorted' && playerWon && !userData.distortedRealityCleared) {
-    userData.distortedRealityCleared = true;
-    coins += 900;
-    tickets += 10;
-    ogreBonusText = ' + Bonus 1ª vittoria: +900 🪙 · +10 🎫 & Sblocco Speciali + Lamine d\'oro DD!';
+  if (matchState.mode === 'distorted' && playerWon) {
+    if (!userData.distortedRealityCleared) {
+      userData.distortedRealityCleared = true;
+      if (!starKey) {
+        coins = 900;
+        tickets = 10;
+      }
+      ogreBonusText = ' + Bonus 1ª vittoria: Sblocco Speciali + Lamine d\'oro DD!';
+    } else if (!starKey) {
+      coins = 380;
+      tickets = 1;
+      ogreBonusText = ' (Rigioca Haku-en)';
+    }
   }
   if (matchState.mode === 'teamzero' && playerWon) {
     if (!userData.teamZeroChallengeCleared) {
@@ -7114,11 +7157,19 @@ function endMatchByTurnLimit() {
       : ` · Grado ${starsVisual} (stelle già riscattate)`;
   }
 
-  if (matchState.mode === 'distorted' && playerWon && !userData.distortedRealityCleared) {
-    userData.distortedRealityCleared = true;
-    coins += 900;
-    tickets += 10;
-    extraBonusText = ' + Bonus 1ª vittoria: +900 🪙 · +10 🎫 & Sblocco Speciali + Lamine d\'oro DD!';
+  if (matchState.mode === 'distorted' && playerWon) {
+    if (!userData.distortedRealityCleared) {
+      userData.distortedRealityCleared = true;
+      if (!starKey) {
+        coins = 900;
+        tickets = 10;
+      }
+      extraBonusText = ' + Bonus 1ª vittoria: Sblocco Speciali + Lamine d\'oro DD!';
+    } else if (!starKey) {
+      coins = 380;
+      tickets = 1;
+      extraBonusText = ' (Rigioca Haku-en)';
+    }
   }
   if (matchState.mode === 'teamzero' && playerWon) {
     if (!userData.teamZeroChallengeCleared) {
@@ -7926,7 +7977,7 @@ if (mode === 'cup') {
     firstWinBonusTxt = '1ª vittoria: +1.000 🪙 · +16 🎫 · ⚡ Lancia micidiale · Negozio Ogre';
   } else if (mode === 'distorted') {
     title = "🌀 Haku-en (Realtà distorta)"; baseCoins = 900; baseTickets = 10;
-    firstWinBonusTxt = '1ª vittoria: +900 🪙 · +10 🎫 + Sblocco Speciali & Lamine d\'oro DD';
+    firstWinBonusTxt = '1ª vittoria: +900 🪙 · +10 🎫 + Sblocco Speciali & Lamine d\'oro DD · Rigioca: +380 🪙 · +1 🎫';
   } else if (mode === 'teamzero') {
     title = "⚖️ Luce e Ombra: Team Zero"; baseCoins = 850; baseTickets = 16;
     firstWinBonusTxt = '1ª vittoria: +850 🪙 · +16 🎫 · 🛡️ Occhio del Regista · Rigioca: +450 🪙 · +2 🎫';
