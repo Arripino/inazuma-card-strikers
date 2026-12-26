@@ -5166,9 +5166,33 @@ function executeMatchSubstitution() {
     return;
   }
 
+  const benchIsPorOnly = benchUnit.roles && benchUnit.roles.includes('POR') && benchUnit.roles.length === 1;
+  let destR = fieldUnit.r;
+  let destC = fieldUnit.c;
+  if (isGkTile(destR, destC) && !benchUnit.roles.includes('POR')) {
+    destR = benchUnit.side === 'usr' ? 6 : 1;
+    destC = 1;
+  } else if (!isGkTile(destR, destC) && benchIsPorOnly) {
+    destR = benchUnit.side === 'usr' ? 7 : 0;
+    destC = 1;
+  }
+  const inheritedInitR = (typeof fieldUnit.initR === 'number') ? fieldUnit.initR : destR;
+  const inheritedInitC = (typeof fieldUnit.initC === 'number') ? fieldUnit.initC : destC;
+  let safeInitR = inheritedInitR;
+  let safeInitC = inheritedInitC;
+  if (isGkTile(safeInitR, safeInitC) && !benchUnit.roles.includes('POR')) {
+    safeInitR = benchUnit.side === 'usr' ? 6 : 1;
+    safeInitC = 1;
+  } else if (!isGkTile(safeInitR, safeInitC) && benchIsPorOnly) {
+    safeInitR = benchUnit.side === 'usr' ? 7 : 0;
+    safeInitC = 1;
+  }
+
   benchUnit.onBench = false;
-  benchUnit.r = fieldUnit.r;
-  benchUnit.c = fieldUnit.c;
+  benchUnit.r = destR;
+  benchUnit.c = destC;
+  benchUnit.initR = safeInitR;
+  benchUnit.initC = safeInitC;
   benchUnit.hasBall = fieldUnit.hasBall;
   benchUnit.koTurns = 0;
 
@@ -5373,7 +5397,17 @@ function renderMatchPitch() {
       if (mv) cls += mv.isClash ? ' valid-clash' : ' valid-move';
       if (ps) cls += ' valid-pass';
 
-      const tileUnits = matchState.units.filter(u => !u.onBench && u.r === r && u.c === c);
+      const tileUnits = matchState.units.filter(u => {
+        if (u.onBench) return false;
+        const isGkTilePos = (r === 0 && c === 1) || (r === 7 && c === 1);
+        const isGkUnit = u.roles && u.roles.includes('POR');
+        if (isGkTilePos && !isGkUnit) {
+          u.r = u.side === 'usr' ? 6 : 1;
+          u.c = 1;
+          return false;
+        }
+        return u.r === r && u.c === c;
+      });
       tileUnits.sort((a, b) => a.koTurns - b.koTurns);
 
       let tokenHTML = '';
@@ -6673,13 +6707,23 @@ function handleGoalScored(scoringSide, scorerName) {
   let uIdx = 0, cIdx = 0;
 
   matchState.units.forEach(u => {
-    if (u.onBench) return;
     u.hasBall = false;
     u.gkHoldTurns = 0;
     u.koTurns = 0;
+    if (u.onBench) {
+      u.r = -1;
+      u.c = -1;
+      return;
+    }
+    const isGkUnit = u.roles && u.roles.includes('POR') && u.roles.length === 1;
     if (typeof u.initR === 'number' && typeof u.initC === 'number') {
-      u.r = u.initR;
-      u.c = u.initC;
+      if (!isGkUnit && isGkTile(u.initR, u.initC)) {
+        u.r = u.side === 'usr' ? 6 : 1;
+        u.c = 1;
+      } else {
+        u.r = u.initR;
+        u.c = u.initC;
+      }
     } else if (u.side === 'usr') {
       const p = usrCoords[uIdx++] || {r:5,c:1};
       u.r = p.r; u.c = p.c;
@@ -6981,6 +7025,8 @@ function endMatchVictory(playerWon) {
   }
   userData.coins += coins;
   userData.tickets += tickets;
+  const finalScoreUsr = matchState.scoreUsr;
+  const finalScoreCpu = matchState.scoreCpu;
   userData.savedMatch = null;
   saveUserData();
 
@@ -6995,7 +7041,7 @@ function endMatchVictory(playerWon) {
         ${playerWon ? 'VITTORIA!' : 'SCONFITTA!'}
       </h2>
       <p style="font-size:0.92rem; color:#e2e8f0; margin-bottom:12px;">
-        Risultato Finale: <strong>TU ${matchState.scoreUsr} - ${matchState.scoreCpu} AVV</strong>
+        Risultato Finale: <strong>TU ${finalScoreUsr} - ${finalScoreCpu} AVV</strong>
       </p>
       <div class="pill" style="justify-content:center; margin-bottom:14px; font-size:0.95rem;">
         Ricompense: +${coins} 🪙 · +${tickets} 🎫${ogreBonusText}${starSummaryText}
