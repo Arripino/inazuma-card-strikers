@@ -402,6 +402,22 @@
         </div>
       </div>
 
+      <div class="panel" style="border-color:rgba(248,250,252,0.55); background:linear-gradient(135deg, rgba(15,23,42,0.98), rgba(71,85,105,0.45));">
+        <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('teamzero')">
+          <span>⚖️ Luce e Ombra: Team Zero</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="teamzeroStatusPill" class="pill" style="color:#f8fafc;">Da completare</span>
+            <span id="teamzeroAccArrow" style="font-size:0.9rem; color:#94a3b8;">▼ Apri</span>
+          </div>
+        </div>
+        <div id="teamzeroAccordionBody" class="hidden" style="margin-top:12px;">
+          <p style="font-size:0.81rem; color:#cbd5e1; margin-bottom:10px;">
+            Sfida il <strong>Team Zero</strong>! <strong>1ª vittoria:</strong> +850 🪙, +16 🎫 e passiva <strong>Occhio del Regista</strong> · <strong>Vittorie successive:</strong> +450 🪙 e +2 🎫.
+          </p>
+          <div id="teamzeroChallengeBox"></div>
+        </div>
+      </div>
+
       <div class="panel" style="border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg, rgba(14,116,144,0.18), rgba(15,23,42,0.95));">
         <div class="section-title" style="cursor:pointer; margin-bottom:0;" onclick="toggleArenaModeAccordion('elemental')">
           <span>🌪️⛰️🔥🌳 Sfide Elementali (4 Partite in Ordine · Svantaggio Elementale)</span>
@@ -610,7 +626,7 @@
       <div class="filter-bar">
         <button class="filter-btn active" id="bannerTab0" onclick="selectBanner(0)">⚡ Pool Iniziale (38 Carte)</button>
         <button class="filter-btn" id="bannerTab1" onclick="selectBanner(1)">🔥 Sfida dei Campioni (24 Carte)</button>
-        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (30 Carte)</button>
+        <button class="filter-btn" id="bannerTab2" onclick="selectBanner(2)">🌟 GO & Ares: Nuove Stelle (33 Carte)</button>
       </div>
 
       <div id="bannerDisplay" style="background:linear-gradient(135deg, #1e1b4b, #0f172a); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
@@ -1136,7 +1152,7 @@ const CHARACTERS = [
   // --- BANNER 2: GO & ARES: NUOVE STELLE (28 Carte nel gacha + 2 Speciali SR in Negozio) ---
   // R -> stats alte (<=4) ed elevate (<=5)
   { id:'g04', banner:2, name:'Sol Daystar', roles:['CEN','ATT'], elem:'Fuoco', realRarity:'R', pt:55, tiro:4, atk:4, def:3, hair:'#fef08a', kit:'#7c2d12', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Raggio accecante', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
-  { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:55, tiro:5, atk:4, def:2, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Uragano Bianco', phase:'Tiro', bonus:3, pt:30} },
+  { id:'g05', banner:2, name:'Bailong', roles:['ATT'], elem:'Vento', realRarity:'R', pt:50, tiro:5, atk:4, def:2, hair:'#e2e8f0', kit:'#1e293b', trim:'#38bdf8', acc:'spiky', passive:'', tech:{name:'Uragano Bianco', phase:'Tiro', bonus:3, pt:30} },
   // C -> misto basse (<=2) e medie (<=3)
   { id:'g06', banner:2, name:'Jean-Pierre Lapin', roles:['DIF'], elem:'Montagna', realRarity:'C', pt:45, tiro:0, atk:2, def:3, hair:'#475569', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Balzo Boom', phase:'Difesa', canBlock:true, bonus:2, pt:25, combo:{ count:1, roles:['DIF','CEN'], sameSideOnly:true }} },
   { id:'g07', banner:2, name:'Ryoma Nishiki', roles:['CEN','ATT'], elem:'Montagna', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Difesa acrobatica', phase:'Dribbling', bonus:2, pt:20} },
@@ -1178,6 +1194,9 @@ const CHARACTERS = [
   { id:'b43', banner:1, name:'Mac Robingo', roles:['ATT'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:55, tiro:5, atk:4, def:1, hair:'#dc2626', kit:'#991b1b', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Colpo di samba', phase:'Tiro', shotType:'long', bonus:3, pt:35} },
   { id:'g33', banner:2, name:'Acker Reese', roles:['DIF'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:1, atk:4, def:6, hair:'#38bdf8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rete difensiva', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   { id:'g34', banner:2, name:'Njord Snio', roles:['ATT','CEN'], elem:'Vento', rarity:'R', realRarity:'R', pt:50, tiro:4, atk:3, def:1, hair:'#bae6fd', kit:'#1e3a8a', trim:'#38bdf8', acc:'none', passive:'', tech:{name:'Leopardo delle Nevi', phase:'Tiro', shotType:'chain', bonus:2, pt:25} },
+  { id:'g35', banner:2, name:'Albion Lumina', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:0, def:0, hair:'#e2e8f0', kit:'#1e293b', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Morso del serpente', phase:'Parata', bonus:3, pt:30} },
+  { id:'g36', banner:2, name:'Dwight Whittaker', roles:['DIF'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, tiro:1, atk:2, def:5, hair:'#475569', kit:'#1e293b', trim:'#f8fafc', acc:'none', passive:'', customTechSlots:2, tech:null },
+  { id:'g37', banner:2, name:'Tynan Crowe', roles:['CEN'], elem:'Albero', rarity:'R', realRarity:'R', pt:50, tiro:3, atk:3, def:3, hair:'#1e293b', kit:'#0f172a', trim:'#f8fafc', acc:'none', passive:'', customTechSlots:2, tech:null },
 ];
 
 const SPECIAL_CHARS_DATA = {
@@ -1280,7 +1299,10 @@ const SHOP_TECHNIQUES = [
   { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200 },
   { id:'t_lamine_oro_dd', name:"Lamine d'oro DD", phase:'Tiro', bonus:4, pt:25, price:1500, category:'GDR', allowedCharIds:['gdr_aoi','g01'], combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['gdr_aoi','g01'] } },
   { id:'t_muro_fango', name:'Muro di Fango', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450, category:'GDR', hiddenFromShop:true },
-  { id:'t_spinta_rocciosa', name:'Spinta Rocciosa', phase:'Dribbling', bonus:2, pt:20, price:400, category:'GDR', hiddenFromShop:true }
+  { id:'t_spinta_rocciosa', name:'Spinta Rocciosa', phase:'Dribbling', bonus:2, pt:20, price:400, category:'GDR', hiddenFromShop:true },
+  { id:'t_muraglia_atlantide', name:'Muraglia di Atlantide', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450, hiddenFromShop:true },
+  { id:'t_mina_terrestre', name:'Mina terrestre', phase:'Dribbling', bonus:2, pt:20, price:400, hiddenFromShop:true },
+  { id:'t_tiro_fantasma_tz', name:'Tiro fantasma', phase:'Tiro', bonus:2, pt:20, price:400, hiddenFromShop:true }
 ];
 
 const SHOP_INABIKARI_BOOSTS = [
@@ -2375,6 +2397,7 @@ function handleLogin() {
     if (typeof userData.elementalUnlocked !== 'number') userData.elementalUnlocked = 0;
     if (typeof userData.ogreChallengeCleared !== 'boolean') userData.ogreChallengeCleared = false;
     if (typeof userData.distortedRealityCleared !== 'boolean') userData.distortedRealityCleared = false;
+    if (typeof userData.teamZeroChallengeCleared !== 'boolean') userData.teamZeroChallengeCleared = false;
     if (!userData.starRecords || typeof userData.starRecords !== 'object') userData.starRecords = {};
     if (!userData.missionStats || typeof userData.missionStats !== 'object') {
       userData.missionStats = { goalsAtt:0, goalsCen:0, blocksDif:0, blocksCen:0, savesPor:0, chainShots:0, longShots:0, wins30:0, passes:0, wins:0 };
@@ -3325,7 +3348,7 @@ function showInitialPackModal(cards) {
 }
 
 
-const arenaOpenModes = { cup: false, boss: false, ogre: false, distorted: false, elemental: false };
+const arenaOpenModes = { cup: false, boss: false, ogre: false, distorted: false, teamzero: false, elemental: false };
 
 function toggleArenaModeAccordion(modeKey) {
   AudioEngine.sfxClick();
@@ -3454,6 +3477,29 @@ function renderArenaLobby() {
           </div>
         </div>
         <button class="btn-primary" onclick="startMatch('distorted', 0)">${distDone ? 'Rigioca' : 'Sfida Haku-en'}</button>
+      </div>
+    `;
+  }
+  const tzPill = document.getElementById('teamzeroStatusPill');
+  const tzBox = document.getElementById('teamzeroChallengeBox');
+  const tzDone = !!(userData && userData.teamZeroChallengeCleared);
+  if (tzPill) {
+    tzPill.textContent = tzDone ? '✅ Completata' : 'Da completare';
+    tzPill.style.color = tzDone ? '#4ade80' : '#f8fafc';
+  }
+  if (tzBox) {
+    tzBox.innerHTML = `
+      <div ` + bindChallengePress('teamzero', 0) + ` style="background:#0f172a; border:1px solid rgba(248,250,252,0.35); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:900; font-size:0.95rem; color:#f8fafc;">⚖️ Luce e Ombra: Team Zero ${tzDone ? '✅' : ''} <span style="color:#fbbf24; font-size:0.82rem;">${getChallengeStarsDisplay('teamzero', 0)}</span></div>
+          <div style="font-size:0.76rem; color:#cbd5e1; margin-top:2px;">
+            Rosa: Albion Lumina, Dwight Whittaker, Tynan Crowe, Tezcat, Bailong
+          </div>
+          <div style="font-size:0.75rem; color:#fbbf24; margin-top:3px;">
+            1ª vittoria: +850 🪙 · +16 🎫 · 🛡️ Occhio del Regista · Rigioca: +450 🪙 · +2 🎫
+          </div>
+        </div>
+        <button class="btn-primary" onclick="startMatch('teamzero', 0)">${tzDone ? 'Rigioca' : 'Sfida Team Zero'}</button>
       </div>
     `;
   }
@@ -4899,6 +4945,8 @@ if (mode === 'cup') {
     title = "👹 Ogre all'attacco"; rewardCoins = 1000; rewardTickets = 16; oppIds = ['o01','o02','o03','o04','o05']; aiLevel = 3;
   } else if (mode === 'distorted') {
     title = "🌀 Realtà distorta: Haku-en"; rewardCoins = 900; rewardTickets = 10; oppIds = ['gdr_taro','g02','gdr_toma','gdr_aoi','g01']; aiLevel = 3;
+  } else if (mode === 'teamzero') {
+    title = "⚖️ Luce e Ombra: Team Zero"; rewardCoins = (userData && userData.teamZeroChallengeCleared) ? 450 : 850; rewardTickets = (userData && userData.teamZeroChallengeCleared) ? 2 : 16; oppIds = ['g35','g36','g37','g10','g05']; aiLevel = 3;
   } else if (mode === 'elemental') {
     const ec = ELEMENTAL_CHALLENGES[index];
     title = ec.name; rewardCoins = ec.rewardCoins; rewardTickets = ec.rewardTickets; oppIds = ec.ids; aiLevel = 2;
@@ -4926,15 +4974,17 @@ if (mode === 'cup') {
     { r:2, c:2 },
     { r:3, c:1 }
   ];
-  const activeFormationTeam = (mode === 'boss') ? BOSS_TEAMS[index] : ((mode === 'cup') ? CUP_TEAMS[index] : null);
+  const activeFormationTeam = (mode === 'boss') ? BOSS_TEAMS[index] : ((mode === 'cup') ? CUP_TEAMS[index] : (mode === 'teamzero' ? { formation: '1-1-2' } : null));
   const bossPosDefs = activeFormationTeam ? defaultFormationPositions(activeFormationTeam.formation || '1-2-1') : null;
   oppIds.forEach((cid, idx) => {
     const c = getChar(cid);
     const coord = bossPosDefs
       ? { r: 7 - bossPosDefs[idx].r, c: bossPosDefs[idx].c }
       : oppCoords[idx];
-    const tempPassive = (mode === 'ogre' && c.matchPassiveId) ? c.matchPassiveId : null;
-    const basePt = c.pt + (tempPassive === 'p08' ? 10 : 0);
+    const tzPassives = { g35:'p08', g36:'p05', g37:'p04', g10:'p10', g05:'p10' };
+    const tempPassive = (mode === 'ogre' && c.matchPassiveId) ? c.matchPassiveId : ((mode === 'teamzero' && tzPassives[cid]) ? tzPassives[cid] : null);
+    const tempInabikari = (mode === 'teamzero' && (cid === 'g10' || cid === 'g05')) ? 'ib_pt' : null;
+    const basePt = c.pt + (tempPassive === 'p08' ? 10 : 0) + (tempInabikari === 'ib_pt' ? 15 : 0);
     units.push({
       uid: 'opp_' + idx,
       side: 'cpu',
@@ -4949,9 +4999,11 @@ if (mode === 'cup') {
       atk: c.atk,
       def: c.def,
       tech: c.tech,
-      extraTech: (mode === 'distorted' && (cid === 'g01' || cid === 'gdr_aoi')) ? getShopTech('t_lamine_oro_dd') : (mode === 'distorted' && cid === 'g02' ? getShopTech('t_muro_fango') : (mode === 'distorted' && cid === 'gdr_toma' ? getShopTech('t_spinta_rocciosa') : null)),
+      extraTech: (mode === 'distorted' && (cid === 'g01' || cid === 'gdr_aoi')) ? getShopTech('t_lamine_oro_dd') : (mode === 'distorted' && cid === 'g02' ? getShopTech('t_muro_fango') : (mode === 'distorted' && cid === 'gdr_toma' ? getShopTech('t_spinta_rocciosa') : (mode === 'teamzero' && cid === 'g36' ? getShopTech('t_muraglia_atlantide') : (mode === 'teamzero' && cid === 'g37' ? getShopTech('t_mina_terrestre') : null)))),
+      extraTech2: (mode === 'teamzero' && cid === 'g37') ? getShopTech('t_tiro_fantasma_tz') : null,
       ownedPassiveId: tempPassive,
-      frameId: (mode === 'boss' || mode === 'ogre') ? 'frame-crimson' : null,
+      inabikariBoostId: tempInabikari,
+      frameId: (mode === 'boss' || mode === 'ogre') ? 'frame-crimson' : (mode === 'teamzero' ? 'frame-shadow' : null),
       r: coord.r,
       c: coord.c,
       initR: coord.r,
@@ -6674,6 +6726,8 @@ function getRepeatableChallengeReward(mode, index, baseCoins, baseTickets) {
     tickets = (index >= 1) ? (baseTickets || 0) : 0; // dalla 2ª partita (index 1) in poi
   } else if (mode === 'elemental') {
     tickets = baseTickets || 0;
+  } else if (mode === 'teamzero') {
+    return { coins: (userData && userData.teamZeroChallengeCleared) ? 450 : 850, tickets: (userData && userData.teamZeroChallengeCleared) ? 2 : 16 };
   }
   return { coins, tickets };
 }
@@ -6844,6 +6898,20 @@ function endMatchVictory(playerWon) {
     tickets += 10;
     ogreBonusText = ' + Bonus 1ª vittoria: +900 🪙 · +10 🎫 & Sblocco Speciali + Lamine d\'oro DD!';
   }
+  if (matchState.mode === 'teamzero' && playerWon) {
+    if (!userData.teamZeroChallengeCleared) {
+      userData.teamZeroChallengeCleared = true;
+      if (!Array.isArray(userData.ownedPassives)) userData.ownedPassives = [];
+      userData.ownedPassives.push('p10');
+      coins = 850;
+      tickets = 16;
+      ogreBonusText = ' + 🛡️ Occhio del Regista (inventario) (1ª vittoria Team Zero!)';
+    } else if (!starKey) {
+      coins = 450;
+      tickets = 2;
+      ogreBonusText = ' (Completamento successivo Team Zero)';
+    }
+  }
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
       userData.ogreChallengeCleared = true;
@@ -6939,6 +7007,20 @@ function endMatchByTurnLimit() {
     coins += 900;
     tickets += 10;
     extraBonusText = ' + Bonus 1ª vittoria: +900 🪙 · +10 🎫 & Sblocco Speciali + Lamine d\'oro DD!';
+  }
+  if (matchState.mode === 'teamzero' && playerWon) {
+    if (!userData.teamZeroChallengeCleared) {
+      userData.teamZeroChallengeCleared = true;
+      if (!Array.isArray(userData.ownedPassives)) userData.ownedPassives = [];
+      userData.ownedPassives.push('p10');
+      coins = 850;
+      tickets = 16;
+      extraBonusText = ' + 🛡️ Occhio del Regista (inventario) (1ª vittoria Team Zero!)';
+    } else if (!starKey) {
+      coins = 450;
+      tickets = 2;
+      extraBonusText = ' (Completamento successivo Team Zero)';
+    }
   }
   if (matchState.mode === 'ogre' && playerWon) {
     if (!userData.ogreChallengeCleared) {
@@ -7177,7 +7259,10 @@ const TECH_VIDEOS = {
   'Taglio roteante': { src: './taglio-roteante.mp4', charId: 'c04' },
   'Tuono del vulcano': { src: './tuono-del-vulcano.mp4', charId: 'b36' },
   'Colpo supremo': { src: './colpo-supremo.mp4', charId: 'b03' },
-  'Barriera Gigante': { src: './barriera-gigante.mp4', charId: 'c38' }
+  'Barriera Gigante': { src: './barriera-gigante.mp4', charId: 'c38' },
+  'Morso del serpente': { src: './morso-del-serpente.mp4', charId: 'g35' },
+  'Uragano Bianco': { src: './uragano-bianco.mp4', charId: 'g05' },
+  'Cenere Nera': { src: './cenere-nera.mp4', charId: 'g10' }
 };
 
 let pendingVideoDoneCallback = null;
@@ -7724,6 +7809,9 @@ if (mode === 'cup') {
   } else if (mode === 'distorted') {
     title = "🌀 Haku-en (Realtà distorta)"; baseCoins = 900; baseTickets = 10;
     firstWinBonusTxt = '1ª vittoria: +900 🪙 · +10 🎫 + Sblocco Speciali & Lamine d\'oro DD';
+  } else if (mode === 'teamzero') {
+    title = "⚖️ Luce e Ombra: Team Zero"; baseCoins = 850; baseTickets = 16;
+    firstWinBonusTxt = '1ª vittoria: +850 🪙 · +16 🎫 · 🛡️ Occhio del Regista · Rigioca: +450 🪙 · +2 🎫';
   } else if (mode === 'elemental') {
     const ec = ELEMENTAL_CHALLENGES[index]; if (!ec) return;
     title = ec.name; baseCoins = ec.rewardCoins; baseTickets = ec.rewardTickets;
