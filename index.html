@@ -6631,7 +6631,12 @@ function finishClashModal() {
         shotPowerPenalty: pc.shotPowerPenalty || 0,
         lockedShotPower: remainingPower,
         lockedShotBreakdown: breakdownTxt,
-        _playedVideos: [...(pc._playedVideos || [])]
+        _playedVideos: [
+          ...(pc._playedVideos || []),
+          ...(pc.attacker && pc.attacker.tech ? [`${pc.attacker.tech.name}:${pc.attacker.charId}`] : []),
+          ...(pc.attacker && pc.attacker.extraTech ? [`${pc.attacker.extraTech.name}:${pc.attacker.charId}`] : []),
+          ...(pc.attacker && pc.attacker.extraTech2 ? [`${pc.attacker.extraTech2.name}:${pc.attacker.charId}`] : [])
+        ]
       };
       if (matchState && matchState.mode === 'online') {
         sendOnlineMsg({ type: 'ONLINE_START_CLASH', cfg: nextShotCfg });
@@ -7398,7 +7403,8 @@ function playTechniqueVideoIfAny(tech, onDone, unit = null) {
         : (pendingClash ? (pendingClash._playedVideos || (pendingClash._playedVideos = [])) : null))
     : null;
   if (playedList) {
-    if (playedList.includes(vidKey)) {
+    const alreadyPlayedByName = playedList.some(k => k === vidKey || k.startsWith(`${tech.name}:`));
+    if (alreadyPlayedByName) {
       if (typeof onDone === 'function') onDone();
       return;
     }
