@@ -1071,13 +1071,13 @@ const CHARACTERS = [
   // Mark Evans -> Raro (R), stats alte/elevate (max 4-5)
   { id:'c01', banner:0, name:'Mark Evans', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:50, par:4, tiro:0, atk:2, def:4, hair:'#451a03', kit:'#f59e0b', trim:'#1d4ed8', acc:'bandana', passive:'', tech:{name:'Mano di Luce', phase:'Parata', bonus:2, pt:20} },
   // Jude Sharp -> SR, stats pro (max 6)
-  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:3, atk:6, def:4, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore N°2', phase:'Tiro', bonus:4, pt:25, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
+  { id:'c02', banner:0, name:'Jude Sharp', roles:['CEN'], elem:'Vento', rarity:'SR', realRarity:'SR', pt:60, tiro:3, atk:6, def:4, hair:'#78350f', kit:'#1d4ed8', trim:'#facc15', acc:'goggles', passive:'', tech:{name:'Pinguino Imperatore N°2', phase:'Tiro', bonus:3, pt:20, combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true }} },
   // Sostituto di Basile Hardy nel Pool Iniziale -> personaggio 1ª Serie Comune (Max Carson - Raimon 1ª Serie)
   { id:'c03', banner:0, name:'Max Carson', roles:['CEN','ATT'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:2, atk:2, def:1, hair:'#ca8a04', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro Incrociato', phase:'Tiro', bonus:1, pt:15} },
   // Malcolm Night -> Raro (R), stats alte/elevate (max 4-5)
   { id:'c04', banner:0, name:'Malcolm Night', roles:['DIF'], elem:'Fuoco', rarity:'R', realRarity:'R', pt:50, tiro:1, atk:3, def:4, hair:'#1e293b', kit:'#7f1d1d', trim:'#f8fafc', acc:'none', passive:'', tech:{name:'Taglio roteante', phase:'Difesa', canBlock:true, bonus:2, pt:25} },
   // Comuni (C) -> misto basse (<=2) e medie (<=3)
-  { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Calcio Gemello', phase:'Tiro', bonus:3, pt:20, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true }} },
+  { id:'c05', banner:0, name:'David Samford', roles:['ATT'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#0d9488', kit:'#115e59', trim:'#facc15', acc:'none', passive:'', tech:{name:'Calcio Gemello', phase:'Tiro', bonus:2, pt:15, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true }} },
   { id:'c06', banner:0, name:'Nathan Swift', roles:['DIF'], elem:'Vento', rarity:'C', realRarity:'C', pt:45, tiro:1, atk:3, def:2, hair:'#1d4ed8', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Scatto Repentino', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c07', banner:0, name:'Erik Eagle', roles:['CEN'], elem:'Albero', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:3, def:1, hair:'#713f12', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Tiro roteante', phase:'Tiro', bonus:1, pt:10} },
   { id:'c08', banner:2, name:'Victor Blade', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, tiro:3, atk:2, def:1, hair:'#1e1b4b', kit:'#1d4ed8', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Stoccata Micidiale', phase:'Tiro', bonus:1, pt:15} },
@@ -1232,9 +1232,9 @@ const SHOP_SPECIAL_CHARS = [
 ];
 
 const SHOP_TECHNIQUES = [
-  { id:'t01', name:'Tiro Rapido', phase:'Tiro', bonus:1, pt:10, price:200 },
-  { id:'t02', name:'Calcio Scintilla', phase:'Tiro', shotType:'chain', bonus:1, pt:15, price:230 },
-  { id:'t03', name:'Tiro Teso', phase:'Tiro', shotType:'long', bonus:1, pt:15, price:250 },
+  { id:'t01', name:'Tiro Ninja a Valanga', phase:'Tiro', bonus:1, pt:10, price:200 },
+  { id:'t02', name:'Colpo a Spirale', phase:'Tiro', shotType:'chain', bonus:1, pt:15, price:230 },
+  { id:'t03', name:'Saetta Spiovente', phase:'Tiro', shotType:'long', bonus:1, pt:15, price:250 },
   { id:'t04', name:'Finta Foglia', phase:'Dribbling', bonus:1, pt:10, price:200 },
   { id:'t05', name:'Passo Gelido', phase:'Dribbling', bonus:1, pt:10, price:200 },
   { id:'t06', name:'Scatto Leggero', phase:'Dribbling', bonus:1, pt:10, price:200 },
@@ -1245,9 +1245,9 @@ const SHOP_TECHNIQUES = [
   { id:'t11', name:'Presa Sicura', phase:'Parata', bonus:1, pt:10, price:200 },
   { id:'t12', name:'Pugno d’Aria', phase:'Parata', bonus:1, pt:10, price:200 },
 
-  { id:'t13', name:'Tiro a Spirale', phase:'Tiro', bonus:2, pt:20, price:400 },
-  { id:'t14', name:'Bolide Cremisi', phase:'Tiro', shotType:'chain', bonus:2, pt:25, price:450 },
-  { id:'t15', name:'Lancia di Ghiaccio', phase:'Tiro', shotType:'long', bonus:2, pt:25, price:480 },
+  { id:'t13', name:'Freccia Saettante', phase:'Tiro', bonus:2, pt:20, price:400 },
+  { id:'t14', name:'Tornado Inverso', phase:'Tiro', shotType:'chain', bonus:2, pt:25, price:450 },
+  { id:'t15', name:'Ali di Fuoco', phase:'Tiro', shotType:'long', bonus:2, pt:15, price:480, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true } },
   { id:'t16', name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:20, price:400 },
   { id:'t17', name:'Vortice d’Aria', phase:'Dribbling', bonus:2, pt:20, price:400 },
   { id:'t18', name:'Passo Fantasma', phase:'Dribbling', bonus:2, pt:20, price:400 },
@@ -1258,9 +1258,9 @@ const SHOP_TECHNIQUES = [
   { id:'t23', name:'Pugno Esplosivo', phase:'Parata', bonus:2, pt:20, price:400 },
   { id:'t24', name:'Mano Doppio Impatto', phase:'Parata', bonus:2, pt:20, price:400 },
 
-  { id:'t25', name:'Tornado di Fuoco EX', phase:'Tiro', bonus:3, pt:30, price:600 },
-  { id:'t26', name:'Tormenta Glaciale EX', phase:'Tiro', shotType:'chain', bonus:3, pt:35, price:660 },
-  { id:'t27', name:'Colpo Supersonico', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:700 },
+  { id:'t25', name:'Il Tifone', phase:'Tiro', bonus:3, pt:30, price:600 },
+  { id:'t26', name:'Formazione V', phase:'Tiro', bonus:3, pt:20, price:660, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true } },
+  { id:'t27', name:'Drago Glaciale', phase:'Tiro', bonus:3, pt:20, price:700, combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true, preferRole:'ATT' } },
   { id:'t28', name:'Salto Temporale', phase:'Dribbling', bonus:3, pt:30, price:600 },
   { id:'t29', name:'Danza delle Fiamme', phase:'Dribbling', bonus:3, pt:30, price:600 },
   { id:'t30', name:'Scia Stellare', phase:'Dribbling', bonus:3, pt:30, price:600 },
@@ -1271,9 +1271,9 @@ const SHOP_TECHNIQUES = [
   { id:'t35', name:'Zanna di Bestia', phase:'Parata', bonus:3, pt:30, price:600 },
   { id:'t36', name:'Mano del Colosso EX', phase:'Parata', bonus:3, pt:30, price:600 },
 
-  { id:'t37', name:'Tempesta di Fuoco', phase:'Tiro', bonus:4, pt:40, price:800 },
-  { id:'t38', name:'Supernova', phase:'Tiro', shotType:'chain', bonus:4, pt:45, price:880 },
-  { id:'t39', name:'Pinguino Imperatore n°3', phase:'Tiro', shotType:'long', bonus:4, pt:45, price:940 },
+  { id:'t37', name:'Tormenta di Fuoco', phase:'Tiro', bonus:3, pt:30, price:800 },
+  { id:'t38', name:'Ariete Inazuma', phase:'Tiro', bonus:3, pt:20, price:880, allowedCharIds:['c02','b01','c01'], combo:{ count:2, roles:['ATT','CEN','POR'], sameSideOnly:true, requiredCharIds:['c02','b01','c01'] } },
+  { id:'t39', name:'Pinguino Imperatore n°3', phase:'Tiro', bonus:4, pt:25, price:940, allowedCharIds:['c02','c05','b06'], combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['c02','c05','b06'] } },
   { id:'t40', name:'Campo Minato', phase:'Dribbling', bonus:4, pt:40, price:800 },
   { id:'t41', name:'Teletrasporto Spaziale', phase:'Dribbling', bonus:4, pt:40, price:800 },
   { id:'t42', name:'Paesaggio Glaciale', phase:'Difesa', bonus:4, pt:40, price:800 },
@@ -1282,8 +1282,8 @@ const SHOP_TECHNIQUES = [
   { id:'t45', name:'Mano di Luce V2', phase:'Parata', bonus:4, pt:40, price:800 },
   { id:'t46', name:'Scudo di Forza Suprema', phase:'Parata', bonus:4, pt:40, price:800 },
 
-  { id:'t47', name:'Big Bang Stellare', phase:'Tiro', shotType:'chain', bonus:5, pt:55, price:1200 },
-  { id:'t48', name:'Jet Stream', phase:'Tiro', shotType:'long', bonus:5, pt:55, price:1280 },
+  { id:'t47', name:'Scarica Stellare', phase:'Tiro', bonus:5, pt:55, price:1200 },
+  { id:'t48', name:'Grande Caos', phase:'Tiro', bonus:5, pt:30, price:1280, allowedCharIds:['b03','b21','b20'], combo:{ count:2, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['b03','b21','b20'] } },
   { id:'t49', name:'Furia del Tuono', phase:'Dribbling', bonus:5, pt:50, price:1100 },
   { id:'t50', name:'Passo Dimensionale', phase:'Dribbling', bonus:5, pt:50, price:1100 },
   { id:'t51', name:'Tempesta d’Acciaio', phase:'Difesa', bonus:5, pt:50, price:1100 },
@@ -1291,8 +1291,8 @@ const SHOP_TECHNIQUES = [
   { id:'t53', name:'Mano Dimensionale', phase:'Parata', bonus:5, pt:50, price:1100 },
   { id:'t54', name:'Presa Divina', phase:'Parata', bonus:5, pt:50, price:1100 },
 
-  { id:'t55', name:'Ultima Risorsa Suprema', phase:'Tiro', shotType:'chain', bonus:6, pt:65, price:1520 },
-  { id:'t56', name:'Alba della Fenice', phase:'Tiro', shotType:'long', bonus:6, pt:65, price:1600 },
+  { id:'t55', name:'Ultima Risorsa', phase:'Tiro', bonus:6, pt:65, price:1520 },
+  { id:'t56', name:'Aurora', phase:'Tiro', bonus:5, pt:30, price:1600, allowedCharIds:['b02','b04','b03','g10'], combo:{ count:1, roles:['ATT','CEN','DIF'], sameSideOnly:true, requiredCharIds:['b02','b04','b03','g10'] } },
   { id:'t57', name:'Illusione Suprema', phase:'Dribbling', bonus:6, pt:60, price:1400 },
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:60, price:1400 },
   { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:65, price:1520 },
