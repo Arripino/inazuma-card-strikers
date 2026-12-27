@@ -1249,10 +1249,7 @@ const SHOP_TECHNIQUES = [
   { id:'t04', name:'Finta Foglia', phase:'Dribbling', bonus:1, pt:10, price:200 },
   { id:'t05', name:'Passo Gelido', phase:'Dribbling', bonus:1, pt:10, price:200 },
   { id:'t06', name:'Scatto Leggero', phase:'Dribbling', bonus:1, pt:10, price:200 },
-  { id:'t07', name:'Contrasto Solido', phase:'Difesa', bonus:1, pt:10, price:200 },
   { id:'t08', name:'Guardia di Pietra', phase:'Difesa', bonus:1, pt:10, price:200 },
-  { id:'t09', name:'Muro Base', phase:'Difesa', canBlock:true, bonus:1, pt:15, price:230 },
-  { id:'t10', name:'Scudo Basso', phase:'Difesa', canBlock:true, bonus:1, pt:15, price:230 },
   { id:'t11', name:'Presa Sicura', phase:'Parata', bonus:1, pt:10, price:200 },
   { id:'t12', name:'Pugno d’Aria', phase:'Parata', bonus:1, pt:10, price:200 },
 
@@ -1262,10 +1259,8 @@ const SHOP_TECHNIQUES = [
   { id:'t16', name:'Dribbling Illusorio', phase:'Dribbling', bonus:2, pt:20, price:400 },
   { id:'t17', name:'Vortice d’Aria', phase:'Dribbling', bonus:2, pt:20, price:400 },
   { id:'t18', name:'Passo Fantasma', phase:'Dribbling', bonus:2, pt:20, price:400 },
-  { id:'t19', name:'Scivolata Polare', phase:'Difesa', bonus:2, pt:20, price:400 },
   { id:'t20', name:'Taglio del Vento', phase:'Difesa', bonus:2, pt:20, price:400 },
-  { id:'t21', name:'Barriera di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450 },
-  { id:'t22', name:'Scudo d’Acciaio', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450 },
+  { id:'t21', name:'Muro di Roccia', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450 },
   { id:'t23', name:'Pugno Esplosivo', phase:'Parata', bonus:2, pt:20, price:400 },
   { id:'t24', name:'Mano Doppio Impatto', phase:'Parata', bonus:2, pt:20, price:400 },
 
@@ -2435,6 +2430,7 @@ function handleLogin() {
     saveUserData();
   }
   claimPersonalGiftIfEligible(currentEmail);
+  applyRemovedTechCompensationIfEligible();
   document.getElementById('loginOverlay').classList.add('hidden');
   AudioEngine.startBgm();
   refreshAllUI();
@@ -2556,6 +2552,43 @@ function confirmFriendshipRareSelection() {
   closeGenericModal();
   renderTeamAndCollection();
   alert(`🎁 "${giftName}" riscattato per ${normEmail}: hai scelto ${ch.name} [R]${dupNote} e ricevuto +${(bonusCoins || 0).toLocaleString('it-IT')} 🪙!`);
+}
+
+
+function applyRemovedTechCompensationIfEligible() {
+  if (!userData) return;
+  if (!userData.claimedMigrations) userData.claimedMigrations = [];
+  const migKey = 'removed_def_techs_refund_1500_v1';
+  if (userData.claimedMigrations.includes(migKey)) return;
+
+  const removedIds = ['t07', 't09', 't10', 't19', 't22'];
+  const ownedList = Array.isArray(userData.ownedTechs) ? userData.ownedTechs : [];
+  const hadInInv = ownedList.some(tid => removedIds.includes(tid));
+  const hadEquipped = Array.isArray(userData.collection) && userData.collection.some(oc =>
+    oc && (removedIds.includes(oc.extraTechId) || removedIds.includes(oc.extraTechId2))
+  );
+
+  if (!hadInInv && !hadEquipped) return;
+
+  userData.ownedTechs = ownedList.filter(tid => !removedIds.includes(tid));
+  if (Array.isArray(userData.collection)) {
+    userData.collection.forEach(oc => {
+      if (!oc) return;
+      if (removedIds.includes(oc.extraTechId)) oc.extraTechId = null;
+      if (removedIds.includes(oc.extraTechId2)) oc.extraTechId2 = null;
+    });
+  }
+
+  userData.coins = (userData.coins || 0) + 1500;
+  userData.claimedMigrations.push(migKey);
+  saveUserData();
+
+  setTimeout(() => {
+    alert(
+      '💌 Messaggio di scuse: alcune tecniche difensive (Scudo d’Acciaio, Scivolata Polare, Contrasto Solido, Muro Base e Scudo Basso) sono state rimosse dal negozio.\n\n' +
+      'Ti abbiamo rimborsato +1.500 Monete (🪙) sul saldo e liberato gli eventuali slot occupati sulle tue carte!'
+    );
+  }, 160);
 }
 
 function claimPersonalGiftIfEligible(email) {
