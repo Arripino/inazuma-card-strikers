@@ -1123,6 +1123,7 @@ const CHARACTERS = [
   { id:'c37', banner:0, name:'Burt Wolf "Sanguin"', roles:['ATT','CEN'], elem:'Montagna', rarity:'C', realRarity:'C', pt:35, tiro:2, atk:1, def:0, hair:'#451a03', kit:'#581c87', trim:'#facc15', acc:'none', passive:'', tech:{name:'Trucco magico', phase:'Dribbling', bonus:1, pt:10} },
   { id:'c26', banner:0, name:'Steve Grim', roles:['CEN'], elem:'Vento', rarity:'C', realRarity:'C', pt:40, tiro:1, atk:2, def:1, hair:'#1e293b', kit:'#1d4ed8', trim:'#facc15', acc:'none', passive:'', tech:{name:'Rovesciata Volante', phase:'Tiro', bonus:1, pt:10} },
   { id:'c38', banner:0, name:'Paul Siddon "Poseidon"', roles:['POR'], elem:'Montagna', rarity:'R', realRarity:'R', pt:55, par:4, tiro:0, atk:0, def:0, hair:'#38bdf8', kit:'#1e3a8a', trim:'#facc15', acc:'none', passive:'', tech:{name:'Barriera Gigante', phase:'Parata', bonus:3, pt:30} },
+  { id:'c39', banner:0, name:'Jonas Demetrius "Demeter"', roles:['ATT'], elem:'Fuoco', rarity:'C', realRarity:'C', pt:45, par:0, tiro:3, atk:3, def:0, hair:'#ef4444', kit:'#7f1d1d', trim:'#facc15', acc:'spiky', passive:'', tech:{name:'Meteora rimbalzante', phase:'Tiro', bonus:2, pt:20} },
 
   // --- BANNER 1: SFIDA DEI CAMPIONI (30 Carte) ---
   // SR -> stats pro (max 6)
@@ -1307,6 +1308,7 @@ const SHOP_TECHNIQUES = [
   { id:'t58', name:'Totem Difensivo Supremo', phase:'Difesa', bonus:6, pt:60, price:1400 },
   { id:'t59', name:'Giungla Profonda', phase:'Difesa', canBlock:true, bonus:6, pt:65, price:1520 },
   { id:'t60', name:'Mano Suprema Divina', phase:'Parata', bonus:6, pt:60, price:1400 },
+  { id:'t_colpo_kung_fu_shop', name:'Colpo del Kung Fu', phase:'Tiro', bonus:1, pt:15, price:250 },
   { id:'t_lancia_micidiale', name:'Lancia micidiale', phase:'Tiro', shotType:'long', bonus:3, pt:35, price:1200, hiddenFromShop:true },
   { id:'t_lamine_oro_dd', name:"Lamine d'oro DD", phase:'Tiro', bonus:4, pt:25, price:1500, category:'GDR', allowedCharIds:['gdr_aoi','g01'], combo:{ count:1, roles:['ATT','CEN'], sameSideOnly:true, requiredCharIds:['gdr_aoi','g01'] } },
   { id:'t_muro_fango', name:'Muro di Fango', phase:'Difesa', canBlock:true, bonus:2, pt:25, price:450, category:'GDR', hiddenFromShop:true },
@@ -7430,7 +7432,26 @@ const TECH_VIDEOS = {
   'Parata volante': { src: './parata-volante.mp4', charId: 'g31' },
   'Raggio accecante': { src: './raggio-accecante.mp4', charId: 'g04' },
   'Pinguino Supremo': { src: './pinguino-supremo.mp4', charId: 'g17' },
-  'Parata emblematica': { src: './parata-emblematica.mp4', charId: 'g19' }
+  'Parata emblematica': { src: './parata-emblematica.mp4', charId: 'g19' },
+  'Dragon Crash': { src: './dragon-crash.mp4', charId: 'c09' },
+  'Barriera Magnetica': { src: './barriera-magnetica.mp4', charId: 'c11' },
+  'Tiro fulminante': { src: './tiro-fulminante.mp4', charId: 'b15' },
+  'Rovesciata Volante': { src: './rovesciata-volante.mp4', charId: 'c26' },
+  'Super Barriera di Forza': { src: './super-barriera-di-forza.mp4', charIds: ['c33', 'b05'] },
+  'Vortice magnetico': { src: './vortice-magnetico.mp4', charId: 'c34' },
+  'Ali di Fuoco': { src: './ali-di-fuoco.mp4' },
+  'Ciclone incrociato': { src: './ciclone-incrociato.mp4', charId: 'c28' },
+  'Ombra avvolgente': { src: './ombra-avvolgente.mp4', charId: 'c30' },
+  'Ragnatela': { src: './ragnatela.mp4', charId: 'c29' },
+  'Illusione ottica': { src: './illusione-ottica.mp4', charId: 'c31' },
+  'Tiro Ninja a Valanga': { src: './tiro-ninja-a-valanga.mp4', charId: 'c13' },
+  'Muro di Roccia': { src: './muro-di-roccia.mp4', charId: 'c22' },
+  'Colpo del Kung Fu': { src: './colpo-del-kung-fu.mp4', charId: 'b13' },
+  'Muraglia Infinita': { src: './muraglia-infinita.mp4', charId: 'c16' },
+  'Ariete Inazuma': { src: './ariete-inazuma.mp4', charIds: ['c02', 'b01', 'c01'] },
+  'Tiro roteante': { src: './tiro-roteante.mp4', charId: 'c07' },
+  'Mano del Colosseo': { src: './mano-del-colosseo.mp4', charId: 'c01' },
+  'Meteora rimbalzante': { src: './meteora-rimbalzante.mp4', charId: 'c39' }
 };
 
 let pendingVideoDoneCallback = null;
